@@ -1,0 +1,16 @@
+title: Đồ án Tiền xử lý Dữ liệu - Khai phá Dữ liệu
+author: Quoc Bao
+logo: ""
+
+execute:
+  execute_notebooks: cache   # Cache kết quả chạy để lần sau build lại cực nhanh
+  timeout: 600               # Tăng timeout lên 10 phút cho các bước MICE / SentenceTransformer
+
+html:
+  use_repository_button: true
+  use_issues_button: true
+
+repository:
+  url: https://github.com/<username-cua-ban>/<ten-repo>
+  path_to_book: book
+  branch: main

@@ -1,0 +1,13 @@
+format: jb-book
+root: index
+chapters:
+  - file: 01_EDA_tabular
+    title: "Chương 1: EDA Chuyên sâu Dữ liệu Bảng (Weather AUS)"
+  - file: 02_preprocessing_tabular
+    title: "Chương 2: Pipeline Tiền xử lý Dữ liệu Bảng"
+  - file: 03_EDA_text
+    title: "Chương 3: EDA Chuyên sâu Dữ liệu Văn bản (IMDB 50K)"
+  - file: 04_preprocessing_text
+    title: "Chương 4: Pipeline Tiền xử lý Văn bản & Biểu diễn Ngữ nghĩa"
+  - file: report
+    title: "Chương 5: Thảo luận, So sánh & Đánh giá Tổng hợp"

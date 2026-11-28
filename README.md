@@ -10,7 +10,7 @@
 ## Hướng dẫn cài đặt môi trường
 
 ## Hướng dẫn build book
-- `jupyter notebook book/ --all`
+- `jupyter-book build book/ --all`
 
 # Link tài nguyên ngoài
 - Tập dữ liệu bảng weatherAUS.csv: `https://huggingface.co/datasets/LNQB/weatherAUS`

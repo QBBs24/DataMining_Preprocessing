@@ -11,6 +11,6 @@ html:
   use_issues_button: true
 
 repository:
-  url: https://github.com/<username-cua-ban>/<ten-repo>
+  url: https://github.com/QBBs24/DataMining_Preprocessing
   path_to_book: book
   branch: main

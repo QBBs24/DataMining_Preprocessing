@@ -4,7 +4,7 @@ logo: ""
 
 execute:
   execute_notebooks: cache   # Cache kết quả chạy để lần sau build lại cực nhanh
-  timeout: 600               # Tăng timeout lên 10 phút cho các bước MICE / SentenceTransformer
+  timeout: 900               # Tăng timeout lên 15 phút cho các bước MICE / SentenceTransformer và SkipGramWord2Vec (bước này mất tối đa 12 phút)
 
 html:
   use_repository_button: true

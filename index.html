@@ -1,0 +1,670 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Đồ án Tiền xử lý Dữ liệu — Khai phá Dữ liệu &#8212; Đồ án Tiền xử lý Dữ liệu - Khai phá Dữ liệu</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Chương 1: Phân tích Khám phá Dữ liệu (EDA) — Dữ liệu Dạng Bảng" href="01_EDA_tabular.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="#">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Đồ án Tiền xử lý Dữ liệu - Khai phá Dữ liệu</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1 current active">
+                <a class="reference internal" href="#">
+                    Đồ án Tiền xử lý Dữ liệu — Khai phá Dữ liệu
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01_EDA_tabular.html">Chương 1: EDA Chuyên sâu Dữ liệu Bảng (Weather AUS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02_preprocessing_tabular.html">Chương 2: Pipeline Tiền xử lý Dữ liệu Bảng</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_EDA_text.html">Chương 3: EDA Chuyên sâu Dữ liệu Văn bản (IMDB 50K)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_preprocessing_text.html">Chương 4: Pipeline Tiền xử lý Văn bản &amp; Biểu diễn Ngữ nghĩa</a></li>
+<li class="toctree-l1"><a class="reference internal" href="report.html">Chương 5: Thảo luận, So sánh &amp; Đánh giá Tổng hợp</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/QBBs24/DataMining_Preprocessing" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/QBBs24/DataMining_Preprocessing/issues/new?title=Issue%20on%20page%20%2Findex.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/index.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Đồ án Tiền xử lý Dữ liệu — Khai phá Dữ liệu</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gioi-thieu-do-an">1. Giới thiệu Đồ án</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#du-lieu-va-nguyen-tac-tai-san-xuat">2. Dữ liệu và Nguyên tắc Tái sản xuất</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#toan-canh-quy-trinh">3. Toàn cảnh Quy trình</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diem-nhan-cai-dat-thuat-toan">4. Điểm nhấn Cài đặt Thuật toán</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cach-chay-lai">5. Cách Chạy lại</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="do-an-tien-xu-ly-du-lieu-khai-pha-du-lieu">
+<h1>Đồ án Tiền xử lý Dữ liệu — Khai phá Dữ liệu<a class="headerlink" href="#do-an-tien-xu-ly-du-lieu-khai-pha-du-lieu" title="Link to this heading">#</a></h1>
+<ul class="simple">
+<li><p><strong>Tác giả:</strong> Lê Nguyễn Quốc Bảo — MSSV 24127329</p></li>
+<li><p><strong>Kho mã nguồn:</strong> <a class="reference external" href="https://github.com/QBBs24/DataMining_Preprocessing">github.com/QBBs24/DataMining_Preprocessing</a></p></li>
+<li><p><strong>Môi trường thực thi:</strong> Python 3.12, Jupyter Book, NumPy, Pandas, Scikit-learn, SciPy, Statsmodels, imbalanced-learn, NLTK, Hugging Face <code class="docutils literal notranslate"><span class="pre">tokenizers</span></code>, <code class="docutils literal notranslate"><span class="pre">sentence-transformers</span></code> (PyTorch). Phiên bản được ghim trong <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>.</p></li>
+</ul>
+<hr class="docutils" />
+<section id="gioi-thieu-do-an">
+<h2>1. Giới thiệu Đồ án<a class="headerlink" href="#gioi-thieu-do-an" title="Link to this heading">#</a></h2>
+<p>Chất lượng của một mô hình học máy phụ thuộc trực tiếp vào độ sạch và tính đúng đắn của không gian đặc trưng đầu vào. Đồ án này xây dựng một <strong>hệ thống tiền xử lý dữ liệu khép kín, có kiểm chứng định lượng</strong> trên hai cấu trúc dữ liệu phổ biến: <strong>dữ liệu bảng</strong> (Tabular Data) và <strong>dữ liệu văn bản</strong> (Text Data).</p>
+<p>Toàn bộ cuốn book đi theo nguyên tắc <strong>“chẩn đoán thống kê trước, tiền xử lý có kiểm soát sau”</strong>:</p>
+<ol class="arabic simple">
+<li><p><strong>Khám phá (EDA):</strong> dùng các kiểm định thống kê để chẩn đoán “khuyết tật” của dữ liệu thô, từ đó đưa ra giả thuyết và đề xuất xử lý.</p></li>
+<li><p><strong>Tiền xử lý và đánh giá:</strong> với mỗi kỹ thuật, thiết kế một thực nghiệm đối chứng, đo bằng thước đo khách quan rồi mới chốt cấu hình. Kết quả không cải thiện cũng được báo cáo như một kết quả.</p></li>
+<li><p><strong>Tổng hợp:</strong> đối chiếu các cấu hình đã chọn, rút ra bài học và hạn chế.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="du-lieu-va-nguyen-tac-tai-san-xuat">
+<h2>2. Dữ liệu và Nguyên tắc Tái sản xuất<a class="headerlink" href="#du-lieu-va-nguyen-tac-tai-san-xuat" title="Link to this heading">#</a></h2>
+<p>Dữ liệu được tải tự động từ Hugging Face trong từng notebook và lưu đệm tại <code class="docutils literal notranslate"><span class="pre">data/</span></code> (không đưa dữ liệu thô vào repository).</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Miền dữ liệu</p></th>
+<th class="head text-left"><p>Tập dữ liệu gốc (Hugging Face)</p></th>
+<th class="head text-center"><p>Quy mô gốc</p></th>
+<th class="head text-center"><p>Tập mẫu phân tích</p></th>
+<th class="head text-left"><p>Bài toán</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Dữ liệu bảng</strong></p></td>
+<td class="text-left"><p><a class="reference external" href="https://huggingface.co/datasets/LNQB/weatherAUS"><code class="docutils literal notranslate"><span class="pre">LNQB/weatherAUS</span></code></a></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(145.460\)</span> dòng <span class="math notranslate nohighlight">\(\times 23\)</span> cột</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(15.000\)</span> bản ghi (phân tầng)</p></td>
+<td class="text-left"><p>Dự báo ngày mai có mưa (<code class="docutils literal notranslate"><span class="pre">RainTomorrow</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Dữ liệu văn bản</strong></p></td>
+<td class="text-left"><p><a class="reference external" href="https://huggingface.co/datasets/stanfordnlp/imdb"><code class="docutils literal notranslate"><span class="pre">stanfordnlp/imdb</span></code></a></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(50.000\)</span> bài đánh giá</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(15.000\)</span> văn bản (phân tầng)</p></td>
+<td class="text-left"><p>Phân loại cảm xúc (<code class="docutils literal notranslate"><span class="pre">negative</span></code> / <code class="docutils literal notranslate"><span class="pre">positive</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Chống rò rỉ dữ liệu (Anti-Data Leakage):</strong></p>
+<ul class="simple">
+<li><p>Ở các chương tiền xử lý, dữ liệu được chia phân tầng <strong>80% Train / 20% Test</strong> ngay từ đầu, trước mọi phép biến đổi có học tham số.</p></li>
+<li><p>Mọi bước học tham số (điền khuyết, ngưỡng cắt ngọn, chuẩn hóa, mã hóa, chọn đặc trưng, tái cân bằng lớp, từ điển BPE, vector hóa, Word2Vec) chỉ <code class="docutils literal notranslate"><span class="pre">fit</span></code> trên Train. Tập Test chỉ dùng để <code class="docutils literal notranslate"><span class="pre">transform</span></code> và đánh giá, và không bao giờ được tái cân bằng.</p></li>
+<li><p>Các chương EDA mô tả thống kê trên toàn bộ mẫu vì chưa có bước học tham số. Riêng việc chọn biến giữ lại trong các cặp biến đa cộng tuyến ở Chương 1 có dùng tương quan với nhãn tính trên toàn mẫu; điều này được ghi rõ ngay tại chương đó.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="toan-canh-quy-trinh">
+<h2>3. Toàn cảnh Quy trình<a class="headerlink" href="#toan-canh-quy-trinh" title="Link to this heading">#</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span> DỮ LIỆU BẢNG (weatherAUS)              DỮ LIỆU VĂN BẢN (IMDB)
+ ─────────────────────────              ───────────────────────
+ Chương 1  EDA chẩn đoán     ──┐        Chương 3  EDA chẩn đoán     ──┐
+ Chương 2  Tiền xử lý + đo   ◄─┘        Chương 4  Tiền xử lý + đo   ◄─┘
+                        └────────┬───────────┘
+                           Chương 5  Thảo luận và đánh giá tổng hợp
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Chương</p></th>
+<th class="head text-left"><p>Vai trò</p></th>
+<th class="head text-left"><p>Nội dung chính</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><a class="reference internal" href="01_EDA_tabular.html"><span class="std std-doc">Chương 1</span></a></p></td>
+<td class="text-left"><p>Chẩn đoán dữ liệu bảng</p></td>
+<td class="text-left"><p>Kiểm định phân phối chuẩn, tương quan và đa cộng tuyến, phân tích cơ chế khuyết dữ liệu (Little’s MCAR Test)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><a class="reference internal" href="02_preprocessing_tabular.html"><span class="std std-doc">Chương 2</span></a></p></td>
+<td class="text-left"><p>Tiền xử lý dữ liệu bảng</p></td>
+<td class="text-left"><p>Điền khuyết, ngoại lai, chuẩn hóa, mã hóa biến phân loại, chọn và giảm chiều đặc trưng, xử lý mất cân bằng lớp</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><a class="reference internal" href="03_EDA_text.html"><span class="std std-doc">Chương 3</span></a></p></td>
+<td class="text-left"><p>Chẩn đoán dữ liệu văn bản</p></td>
+<td class="text-left"><p>Phân phối độ dài, từ vựng phổ biến và độ phong phú từ vựng, định luật Zipf</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><a class="reference internal" href="04_preprocessing_text.html"><span class="std std-doc">Chương 4</span></a></p></td>
+<td class="text-left"><p>Tiền xử lý và biểu diễn văn bản</p></td>
+<td class="text-left"><p>Làm sạch văn bản, tokenization, stop words, stemming / lemmatization, BoW / TF-IDF / Word2Vec, Sentence Transformer</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><a class="reference internal" href="report.html"><span class="std std-doc">Chương 5</span></a></p></td>
+<td class="text-left"><p>Tổng hợp</p></td>
+<td class="text-left"><p>Các cấu hình đã chọn, so sánh giữa hai miền dữ liệu, bài học và hướng mở rộng</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="diem-nhan-cai-dat-thuat-toan">
+<h2>4. Điểm nhấn Cài đặt Thuật toán<a class="headerlink" href="#diem-nhan-cai-dat-thuat-toan" title="Link to this heading">#</a></h2>
+<p>Để hạn chế phụ thuộc vào thư viện ngoài, các thuật toán không có sẵn trong thư viện cơ bản được tự cài đặt bằng NumPy, Pandas, Scikit-learn và Matplotlib:</p>
+<ol class="arabic simple">
+<li><p><strong>Little’s MCAR Test</strong> (<code class="docutils literal notranslate"><span class="pre">littles_mcar_test</span></code> — Chương 1): vòng lặp Expectation-Maximization ước lượng <span class="math notranslate nohighlight">\(\hat{\boldsymbol{\mu}}\)</span>, <span class="math notranslate nohighlight">\(\hat{\boldsymbol{\Sigma}}\)</span> trên dữ liệu khuyết, rồi tính thống kê <span class="math notranslate nohighlight">\(\chi^2\)</span> theo từng mẫu hình thiếu dữ liệu.</p></li>
+<li><p><strong>Bộ mã hóa Nhị phân</strong> (<code class="docutils literal notranslate"><span class="pre">CustomBinaryEncoder</span></code> — Chương 2): kế thừa <code class="docutils literal notranslate"><span class="pre">BaseEstimator</span></code> và <code class="docutils literal notranslate"><span class="pre">TransformerMixin</span></code>, tách bit bằng phép dịch bit trên mảng NumPy.</p></li>
+<li><p><strong>Trình dựng Đám mây Từ</strong> (<code class="docutils literal notranslate"><span class="pre">render_custom_wordcloud</span></code> — Chương 3): đặt từ theo đường xoắn ốc Archimedean kết hợp kiểm tra va chạm hộp bao.</p></li>
+<li><p><strong>Word2Vec Skip-gram</strong> (<code class="docutils literal notranslate"><span class="pre">SkipGramWord2Vec</span></code> — Chương 4): Skip-gram với Negative Sampling bằng NumPy, gồm khử mẫu từ tần suất cao, lấy mẫu âm theo <span class="math notranslate nohighlight">\(U(w)^{3/4}\)</span>, cửa sổ ngữ cảnh động và cập nhật theo mini-batch.</p></li>
+</ol>
+</section>
+<hr class="docutils" />
+<section id="cach-chay-lai">
+<h2>5. Cách Chạy lại<a class="headerlink" href="#cach-chay-lai" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+jupyter-book<span class="w"> </span>build<span class="w"> </span>book/<span class="w"> </span>--all
+</pre></div>
+</div>
+<p>Mỗi notebook tự tải dữ liệu nếu chưa có trong <code class="docutils literal notranslate"><span class="pre">data/</span></code>, nên có thể chạy độc lập. Lần chạy đầu cần mạng (dữ liệu, tài nguyên NLTK, mô hình Sentence Transformer). Kết quả thực thi được lưu đệm nên các lần build sau nhanh hơn. Mọi thành phần ngẫu nhiên dùng <code class="docutils literal notranslate"><span class="pre">random_state=42</span></code>.</p>
+</section>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="right-next"
+       href="01_EDA_tabular.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Chương 1: Phân tích Khám phá Dữ liệu (EDA) — Dữ liệu Dạng Bảng</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gioi-thieu-do-an">1. Giới thiệu Đồ án</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#du-lieu-va-nguyen-tac-tai-san-xuat">2. Dữ liệu và Nguyên tắc Tái sản xuất</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#toan-canh-quy-trinh">3. Toàn cảnh Quy trình</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#diem-nhan-cai-dat-thuat-toan">4. Điểm nhấn Cài đặt Thuật toán</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cach-chay-lai">5. Cách Chạy lại</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Quoc Bao
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

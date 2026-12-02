@@ -1,0 +1,713 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Chương 5: Thảo luận, So sánh &amp; Đánh giá Tổng hợp &#8212; Đồ án Tiền xử lý Dữ liệu - Khai phá Dữ liệu</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'report';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Chương 4: Pipeline Tiền xử lý Dữ liệu Văn bản và Biểu diễn Ngữ nghĩa" href="04_preprocessing_text.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Đồ án Tiền xử lý Dữ liệu - Khai phá Dữ liệu</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="index.html">
+                    Đồ án Tiền xử lý Dữ liệu — Khai phá Dữ liệu
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01_EDA_tabular.html">Chương 1: EDA Chuyên sâu Dữ liệu Bảng (Weather AUS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02_preprocessing_tabular.html">Chương 2: Pipeline Tiền xử lý Dữ liệu Bảng</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_EDA_text.html">Chương 3: EDA Chuyên sâu Dữ liệu Văn bản (IMDB 50K)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_preprocessing_text.html">Chương 4: Pipeline Tiền xử lý Văn bản &amp; Biểu diễn Ngữ nghĩa</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Chương 5: Thảo luận, So sánh &amp; Đánh giá Tổng hợp</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/QBBs24/DataMining_Preprocessing" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/QBBs24/DataMining_Preprocessing/issues/new?title=Issue%20on%20page%20%2Freport.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/report.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Chương 5: Thảo luận, So sánh & Đánh giá Tổng hợp</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tong-hop-ket-qua-theo-tung-chuong">1. Tổng hợp Kết quả Theo từng Chương</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nhanh-du-lieu-bang-lnqb-weatheraus-chuong-1-chuong-2">1.1. Nhánh Dữ liệu Bảng (<code class="docutils literal notranslate"><span class="pre">LNQB/weatherAUS</span></code> — Chương 1 &amp; Chương 2)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nhanh-du-lieu-van-ban-stanfordnlp-imdb-chuong-3-chuong-4">1.2. Nhánh Dữ liệu Văn bản (<code class="docutils literal notranslate"><span class="pre">stanfordnlp/imdb</span></code> — Chương 3 &amp; Chương 4)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-so-sanh-xuyen-suot-hai-mien-du-lieu">2. Phân tích So sánh Xuyên suốt Hai Miền Dữ liệu</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bieu-dien-thua-chieu-cao-vs-bieu-dien-day-dac-nen-chieu">2.1. Biểu diễn Thưa Chiều cao vs. Biểu diễn Dày đặc Nén chiều</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#su-le-thuoc-vao-dac-thu-mien-ung-dung-domain-driven-preprocessing">2.2. Sự lệ thuộc vào Đặc thù Miền Ứng dụng (Domain-Driven Preprocessing)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tam-quan-trong-cua-thiet-ke-thuoc-do-danh-gia-dung-ban-chat">2.3. Tầm quan trọng của Thiết kế Thước đo Đánh giá Đúng bản chất</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ky-luat-chong-ro-ri-du-lieu-anti-data-leakage">2.4. Kỷ luật Chống Rò rỉ Dữ liệu (Anti-Data Leakage)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#thao-luan-han-che-va-huong-mo-rong">3. Thảo luận Hạn chế và Hướng Mở rộng</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="chuong-5-thao-luan-so-sanh-danh-gia-tong-hop">
+<h1>Chương 5: Thảo luận, So sánh &amp; Đánh giá Tổng hợp<a class="headerlink" href="#chuong-5-thao-luan-so-sanh-danh-gia-tong-hop" title="Link to this heading">#</a></h1>
+<p>Chương này tổng hợp các phát hiện thống kê, kết quả thực nghiệm đối chứng và các đánh đổi kỹ thuật xuyên suốt bốn chương của đồ án, từ giai đoạn chẩn đoán khám phá (EDA) đến thiết kế pipeline tiền xử lý cho hai miền dữ liệu: <strong>Dữ liệu Bảng (<code class="docutils literal notranslate"><span class="pre">weatherAUS</span></code>)</strong> và <strong>Dữ liệu Văn bản (<code class="docutils literal notranslate"><span class="pre">IMDB</span> <span class="pre">Movie</span> <span class="pre">Reviews</span></code>)</strong>. Mọi con số trong chương được lấy từ kết quả chạy của các notebook tương ứng; các giá trị không nguyên dùng dấu phẩy thập phân.</p>
+<hr class="docutils" />
+<section id="tong-hop-ket-qua-theo-tung-chuong">
+<h2>1. Tổng hợp Kết quả Theo từng Chương<a class="headerlink" href="#tong-hop-ket-qua-theo-tung-chuong" title="Link to this heading">#</a></h2>
+<section id="nhanh-du-lieu-bang-lnqb-weatheraus-chuong-1-chuong-2">
+<h3>1.1. Nhánh Dữ liệu Bảng (<code class="docutils literal notranslate"><span class="pre">LNQB/weatherAUS</span></code> — Chương 1 &amp; Chương 2)<a class="headerlink" href="#nhanh-du-lieu-bang-lnqb-weatheraus-chuong-1-chuong-2" title="Link to this heading">#</a></h3>
+<p>Thực nghiệm được thực hiện trên tập mẫu phân tầng <span class="math notranslate nohighlight">\(n = 15.000\)</span> bản ghi, chia <span class="math notranslate nohighlight">\(12.000\)</span> mẫu huấn luyện và <span class="math notranslate nohighlight">\(3.000\)</span> mẫu kiểm thử ngay trước khi học bất kỳ tham số nào. Bảng dưới đây cho thấy mỗi quyết định ở Chương 2 xuất phát trực tiếp từ một phát hiện ở Chương 1:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Giai đoạn xử lý</p></th>
+<th class="head text-left"><p>Phát hiện từ EDA (Chương 1)</p></th>
+<th class="head text-left"><p>Quyết định kỹ thuật (Chương 2)</p></th>
+<th class="head text-left"><p>Kết quả định lượng đạt được</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Điền khuyết dữ liệu</strong></p></td>
+<td class="text-left"><p>Little’s MCAR Test bác bỏ giả thuyết MCAR (<span class="math notranslate nohighlight">\(p &lt; 10^{-300}\)</span>). Dữ liệu thiếu gắn với trạm đo <code class="docutils literal notranslate"><span class="pre">Location</span></code> (nhiều trạm thiếu <span class="math notranslate nohighlight">\(100\%\)</span> <code class="docutils literal notranslate"><span class="pre">Sunshine</span></code>/<code class="docutils literal notranslate"><span class="pre">Evaporation</span></code>) và điều kiện lặng gió, nên khả dĩ nhất là <strong>MAR</strong>, nhưng không loại trừ được MNAR.</p></td>
+<td class="text-left"><p>Đối chiếu 5 chiến lược (7 cấu hình: Mean, Median, Mode, k-NN với <span class="math notranslate nohighlight">\(k \in \{3, 5, 10\}\)</span>, MICE) qua mặt nạ <span class="math notranslate nohighlight">\(10\%\)</span> MCAR nhân tạo; chọn <strong>MICE (<code class="docutils literal notranslate"><span class="pre">IterativeImputer</span></code>)</strong> cho biến số và <strong>Mode</strong> cho biến phân loại.</p></td>
+<td class="text-left"><p>RMSE: <strong>MICE <span class="math notranslate nohighlight">\(0{,}647 \pm 0{,}025\)</span></strong>, k-NN <span class="math notranslate nohighlight">\(0{,}761\)</span>–<span class="math notranslate nohighlight">\(0{,}836\)</span>, Mean/Median/Mode <span class="math notranslate nohighlight">\(1{,}027\)</span>–<span class="math notranslate nohighlight">\(1{,}242\)</span>. MICE giảm <span class="math notranslate nohighlight">\(\approx 37\%\)</span> sai số so với Mean (<span class="math notranslate nohighlight">\(1{,}027 \rightarrow 0{,}647\)</span>).</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Xử lý ngoại lai</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Rainfall</span></code> (skewness <span class="math notranslate nohighlight">\(9{,}8\)</span>) và <code class="docutils literal notranslate"><span class="pre">Evaporation</span></code> (<span class="math notranslate nohighlight">\(6{,}5\)</span>) lệch phải rất nặng, nhưng các giá trị lớn phản ánh hiện tượng thời tiết cực đoan thực tế chứ không phải lỗi nhập liệu.</p></td>
+<td class="text-left"><p>So sánh 4 nhóm phương pháp (IQR/Z-score, Isolation Forest, LOF, DBSCAN) qua Jaccard và KS. Giữ toàn bộ bản ghi Train, kiểm soát cực trị bằng <strong>Winsorizing (<span class="math notranslate nohighlight">\(0{,}5\%\)</span>–<span class="math notranslate nohighlight">\(99{,}5\%\)</span>, học từ Train)</strong>.</p></td>
+<td class="text-left"><p>Các phương pháp gắn cờ những tập ngoại lai khác nhau (Jaccard <span class="math notranslate nohighlight">\(0{,}04\)</span>–<span class="math notranslate nohighlight">\(0{,}38\)</span>). Nhóm bị gắn cờ khác hẳn phần còn lại (KS <span class="math notranslate nohighlight">\(D \approx 0{,}29\)</span>, <span class="math notranslate nohighlight">\(17/17\)</span> thuộc tính) nhưng chỉ chiếm <span class="math notranslate nohighlight">\(\approx 5\%\)</span>, nên loại bỏ chúng gần như không đổi phân phối chung (<span class="math notranslate nohighlight">\(D\)</span> trước/sau <span class="math notranslate nohighlight">\(\approx 0{,}003\)</span>–<span class="math notranslate nohighlight">\(0{,}025\)</span>). Quyết định giữ mẫu dựa trên lý do miền ứng dụng, không dựa trên KS.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Chuẩn hóa thang đo</strong></p></td>
+<td class="text-left"><p>D’Agostino–Pearson bác bỏ chuẩn ở <span class="math notranslate nohighlight">\(17/17\)</span> biến (kể cả <code class="docutils literal notranslate"><span class="pre">Pressure9am</span></code> gần đối xứng, skewness <span class="math notranslate nohighlight">\(-0{,}07\)</span>). Kết hợp skewness/kurtosis chia 3 nhóm: lệch nặng (<code class="docutils literal notranslate"><span class="pre">Rainfall</span></code>, <code class="docutils literal notranslate"><span class="pre">Evaporation</span></code>), rời rạc có biên (<code class="docutils literal notranslate"><span class="pre">Cloud9am</span></code>, <code class="docutils literal notranslate"><span class="pre">Cloud3pm</span></code>, <code class="docutils literal notranslate"><span class="pre">Month</span></code>), xấp xỉ chuẩn (<span class="math notranslate nohighlight">\(12\)</span> biến).</p></td>
+<td class="text-left"><p><strong>Hybrid Scaling</strong> qua <code class="docutils literal notranslate"><span class="pre">ColumnTransformer</span></code>: log1p + Z-score cho <span class="math notranslate nohighlight">\(2\)</span> biến lệch nặng, Min-Max cho <span class="math notranslate nohighlight">\(3\)</span> biến rời rạc, Z-score cho <span class="math notranslate nohighlight">\(12\)</span> biến còn lại.</p></td>
+<td class="text-left"><p><strong>Quantile Transform (Normal) không được chọn</strong> vì <code class="docutils literal notranslate"><span class="pre">Rainfall</span></code> zero-inflated (<span class="math notranslate nohighlight">\(64{,}4\%\)</span> bằng <span class="math notranslate nohighlight">\(0\)</span>) bị dồn về một điểm cực trái (<span class="math notranslate nohighlight">\(\approx -5{,}2\)</span>). Levene giữa hai lớp: <span class="math notranslate nohighlight">\(4/17\)</span> biến đồng nhất phương sai ở Raw/Min-Max/Z-score/Robust, Quantile chỉ cải thiện khiêm tốn (<span class="math notranslate nohighlight">\(6\)</span>–<span class="math notranslate nohighlight">\(7/17\)</span>).</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Mã hóa &amp; Đa cộng tuyến</strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(3\)</span> cặp biến số đa cộng tuyến mạnh (<span class="math notranslate nohighlight">\(\lvert r \rvert \ge 0{,}90\)</span>): <code class="docutils literal notranslate"><span class="pre">MaxTemp–Temp3pm</span></code>, <code class="docutils literal notranslate"><span class="pre">Pressure9am–Pressure3pm</span></code>, <code class="docutils literal notranslate"><span class="pre">MinTemp–Temp9am</span></code>; <code class="docutils literal notranslate"><span class="pre">Location</span></code> có <span class="math notranslate nohighlight">\(49\)</span> hạng mục.</p></td>
+<td class="text-left"><p><strong><code class="docutils literal notranslate"><span class="pre">CustomBinaryEncoder</span></code></strong> cho <code class="docutils literal notranslate"><span class="pre">Location</span></code> (<span class="math notranslate nohighlight">\(\rightarrow 6\)</span> bit), <strong>Target Encoding (5-fold CV)</strong> cho <span class="math notranslate nohighlight">\(3\)</span> cột hướng gió, <strong>One-Hot</strong> cho <code class="docutils literal notranslate"><span class="pre">RainToday</span></code>; loại <code class="docutils literal notranslate"><span class="pre">MaxTemp</span></code>, <code class="docutils literal notranslate"><span class="pre">Pressure3pm</span></code>, <code class="docutils literal notranslate"><span class="pre">Temp9am</span></code>.</p></td>
+<td class="text-left"><p>Nén <code class="docutils literal notranslate"><span class="pre">Location</span></code> từ <span class="math notranslate nohighlight">\(48\)</span> cột One-Hot xuống <span class="math notranslate nohighlight">\(6\)</span> bit. Cả 5 phương pháp mã hóa có VIF lớn nhất tương đương (<span class="math notranslate nohighlight">\(56{,}4\)</span>–<span class="math notranslate nohighlight">\(59{,}0\)</span>) vì đa cộng tuyến đến từ <span class="math notranslate nohighlight">\(6\)</span> biến số. Sau khi loại <span class="math notranslate nohighlight">\(3\)</span> biến: <span class="math notranslate nohighlight">\(24\)</span> đặc trưng, VIF trung bình <span class="math notranslate nohighlight">\(2{,}79\)</span>, lớn nhất <span class="math notranslate nohighlight">\(7{,}90\)</span> (<code class="docutils literal notranslate"><span class="pre">Temp3pm</span></code>), <strong>không biến nào vượt <span class="math notranslate nohighlight">\(10\)</span></strong>.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Chọn &amp; Giảm chiều</strong></p></td>
+<td class="text-left"><p><code class="docutils literal notranslate"><span class="pre">Humidity3pm</span></code>, <code class="docutils literal notranslate"><span class="pre">Sunshine</span></code>, <code class="docutils literal notranslate"><span class="pre">Cloud3pm</span></code>/<code class="docutils literal notranslate"><span class="pre">Cloud9am</span></code> và <code class="docutils literal notranslate"><span class="pre">Pressure9am</span></code> có liên hệ mạnh nhất với <code class="docutils literal notranslate"><span class="pre">RainTomorrow</span></code>.</p></td>
+<td class="text-left"><p>Lọc 3 tầng: Filter (ANOVA, Chi², MI), mô hình (RF, GB, RFECV), giảm chiều (PCA, t-SNE), đánh giá bằng <strong>5-fold CV F1 (lớp 1)</strong> của Logistic Regression.</p></td>
+<td class="text-left"><p>Với <span class="math notranslate nohighlight">\(5\)</span> đặc trưng, Gradient Boosting đạt F1 <span class="math notranslate nohighlight">\(0{,}601\)</span> (<span class="math notranslate nohighlight">\(\approx 97\%\)</span> bộ đầy đủ <span class="math notranslate nohighlight">\(24\)</span> đặc trưng: <span class="math notranslate nohighlight">\(0{,}618\)</span>), Random Forest <span class="math notranslate nohighlight">\(\approx 96\%\)</span>, MI/ANOVA <span class="math notranslate nohighlight">\(\approx 91\%\)</span>. <strong>RFECV chọn <span class="math notranslate nohighlight">\(20/24\)</span> đặc trưng</strong>, F1 lồng nhau <span class="math notranslate nohighlight">\(0{,}6177 \pm 0{,}0069 \approx\)</span> bộ đầy đủ, nên lợi ích là gọn hơn chứ không phải F1 cao hơn. PCA cần <span class="math notranslate nohighlight">\(11\)</span> thành phần cho <span class="math notranslate nohighlight">\(90\%\)</span> phương sai; hai lớp chồng lấn nhiều trên PCA/t-SNE 2D.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Mất cân bằng lớp</strong></p></td>
+<td class="text-left"><p>Tỉ lệ <code class="docutils literal notranslate"><span class="pre">No</span></code> / <code class="docutils literal notranslate"><span class="pre">Yes</span></code> <span class="math notranslate nohighlight">\(\approx 77{,}6\% : 22{,}4\%\)</span> (<span class="math notranslate nohighlight">\(\approx 3{,}46 : 1\)</span>).</p></td>
+<td class="text-left"><p>Tái cân bằng <strong>chỉ trên tập Train</strong> bằng <strong>SMOTE</strong>, <strong>ADASYN</strong>, <strong>Random Under-sampling</strong>; đánh giá trên Test nguyên bản (<span class="math notranslate nohighlight">\(3.000\)</span> mẫu, <span class="math notranslate nohighlight">\(\approx 673\)</span> ngày mưa).</p></td>
+<td class="text-left"><p>Baseline: Precision <span class="math notranslate nohighlight">\(0{,}711\)</span>, Recall <span class="math notranslate nohighlight">\(0{,}522\)</span>. Sau resampling Recall tăng lên <span class="math notranslate nohighlight">\(0{,}779\)</span> (RUS), <span class="math notranslate nohighlight">\(0{,}783\)</span> (SMOTE), <span class="math notranslate nohighlight">\(0{,}826\)</span> (ADASYN), đổi lại Precision giảm còn <span class="math notranslate nohighlight">\(0{,}48\)</span>–<span class="math notranslate nohighlight">\(0{,}52\)</span>. <strong>F1-macro không cải thiện</strong> (<span class="math notranslate nohighlight">\(0{,}753 \rightarrow 0{,}740 / 0{,}742 / 0{,}719\)</span>), AUC-ROC gần như không đổi (<span class="math notranslate nohighlight">\(0{,}867\)</span>–<span class="math notranslate nohighlight">\(0{,}869\)</span>).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="nhanh-du-lieu-van-ban-stanfordnlp-imdb-chuong-3-chuong-4">
+<h3>1.2. Nhánh Dữ liệu Văn bản (<code class="docutils literal notranslate"><span class="pre">stanfordnlp/imdb</span></code> — Chương 3 &amp; Chương 4)<a class="headerlink" href="#nhanh-du-lieu-van-ban-stanfordnlp-imdb-chuong-3-chuong-4" title="Link to this heading">#</a></h3>
+<p>Trên kho ngữ liệu <span class="math notranslate nohighlight">\(n = 15.000\)</span> bình luận cân bằng hai lớp (<code class="docutils literal notranslate"><span class="pre">negative</span></code> / <code class="docutils literal notranslate"><span class="pre">positive</span></code>), các thực nghiệm cho thấy nhiều quyết định xử lý ngôn ngữ cho tác động nhỏ hơn kỳ vọng, và một số kết quả đi ngược trực giác:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Giai đoạn xử lý</p></th>
+<th class="head text-left"><p>Phát hiện từ Text EDA (Chương 3)</p></th>
+<th class="head text-left"><p>Quyết định kỹ thuật (Chương 4)</p></th>
+<th class="head text-left"><p>Kết quả định lượng đạt được</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Làm sạch cấu trúc</strong></p></td>
+<td class="text-left"><p>Token <code class="docutils literal notranslate"><span class="pre">/&gt;&lt;br</span></code> (sinh ra từ <code class="docutils literal notranslate"><span class="pre">&lt;br</span> <span class="pre">/&gt;</span></code>) đứng hạng <span class="math notranslate nohighlight">\(12\)</span> trong danh sách từ phổ biến ở cả hai lớp; <span class="math notranslate nohighlight">\(61{,}32\%\)</span> số type là <em>hapax legomena</em> (<span class="math notranslate nohighlight">\(f = 1\)</span>) do dính dấu câu và khác biệt hoa/thường.</p></td>
+<td class="text-left"><p><strong>Pipeline 6 bước tuần tự</strong>: HTML <span class="math notranslate nohighlight">\(\rightarrow\)</span> chữ thường <span class="math notranslate nohighlight">\(\rightarrow\)</span> URL <span class="math notranslate nohighlight">\(\rightarrow\)</span> mention/hashtag <span class="math notranslate nohighlight">\(\rightarrow\)</span> ký tự đặc biệt &amp; số độc lập <span class="math notranslate nohighlight">\(\rightarrow\)</span> khoảng trắng.</p></td>
+<td class="text-left"><p>Từ vựng giảm từ <span class="math notranslate nohighlight">\(205.623\)</span> xuống <span class="math notranslate nohighlight">\(61.369\)</span> (<strong><span class="math notranslate nohighlight">\(-70{,}15\%\)</span></strong> tích lũy): bước lọc ký tự đặc biệt &amp; số giảm <span class="math notranslate nohighlight">\(64{,}78\%\)</span>, chữ thường <span class="math notranslate nohighlight">\(10{,}46\%\)</span>, HTML <span class="math notranslate nohighlight">\(5{,}32\%\)</span>. Giữ được token chữ–số như <code class="docutils literal notranslate"><span class="pre">80s</span></code>, <code class="docutils literal notranslate"><span class="pre">70s</span></code>, <code class="docutils literal notranslate"><span class="pre">1980s</span></code>, <code class="docutils literal notranslate"><span class="pre">mst3k</span></code>. Tác dụng phụ: <code class="docutils literal notranslate"><span class="pre">don't</span></code> bị tách thành <code class="docutils literal notranslate"><span class="pre">don</span></code> + <code class="docutils literal notranslate"><span class="pre">t</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Phân tách Token</strong></p></td>
+<td class="text-left"><p>Độ dài lệch phải (trung vị <span class="math notranslate nohighlight">\(171\)</span>–<span class="math notranslate nohighlight">\(177\)</span> từ/văn bản). Mann–Whitney U: <span class="math notranslate nohighlight">\(p = 0{,}0376\)</span> (số từ, mức biên) và <span class="math notranslate nohighlight">\(p = 0{,}1167\)</span> (số ký tự, không có ý nghĩa); effect size <span class="math notranslate nohighlight">\(\approx 0{,}02\)</span>, tức độ dài <strong>không phân biệt được</strong> hai lớp trên thực tế.</p></td>
+<td class="text-left"><p>Đối chiếu 4 cấp độ: <strong>Word-level (NLTK)</strong>, <strong>Sentence-level</strong>, <strong>Character-level</strong>, <strong>Subword BPE (<span class="math notranslate nohighlight">\(V = 8.000\)</span>)</strong> bằng Hugging Face <code class="docutils literal notranslate"><span class="pre">tokenizers</span></code>.</p></td>
+<td class="text-left"><p>Word: <span class="math notranslate nohighlight">\(55.877\)</span> type, OOV <span class="math notranslate nohighlight">\(0{,}95\%\)</span>, <span class="math notranslate nohighlight">\(\approx 241\)</span> token. Sentence: <span class="math notranslate nohighlight">\(145.552\)</span> type, OOV <span class="math notranslate nohighlight">\(97{,}25\%\)</span>, <span class="math notranslate nohighlight">\(\approx 12{,}8\)</span> câu. Character: <span class="math notranslate nohighlight">\(37\)</span> type, OOV <span class="math notranslate nohighlight">\(0\%\)</span>, <span class="math notranslate nohighlight">\(\approx 1.285\)</span> ký tự. <strong>BPE: <span class="math notranslate nohighlight">\(7.999\)</span> type (<span class="math notranslate nohighlight">\(\approx 7\)</span> lần nhỏ hơn Word-level), OOV <span class="math notranslate nohighlight">\(0{,}00\%\)</span>, <span class="math notranslate nohighlight">\(\approx 271\)</span> token (<span class="math notranslate nohighlight">\(+12{,}5\%\)</span>).</strong></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Lọc Stop words</strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(10\)</span> hư từ đầu bảng (<code class="docutils literal notranslate"><span class="pre">the</span></code>, <code class="docutils literal notranslate"><span class="pre">and</span></code>, <code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">of</span></code>, <code class="docutils literal notranslate"><span class="pre">to</span></code>, <code class="docutils literal notranslate"><span class="pre">is</span></code>, <code class="docutils literal notranslate"><span class="pre">in</span></code>, <code class="docutils literal notranslate"><span class="pre">I</span></code>, <code class="docutils literal notranslate"><span class="pre">that</span></code>, <code class="docutils literal notranslate"><span class="pre">this</span></code>/<code class="docutils literal notranslate"><span class="pre">it</span></code>) chiếm <span class="math notranslate nohighlight">\(\approx 21\%\)</span> tổng lượt từ mỗi lớp. TTR <strong>không cho kết luận nhất quán</strong>: Corpus TTR <code class="docutils literal notranslate"><span class="pre">positive</span></code> nhỉnh hơn (<span class="math notranslate nohighlight">\(0{,}07511\)</span> so với <span class="math notranslate nohighlight">\(0{,}07335\)</span>) nhưng TTR theo từng văn bản thì <code class="docutils literal notranslate"><span class="pre">negative</span></code> cao hơn (<span class="math notranslate nohighlight">\(0{,}7072\)</span> so với <span class="math notranslate nohighlight">\(0{,}7018\)</span>).</p></td>
+<td class="text-left"><p>Loại bộ <span class="math notranslate nohighlight">\(198\)</span> stop words của NLTK; đo <strong>Mutual Information</strong> trung bình và hiệu năng <strong>Multinomial Naive Bayes</strong>.</p></td>
+<td class="text-left"><p>Loại <span class="math notranslate nohighlight">\(152\)</span> type (<span class="math notranslate nohighlight">\(\approx 0{,}27\%\)</span> từ vựng) nhưng cắt <strong><span class="math notranslate nohighlight">\(49{,}55\%\)</span> tổng lượt từ</strong>. MI trung bình <strong>giảm nhẹ</strong> (<span class="math notranslate nohighlight">\(0{,}000132 \rightarrow 0{,}000127\)</span>) vì các stop words bị loại có MI cao hơn mức trung bình (<code class="docutils literal notranslate"><span class="pre">t</span></code>, <code class="docutils literal notranslate"><span class="pre">no</span></code>, <code class="docutils literal notranslate"><span class="pre">just</span></code>, <code class="docutils literal notranslate"><span class="pre">this</span></code>, <code class="docutils literal notranslate"><span class="pre">and</span></code>, <code class="docutils literal notranslate"><span class="pre">don</span></code>). Naive Bayes <strong>cải thiện</strong>: Test F1-macro <span class="math notranslate nohighlight">\(0{,}8347 \rightarrow 0{,}8552\)</span> (<span class="math notranslate nohighlight">\(+0{,}0205\)</span>), CV F1-macro <span class="math notranslate nohighlight">\(0{,}8331 \rightarrow 0{,}8502\)</span>.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Chuẩn hóa hình thái</strong></p></td>
+<td class="text-left"><p>Từ vựng phân mảnh qua các biến thể chia thì và số nhiều (<em>act, acted, acting, actors</em>), làm tăng giả tạo số type.</p></td>
+<td class="text-left"><p>So sánh <strong>Porter</strong>, <strong>Snowball</strong> và <strong>WordNet Lemmatizer (POS-aware)</strong> qua <strong>Collision Rate</strong> và <strong>Logistic Regression 5-fold CV</strong>.</p></td>
+<td class="text-left"><p>Collision Rate: Snowball <span class="math notranslate nohighlight">\(32{,}81\%\)</span>, Porter <span class="math notranslate nohighlight">\(31{,}91\%\)</span> (over-stemming, ví dụ <code class="docutils literal notranslate"><span class="pre">univers</span></code>, <code class="docutils literal notranslate"><span class="pre">gener</span></code>), WordNet <span class="math notranslate nohighlight">\(14{,}14\%\)</span>. CV F1-macro: gốc <span class="math notranslate nohighlight">\(0{,}8828\)</span>, Snowball <span class="math notranslate nohighlight">\(0{,}8818\)</span>, Porter <span class="math notranslate nohighlight">\(0{,}8805\)</span>, WordNet <span class="math notranslate nohighlight">\(0{,}8795\)</span> — <strong>không phương pháp nào cải thiện</strong> (chênh <span class="math notranslate nohighlight">\(&lt; 1\)</span> độ lệch chuẩn <span class="math notranslate nohighlight">\(\approx 0{,}006\)</span>–<span class="math notranslate nohighlight">\(0{,}008\)</span>); WordNet chậm hơn <span class="math notranslate nohighlight">\(\approx 60\)</span>–<span class="math notranslate nohighlight">\(85\)</span> lần (<span class="math notranslate nohighlight">\(60{,}44\)</span> s).</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Vector hóa đặc trưng</strong></p></td>
+<td class="text-left"><p>Ngữ liệu tuân theo định luật Zipf: <span class="math notranslate nohighlight">\(\alpha = 1{,}105\)</span> (<span class="math notranslate nohighlight">\(R^2 = 0{,}951\)</span>, toàn dải) và <span class="math notranslate nohighlight">\(\alpha = 1{,}121\)</span> (<span class="math notranslate nohighlight">\(R^2 = 0{,}999\)</span>, vùng lõi <span class="math notranslate nohighlight">\(10 \le r \le 10^4\)</span>); đuôi dài với <span class="math notranslate nohighlight">\(205.623\)</span> type.</p></td>
+<td class="text-left"><p>So sánh <strong>BoW (<span class="math notranslate nohighlight">\(n=1\)</span>)</strong>, <strong>TF-IDF (<span class="math notranslate nohighlight">\(n \le 1, 2, 3\)</span>)</strong> và <strong><code class="docutils literal notranslate"><span class="pre">SkipGramWord2Vec</span></code> (<span class="math notranslate nohighlight">\(100\)</span> chiều)</strong> qua độ thưa, cosine, Silhouette, t-SNE.</p></td>
+<td class="text-left"><p>BoW/TF-IDF (<span class="math notranslate nohighlight">\(n=1\)</span>): <span class="math notranslate nohighlight">\(20.599\)</span> chiều, thưa <span class="math notranslate nohighlight">\(99{,}556\%\)</span>; TF-IDF <span class="math notranslate nohighlight">\(n \le 2\)</span>: <span class="math notranslate nohighlight">\(88.249\)</span> (<span class="math notranslate nohighlight">\(99{,}855\%\)</span>); <span class="math notranslate nohighlight">\(n \le 3\)</span>: <span class="math notranslate nohighlight">\(97.180\)</span> (<span class="math notranslate nohighlight">\(99{,}865\%\)</span>); Word2Vec: <span class="math notranslate nohighlight">\(100\)</span> chiều, thưa <span class="math notranslate nohighlight">\(0\%\)</span>. Cosine nội lớp luôn cao hơn liên lớp nhưng rất nhỏ (<span class="math notranslate nohighlight">\(\Delta_{\text{cos}} = 0{,}0015\)</span>–<span class="math notranslate nohighlight">\(0{,}0055\)</span>). Silhouette theo nhãn thật đều gần <span class="math notranslate nohighlight">\(0\)</span> (thưa: <span class="math notranslate nohighlight">\(0{,}0015\)</span>–<span class="math notranslate nohighlight">\(0{,}0063\)</span>; Word2Vec cao nhất: <span class="math notranslate nohighlight">\(0{,}0560\)</span>).</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Nhúng ngữ nghĩa sâu</strong></p></td>
+<td class="text-left"><p>Ở mọi biểu diễn từ vựng, hai lớp chồng lấn mạnh trên t-SNE (Silhouette <span class="math notranslate nohighlight">\(\approx 0\)</span>): cảm xúc không phải trục biến thiên chính của không gian đặc trưng.</p></td>
+<td class="text-left"><p>Đối chiếu <strong><code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code> (<span class="math notranslate nohighlight">\(384\)</span> chiều)</strong> với <strong>TF-IDF (<span class="math notranslate nohighlight">\(n \le 2\)</span>)</strong> trên <strong>K-Means (<span class="math notranslate nohighlight">\(K=2\)</span>)</strong> và <strong>Linear SVM</strong>.</p></td>
+<td class="text-left"><p>K-Means: Silhouette Sentence Transformer <span class="math notranslate nohighlight">\(0{,}0558\)</span> so với <span class="math notranslate nohighlight">\(0{,}0024\)</span> (<span class="math notranslate nohighlight">\(\approx 23\)</span> lần) nhưng <strong>ARI chỉ <span class="math notranslate nohighlight">\(0{,}0214\)</span></strong> (TF-IDF <span class="math notranslate nohighlight">\(0{,}1086\)</span>): cụm gọn hơn nhưng không khớp nhãn cảm xúc. Linear SVM: <strong>TF-IDF vượt rõ</strong> (Test F1-macro <span class="math notranslate nohighlight">\(0{,}8857\)</span> so với <span class="math notranslate nohighlight">\(0{,}8153\)</span>; ROC-AUC <span class="math notranslate nohighlight">\(0{,}9573\)</span> so với <span class="math notranslate nohighlight">\(0{,}9011\)</span>).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="phan-tich-so-sanh-xuyen-suot-hai-mien-du-lieu">
+<h2>2. Phân tích So sánh Xuyên suốt Hai Miền Dữ liệu<a class="headerlink" href="#phan-tich-so-sanh-xuyen-suot-hai-mien-du-lieu" title="Link to this heading">#</a></h2>
+<p>Việc triển khai song song quy trình tiền xử lý trên hai miền dữ liệu làm nổi bật bốn quy luật mang tính nguyên lý:</p>
+<section id="bieu-dien-thua-chieu-cao-vs-bieu-dien-day-dac-nen-chieu">
+<h3>2.1. Biểu diễn Thưa Chiều cao vs. Biểu diễn Dày đặc Nén chiều<a class="headerlink" href="#bieu-dien-thua-chieu-cao-vs-bieu-dien-day-dac-nen-chieu" title="Link to this heading">#</a></h3>
+<p>Cả hai nhánh đều xuất hiện sự đánh đổi giữa <strong>không gian thưa chiều cao</strong> và <strong>không gian dày đặc nén chiều</strong>:</p>
+<ul class="simple">
+<li><p><strong>Trong dữ liệu bảng (Chương 2):</strong> Mã hóa One-Hot cho <span class="math notranslate nohighlight">\(94\)</span> cột phân loại (tổng <span class="math notranslate nohighlight">\(111\)</span> chiều). Cấu hình lai (<code class="docutils literal notranslate"><span class="pre">CustomBinaryEncoder</span></code> + Target Encoding + One-Hot cho <code class="docutils literal notranslate"><span class="pre">RainToday</span></code>) chỉ cần <span class="math notranslate nohighlight">\(10\)</span> cột phân loại, và sau khi loại <span class="math notranslate nohighlight">\(3\)</span> biến dư thừa không gian đặc trưng còn <span class="math notranslate nohighlight">\(24\)</span> chiều với VIF lớn nhất <span class="math notranslate nohighlight">\(7{,}90\)</span>. Lưu ý: đa cộng tuyến ở đây đến từ các biến số chứ không phải từ mã hóa One-Hot, nên lợi ích chính của việc nén là <strong>gọn không gian và giảm chi phí tính toán</strong>; mức tổn thất thông tin do nén chưa được đo riêng.</p></li>
+<li><p><strong>Trong dữ liệu văn bản (Chương 4):</strong> TF-IDF (<span class="math notranslate nohighlight">\(n \le 2\)</span>) tạo <span class="math notranslate nohighlight">\(88.249\)</span> chiều với độ thưa <span class="math notranslate nohighlight">\(99{,}855\%\)</span>, và Linear SVM trên biểu diễn này đạt F1-macro <span class="math notranslate nohighlight">\(0{,}8857\)</span>. <strong>Sentence Transformer</strong> nén văn bản vào <span class="math notranslate nohighlight">\(384\)</span> chiều dày đặc (<span class="math notranslate nohighlight">\(\approx 230\)</span> lần ít chiều hơn) nhưng chỉ đạt <span class="math notranslate nohighlight">\(0{,}8153\)</span>. Với bài toán phân loại cảm xúc có nhãn, các đặc trưng từ vựng thưa mang tín hiệu cảm xúc trực tiếp (<code class="docutils literal notranslate"><span class="pre">waste</span></code>, <code class="docutils literal notranslate"><span class="pre">worst</span></code>, <code class="docutils literal notranslate"><span class="pre">great</span></code>) vẫn <strong>thắng</strong> biểu diễn ngữ nghĩa nén dùng chung; embedding tiền huấn luyện thiên về chủ đề/phong cách hơn là cực cảm xúc (ARI <span class="math notranslate nohighlight">\(0{,}0214\)</span> so với <span class="math notranslate nohighlight">\(0{,}1086\)</span> của TF-IDF). Mô hình thưa chiều cao với bộ phân loại tuyến tính vì vậy vẫn là baseline rất mạnh.</p></li>
+</ul>
+</section>
+<section id="su-le-thuoc-vao-dac-thu-mien-ung-dung-domain-driven-preprocessing">
+<h3>2.2. Sự lệ thuộc vào Đặc thù Miền Ứng dụng (Domain-Driven Preprocessing)<a class="headerlink" href="#su-le-thuoc-vao-dac-thu-mien-ung-dung-domain-driven-preprocessing" title="Link to this heading">#</a></h3>
+<p>Các quy tắc tiền xử lý “sách giáo khoa” nếu áp dụng máy móc có thể làm mất thông tin hoặc cho kết luận chưa đầy đủ:</p>
+<ul class="simple">
+<li><p><strong>Ngoại lai không đồng nghĩa với nhiễu:</strong> Trong <code class="docutils literal notranslate"><span class="pre">weatherAUS</span></code>, mưa lớn và áp suất thấp bất thường là tín hiệu vật lý của ngày mưa kế tiếp, nên xóa chúng có nguy cơ làm mất mẫu lớp thiểu số. Thực nghiệm cho thấy nhóm bị gắn cờ khác biệt rõ rệt so với phần còn lại (KS <span class="math notranslate nohighlight">\(D \approx 0{,}29\)</span>) nhưng chiếm chỉ <span class="math notranslate nohighlight">\(\approx 5\%\)</span>; <strong>Winsorizing</strong> vừa giữ toàn bộ mẫu vừa chặn biên các cực trị.</p></li>
+<li><p><strong>Stop words: lợi ích có điều kiện:</strong> Trong phân tích cảm xúc IMDB, việc loại stop words NLTK <strong>cải thiện</strong> Multinomial Naive Bayes (<span class="math notranslate nohighlight">\(+0{,}02\)</span> F1-macro) trong cấu hình unigram đếm thô. Tuy nhiên danh sách này cũng loại <code class="docutils literal notranslate"><span class="pre">no</span></code>, <code class="docutils literal notranslate"><span class="pre">not</span></code>, <code class="docutils literal notranslate"><span class="pre">nor</span></code>, <code class="docutils literal notranslate"><span class="pre">don</span></code>, <code class="docutils literal notranslate"><span class="pre">t</span></code>, <code class="docutils literal notranslate"><span class="pre">but</span></code>…, trong đó <code class="docutils literal notranslate"><span class="pre">no</span></code>, <code class="docutils literal notranslate"><span class="pre">t</span></code>, <code class="docutils literal notranslate"><span class="pre">don</span></code> nằm trong nhóm MI cao nhất. Hậu quả với n-gram (mất phạm vi phủ định) <strong>chưa được kiểm chứng</strong> trong đồ án; nên dùng danh sách tùy chỉnh giữ lại phủ định. Kết luận hợp lý là: loại stop words <strong>không phải lúc nào cũng có lợi hay có hại</strong>, mà phụ thuộc vào mô hình, biểu diễn và bài toán.</p></li>
+<li><p><strong>Chuẩn hóa hình thái không mang lại lợi ích phân loại:</strong> Cả ba phương pháp (Porter, Snowball, WordNet) đều không vượt phiên bản gốc trên Logistic Regression + TF-IDF; lựa chọn WordNet ở các bước sau dựa trên khả năng giữ dạng từ có nghĩa chứ không phải hiệu năng.</p></li>
+</ul>
+</section>
+<section id="tam-quan-trong-cua-thiet-ke-thuoc-do-danh-gia-dung-ban-chat">
+<h3>2.3. Tầm quan trọng của Thiết kế Thước đo Đánh giá Đúng bản chất<a class="headerlink" href="#tam-quan-trong-cua-thiet-ke-thuoc-do-danh-gia-dung-ban-chat" title="Link to this heading">#</a></h3>
+<p>Việc chọn thước đo quyết định kết luận rút ra:</p>
+<ul class="simple">
+<li><p><strong>Mất cân bằng lớp (<code class="docutils literal notranslate"><span class="pre">weatherAUS</span></code>):</strong> Baseline có Accuracy <span class="math notranslate nohighlight">\(\approx 84{,}5\%\)</span> (suy ra từ Precision <span class="math notranslate nohighlight">\(0{,}711\)</span>, Recall <span class="math notranslate nohighlight">\(0{,}522\)</span> trên <span class="math notranslate nohighlight">\(3.000\)</span> mẫu) nhưng chỉ phát hiện được khoảng một nửa số ngày mưa. Resampling nâng Recall lên <span class="math notranslate nohighlight">\(0{,}78\)</span>–<span class="math notranslate nohighlight">\(0{,}83\)</span>, tuy vậy F1-macro lại <strong>giảm nhẹ</strong> và AUC-ROC <strong>không đổi</strong>. Nói cách khác, resampling chủ yếu dịch ngưỡng quyết định (đánh đổi Precision lấy Recall), không cải thiện khả năng xếp hạng của mô hình; thước đo nào được chọn sẽ cho thấy một bức tranh khác nhau.</p></li>
+<li><p><strong>Phân cụm văn bản (K-Means):</strong> Silhouette (thước đo nội tại) cho thấy Sentence Transformer tốt hơn TF-IDF <span class="math notranslate nohighlight">\(\approx 23\)</span> lần, trong khi ARI (thước đo so với nhãn thật) lại cho kết quả ngược lại (<span class="math notranslate nohighlight">\(0{,}0214\)</span> so với <span class="math notranslate nohighlight">\(0{,}1086\)</span>). Cụm “gọn” chưa chắc là cụm “đúng nhãn”.</p></li>
+<li><p><strong>Kiểm định phân phối chuẩn:</strong> Với <span class="math notranslate nohighlight">\(n = 15.000\)</span>, D’Agostino–Pearson bác bỏ chuẩn cả ở những biến rất cân đối như <code class="docutils literal notranslate"><span class="pre">Pressure9am</span></code> (<span class="math notranslate nohighlight">\(\lvert\text{skewness}\rvert &lt; 0{,}1\)</span>). Việc kết hợp Skewness, Kurtosis và Q-Q plot giúp tránh lạm dụng biến đổi phi tuyến lên các biến vốn đã xấp xỉ chuẩn.</p></li>
+</ul>
+</section>
+<section id="ky-luat-chong-ro-ri-du-lieu-anti-data-leakage">
+<h3>2.4. Kỷ luật Chống Rò rỉ Dữ liệu (Anti-Data Leakage)<a class="headerlink" href="#ky-luat-chong-ro-ri-du-lieu-anti-data-leakage" title="Link to this heading">#</a></h3>
+<p>Toàn bộ các phép biến đổi có học tham số từ dữ liệu — <strong>MICE Imputer</strong>, <strong>Winsorizing quantiles</strong>, <strong>Hybrid Scalers</strong>, <strong>Target Encoding (out-of-fold)</strong>, <strong>RFECV</strong>, <strong>SMOTE/ADASYN/RUS</strong>, <strong>BPE Tokenizer</strong>, <strong>TF-IDF Vectorizer</strong> và <strong><code class="docutils literal notranslate"><span class="pre">SkipGramWord2Vec</span></code></strong> — đều tuân thủ quy trình <code class="docutils literal notranslate"><span class="pre">fit</span></code> trên tập huấn luyện và <code class="docutils literal notranslate"><span class="pre">transform</span></code> trên tập kiểm thử; MI và hiệu năng Naive Bayes của Mục 4 cũng chỉ học từ Train. Việc không áp dụng SMOTE hay loại bỏ ngoại lai trên tập Test bảo đảm các chỉ số phản ánh đúng hiệu năng trên phân phối thực tế. Các phân tích EDA ở Chương 1 và Chương 3 chạy trên toàn bộ <span class="math notranslate nohighlight">\(15.000\)</span> mẫu nhưng chỉ nhằm chẩn đoán, không học tham số cho mô hình nên không gây rò rỉ.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="thao-luan-han-che-va-huong-mo-rong">
+<h2>3. Thảo luận Hạn chế và Hướng Mở rộng<a class="headerlink" href="#thao-luan-han-che-va-huong-mo-rong" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p><strong>Giả định của MICE và Little’s MCAR:</strong> Kiểm định Little’s MCAR dùng thuật toán EM với giả định <strong>phân phối chuẩn đa biến</strong>, trong khi D’Agostino–Pearson đã bác bỏ chuẩn cho cả <span class="math notranslate nohighlight">\(17\)</span> biến số, nên kết luận chỉ mang tính định hướng. <code class="docutils literal notranslate"><span class="pre">IterativeImputer</span></code> (ước lượng mặc định <code class="docutils literal notranslate"><span class="pre">BayesianRidge</span></code>) giả định quan hệ tuyến tính giữa các biến và chỉ thực hiện điền khuyết đơn. Với các biến khí tượng tương tác phi tuyến (điểm sương, độ ẩm, lượng mưa), mở rộng sang <strong>MICE với Random Forest/ExtraTrees</strong> hoặc <strong>MissForest</strong> có thể giảm thêm sai số.</p></li>
+<li><p><strong>Giới hạn độ dài ngữ cảnh của Sentence Transformer:</strong> <code class="docutils literal notranslate"><span class="pre">all-MiniLM-L6-v2</span></code> cắt chuỗi vượt quá <span class="math notranslate nohighlight">\(256\)</span> token. Với độ dài trung bình <span class="math notranslate nohighlight">\(\approx 240\)</span> từ (nhiều review dài hơn nhiều), một phần đáng kể review bị cắt phần kết luận. Có thể thử mô hình hỗ trợ ngữ cảnh dài hơn (như <code class="docutils literal notranslate"><span class="pre">BAAI/bge-base-en-v1.5</span></code>), kỹ thuật <em>chunking + mean pooling</em>, hoặc fine-tune cho bài toán cảm xúc.</p></li>
+<li><p><strong>Hạn chế của pipeline văn bản:</strong> Bước lọc ký tự đặc biệt tách <code class="docutils literal notranslate"><span class="pre">don't</span></code> thành <code class="docutils literal notranslate"><span class="pre">don</span></code> + <code class="docutils literal notranslate"><span class="pre">t</span></code>, tạo token một ký tự và làm mất dạng phủ định nguyên vẹn; nên giữ dấu nháy đơn trong từ hoặc mở rộng viết tắt (<code class="docutils literal notranslate"><span class="pre">n't</span></code> <span class="math notranslate nohighlight">\(\rightarrow\)</span> <code class="docutils literal notranslate"><span class="pre">not</span></code>). Thí nghiệm stop words chỉ thử unigram với Naive Bayes; MI tính trên số đếm thô nên bị thổi phồng với từ tần suất cao (nên dùng đặc trưng nhị phân); Punkt không tách câu khi thiếu khoảng trắng sau dấu chấm; kích thước từ điển BPE (<span class="math notranslate nohighlight">\(8.000\)</span>) chưa được tinh chỉnh.</p></li>
+<li><p><strong>Phạm vi thực nghiệm:</strong> Chỉ dùng mẫu <span class="math notranslate nohighlight">\(15.000\)</span> trong <span class="math notranslate nohighlight">\(50.000\)</span> văn bản (và <span class="math notranslate nohighlight">\(15.000\)</span> trong <span class="math notranslate nohighlight">\(145.460\)</span> bản ghi thời tiết), một lần chia Train/Test với <code class="docutils literal notranslate"><span class="pre">random_state=42</span></code>; chưa lặp lại nhiều seed nên chênh lệch nhỏ (như giữa các phương pháp stemming) chưa thể kết luận chắc chắn.</p></li>
+<li><p><strong>Cấu trúc chuỗi thời gian và không gian địa lý:</strong> <code class="docutils literal notranslate"><span class="pre">weatherAUS</span></code> mang bản chất chuỗi thời gian theo từng trạm (<code class="docutils literal notranslate"><span class="pre">Date</span></code>, <code class="docutils literal notranslate"><span class="pre">Location</span></code>). Phân chia Train/Test theo mốc thời gian (<strong>Time-based Split</strong>) kết hợp đặc trưng trễ (<strong>Lag Features</strong> <span class="math notranslate nohighlight">\(1\)</span>–<span class="math notranslate nohighlight">\(3\)</span> ngày trước tại cùng trạm) sẽ phản ánh sát hơn điều kiện vận hành thực tế.</p></li>
+</ol>
+<hr class="docutils" />
+<p>Toàn bộ mã nguồn thực thi, kiểm định thống kê và biểu đồ trực quan hóa của bốn chương đều được lưu trữ công khai và có thể tái sản xuất thông qua cuốn Jupyter Book này.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="04_preprocessing_text.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Chương 4: Pipeline Tiền xử lý Dữ liệu Văn bản và Biểu diễn Ngữ nghĩa</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tong-hop-ket-qua-theo-tung-chuong">1. Tổng hợp Kết quả Theo từng Chương</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nhanh-du-lieu-bang-lnqb-weatheraus-chuong-1-chuong-2">1.1. Nhánh Dữ liệu Bảng (<code class="docutils literal notranslate"><span class="pre">LNQB/weatherAUS</span></code> — Chương 1 &amp; Chương 2)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nhanh-du-lieu-van-ban-stanfordnlp-imdb-chuong-3-chuong-4">1.2. Nhánh Dữ liệu Văn bản (<code class="docutils literal notranslate"><span class="pre">stanfordnlp/imdb</span></code> — Chương 3 &amp; Chương 4)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-so-sanh-xuyen-suot-hai-mien-du-lieu">2. Phân tích So sánh Xuyên suốt Hai Miền Dữ liệu</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bieu-dien-thua-chieu-cao-vs-bieu-dien-day-dac-nen-chieu">2.1. Biểu diễn Thưa Chiều cao vs. Biểu diễn Dày đặc Nén chiều</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#su-le-thuoc-vao-dac-thu-mien-ung-dung-domain-driven-preprocessing">2.2. Sự lệ thuộc vào Đặc thù Miền Ứng dụng (Domain-Driven Preprocessing)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tam-quan-trong-cua-thiet-ke-thuoc-do-danh-gia-dung-ban-chat">2.3. Tầm quan trọng của Thiết kế Thước đo Đánh giá Đúng bản chất</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#ky-luat-chong-ro-ri-du-lieu-anti-data-leakage">2.4. Kỷ luật Chống Rò rỉ Dữ liệu (Anti-Data Leakage)</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#thao-luan-han-che-va-huong-mo-rong">3. Thảo luận Hạn chế và Hướng Mở rộng</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Quoc Bao
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

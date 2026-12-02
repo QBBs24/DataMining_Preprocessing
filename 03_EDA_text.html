@@ -1,0 +1,1868 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Chương 3: Phân tích Khám phá Dữ liệu Văn bản (Text EDA) &#8212; Đồ án Tiền xử lý Dữ liệu - Khai phá Dữ liệu</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '03_EDA_text';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Chương 4: Pipeline Tiền xử lý Dữ liệu Văn bản và Biểu diễn Ngữ nghĩa" href="04_preprocessing_text.html" />
+    <link rel="prev" title="Chương 2: Pipeline Tiền xử lý Dữ liệu Bảng và Đánh giá Định lượng" href="02_preprocessing_tabular.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Đồ án Tiền xử lý Dữ liệu - Khai phá Dữ liệu</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="index.html">
+                    Đồ án Tiền xử lý Dữ liệu — Khai phá Dữ liệu
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01_EDA_tabular.html">Chương 1: EDA Chuyên sâu Dữ liệu Bảng (Weather AUS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02_preprocessing_tabular.html">Chương 2: Pipeline Tiền xử lý Dữ liệu Bảng</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Chương 3: EDA Chuyên sâu Dữ liệu Văn bản (IMDB 50K)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_preprocessing_text.html">Chương 4: Pipeline Tiền xử lý Văn bản &amp; Biểu diễn Ngữ nghĩa</a></li>
+<li class="toctree-l1"><a class="reference internal" href="report.html">Chương 5: Thảo luận, So sánh &amp; Đánh giá Tổng hợp</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/QBBs24/DataMining_Preprocessing" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/QBBs24/DataMining_Preprocessing/issues/new?title=Issue%20on%20page%20%2F03_EDA_text.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/03_EDA_text.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Chương 3: Phân tích Khám phá Dữ liệu Văn bản (Text EDA)</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gioi-thieu-tap-du-lieu-va-chuan-bi-du-lieu-dau-vao">1. Giới thiệu tập dữ liệu và Chuẩn bị dữ liệu đầu vào</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-phoi-do-dai-van-ban-va-kiem-dinh-mannwhitney-u">2. Phân phối Độ dài Văn bản và Kiểm định Mann–Whitney U</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dinh-nghia-chi-so-do-dai-va-co-so-kiem-dinh">2.1. Định nghĩa chỉ số độ dài và Cơ sở kiểm định</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nhan-xet-ket-qua-phan-phoi-do-dai">2.2. Nhận xét kết quả Phân phối Độ dài</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-tu-vung-pho-bien-word-cloud-va-type-token-ratio-ttr">3. Phân tích Từ vựng Phổ biến, Word Cloud và Type-Token Ratio (TTR)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#co-so-ly-thuyet-ve-do-phong-phu-tu-vung-lexical-diversity">3.1. Cơ sở lý thuyết về Độ phong phú Từ vựng (Lexical Diversity)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-ket-qua-tu-vung-va-nhan-xet-phe-binh">3.2. Phân tích kết quả Từ vựng và Nhận xét phê bình</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-phan-phoi-tu-vung-theo-dinh-luat-zipf">4. Phân tích Phân phối Từ vựng theo Định luật Zipf</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#co-so-ly-thuyet-va-mo-hinh-hoi-quy-log-log">4.1. Cơ sở lý thuyết và Mô hình hồi quy Log-Log</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-muc-do-tuan-thu-dinh-luat-zipf">4.2. Phân tích mức độ tuân thủ Định luật Zipf</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="chuong-3-phan-tich-kham-pha-du-lieu-van-ban-text-eda">
+<h1>Chương 3: Phân tích Khám phá Dữ liệu Văn bản (Text EDA)<a class="headerlink" href="#chuong-3-phan-tich-kham-pha-du-lieu-van-ban-text-eda" title="Link to this heading">#</a></h1>
+<section id="gioi-thieu-tap-du-lieu-va-chuan-bi-du-lieu-dau-vao">
+<h2>1. Giới thiệu tập dữ liệu và Chuẩn bị dữ liệu đầu vào<a class="headerlink" href="#gioi-thieu-tap-du-lieu-va-chuan-bi-du-lieu-dau-vao" title="Link to this heading">#</a></h2>
+<p>Tập dữ liệu sử dụng cho Phần (b) là <strong>IMDB Dataset of 50K Movie Reviews (<code class="docutils literal notranslate"><span class="pre">stanfordnlp/imdb</span></code>)</strong>, gồm các bài đánh giá phim bằng tiếng Anh được gán nhãn nhị phân theo cảm xúc: <code class="docutils literal notranslate"><span class="pre">negative</span></code> (<span class="math notranslate nohighlight">\(0\)</span>) và <code class="docutils literal notranslate"><span class="pre">positive</span></code> (<span class="math notranslate nohighlight">\(1\)</span>).</p>
+<p>Để đảm bảo tính tái sản xuất (reproducibility), không lưu trữ dữ liệu thô trong repository và tối ưu bộ nhớ cho bước tính ma trận tương đồng từng đôi một (pairwise cosine similarity) ở Chương 4, quy trình chuẩn bị dữ liệu thực hiện:</p>
+<ol class="arabic simple">
+<li><p><strong>Tải dữ liệu tự động:</strong> Tải tập <code class="docutils literal notranslate"><span class="pre">train</span></code> (<span class="math notranslate nohighlight">\(25.000\)</span> mẫu) và <code class="docutils literal notranslate"><span class="pre">test</span></code> (<span class="math notranslate nohighlight">\(25.000\)</span> mẫu) từ Hugging Face (<code class="docutils literal notranslate"><span class="pre">stanfordnlp/imdb</span></code>), gộp thành tập gốc <span class="math notranslate nohighlight">\(50.000\)</span> văn bản và lưu vào <code class="docutils literal notranslate"><span class="pre">../data/raw/imdb_50k.csv</span></code> nếu chưa tồn tại.</p></li>
+<li><p><strong>Lấy mẫu phân tầng (Stratified Sampling):</strong> Trích xuất ngẫu nhiên có kiểm soát <span class="math notranslate nohighlight">\(n = 15.000\)</span> đánh giá (<code class="docutils literal notranslate"><span class="pre">random_state=42</span></code>, gồm <span class="math notranslate nohighlight">\(7.500\)</span> <code class="docutils literal notranslate"><span class="pre">negative</span></code> và <span class="math notranslate nohighlight">\(7.500\)</span> <code class="docutils literal notranslate"><span class="pre">positive</span></code>), thỏa mãn yêu cầu <span class="math notranslate nohighlight">\(n \ge 10.000\)</span> mẫu của đề bài và lưu tại <code class="docutils literal notranslate"><span class="pre">../data/processed/imdb_sampled.csv</span></code> để sử dụng đồng nhất cho Chương 4.</p></li>
+<li><p><strong>Nguyên tắc Text EDA trước tiền xử lý:</strong> Toàn bộ thống kê độ dài, từ vựng phổ biến, Type-Token Ratio (TTR) và phân phối Zipf được thực hiện trực tiếp trên <strong>văn bản thô nguyên bản</strong> (chỉ tách từ cơ bản theo khoảng trắng/tách từ thô) nhằm phản ánh trung thực hiện trạng nhiễu (thẻ HTML <code class="docutils literal notranslate"><span class="pre">&lt;br</span> <span class="pre">/&gt;</span></code>, dấu câu, chữ hoa/thường) trước khi áp dụng pipeline làm sạch ở Chương 4.</p></li>
+</ol>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">matplotlib</span> inline
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"HF_HUB_DISABLE_PROGRESS_BARS"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"1"</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"TQDM_DISABLE"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"1"</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">tqdm</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tqdm.auto</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tqdm.autonotebook</span>
+<span class="n">tqdm</span><span class="o">.</span><span class="n">auto</span><span class="o">.</span><span class="n">tqdm</span> <span class="o">=</span> <span class="n">tqdm</span><span class="o">.</span><span class="n">tqdm</span>
+<span class="n">tqdm</span><span class="o">.</span><span class="n">auto</span><span class="o">.</span><span class="n">trange</span> <span class="o">=</span> <span class="n">tqdm</span><span class="o">.</span><span class="n">trange</span>
+<span class="n">tqdm</span><span class="o">.</span><span class="n">autonotebook</span><span class="o">.</span><span class="n">tqdm</span> <span class="o">=</span> <span class="n">tqdm</span><span class="o">.</span><span class="n">tqdm</span>
+<span class="n">tqdm</span><span class="o">.</span><span class="n">autonotebook</span><span class="o">.</span><span class="n">trange</span> <span class="o">=</span> <span class="n">tqdm</span><span class="o">.</span><span class="n">trange</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span><span class="p">,</span> <span class="n">concatenate_datasets</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datasets.utils.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">disable_progress_bar</span><span class="p">;</span> <span class="n">disable_progress_bar</span><span class="p">()</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
+
+<span class="n">RANDOM_STATE</span> <span class="o">=</span> <span class="mi">42</span>
+<span class="n">SAMPLE_SIZE</span> <span class="o">=</span> <span class="mi">15000</span>
+<span class="n">HF_TEXT_REPO</span> <span class="o">=</span> <span class="s2">"stanfordnlp/imdb"</span>
+
+<span class="n">RAW_TEXT_PATH</span> <span class="o">=</span> <span class="s2">"../data/raw/imdb_50k.csv"</span>
+<span class="n">SAMPLED_TEXT_PATH</span> <span class="o">=</span> <span class="s2">"../data/processed/imdb_sampled.csv"</span>
+
+<span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">RAW_TEXT_PATH</span><span class="p">),</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">SAMPLED_TEXT_PATH</span><span class="p">),</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># 1. Tải dữ liệu gốc từ Hugging Face nếu chưa có trên đĩa</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">RAW_TEXT_PATH</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Đang tải dữ liệu từ Hugging Face (</span><span class="si">{</span><span class="n">HF_TEXT_REPO</span><span class="si">}</span><span class="s2">)..."</span><span class="p">)</span>
+    <span class="n">ds</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="n">HF_TEXT_REPO</span><span class="p">)</span>
+    <span class="n">full_ds</span> <span class="o">=</span> <span class="n">concatenate_datasets</span><span class="p">([</span><span class="n">ds</span><span class="p">[</span><span class="s2">"train"</span><span class="p">],</span> <span class="n">ds</span><span class="p">[</span><span class="s2">"test"</span><span class="p">]])</span>
+    <span class="n">df_raw</span> <span class="o">=</span> <span class="n">full_ds</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">()</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"text"</span><span class="p">:</span> <span class="s2">"review"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="s2">"sentiment"</span><span class="p">})</span>
+    <span class="n">df_raw</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">RAW_TEXT_PATH</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Tải và lưu dữ liệu thô thành công."</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">df_raw</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">RAW_TEXT_PATH</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Đã nạp dữ liệu thô từ thư mục cục bộ."</span><span class="p">)</span>
+
+<span class="c1"># Chuẩn hóa đồng nhất cả 2 cột: sentiment (0/1) và sentiment_label ("negative"/"positive")</span>
+<span class="k">if</span> <span class="n">df_raw</span><span class="p">[</span><span class="s2">"sentiment"</span><span class="p">]</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="nb">object</span><span class="p">:</span>
+    <span class="n">df_raw</span><span class="p">[</span><span class="s2">"sentiment_label"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_raw</span><span class="p">[</span><span class="s2">"sentiment"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
+    <span class="n">df_raw</span><span class="p">[</span><span class="s2">"sentiment"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_raw</span><span class="p">[</span><span class="s2">"sentiment_label"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">({</span><span class="s2">"negative"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"positive"</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">df_raw</span><span class="p">[</span><span class="s2">"sentiment"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_raw</span><span class="p">[</span><span class="s2">"sentiment"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+    <span class="n">df_raw</span><span class="p">[</span><span class="s2">"sentiment_label"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_raw</span><span class="p">[</span><span class="s2">"sentiment"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">({</span><span class="mi">0</span><span class="p">:</span> <span class="s2">"negative"</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="s2">"positive"</span><span class="p">})</span>
+
+<span class="c1"># 2. Lấy mẫu phân tầng 15.000 văn bản</span>
+<span class="n">df_text</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span>
+    <span class="n">df_raw</span><span class="p">,</span>
+    <span class="n">train_size</span><span class="o">=</span><span class="n">SAMPLE_SIZE</span><span class="p">,</span>
+    <span class="n">stratify</span><span class="o">=</span><span class="n">df_raw</span><span class="p">[</span><span class="s2">"sentiment"</span><span class="p">],</span>
+    <span class="n">random_state</span><span class="o">=</span><span class="n">RANDOM_STATE</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">df_text</span> <span class="o">=</span> <span class="n">df_text</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># Lưu tập mẫu chuẩn hóa để Chương 4 sử dụng đồng nhất</span>
+<span class="n">df_text</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">SAMPLED_TEXT_PATH</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="c1"># Lưu các thông số tổng quan vào biến Python</span>
+<span class="n">n_docs</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">df_text</span><span class="p">)</span>
+<span class="n">class_counts</span> <span class="o">=</span> <span class="n">df_text</span><span class="p">[</span><span class="s2">"sentiment_label"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
+<span class="n">null_count</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">df_text</span><span class="p">[</span><span class="s2">"review"</span><span class="p">]</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Kích thước tập gốc       : </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_raw</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> văn bản"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Kích thước tập mẫu EDA   : </span><span class="si">{</span><span class="n">n_docs</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> văn bản"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Phân bố nhãn cảm xúc     : </span><span class="si">{</span><span class="n">class_counts</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Số giá trị thiếu (NaN)   : </span><span class="si">{</span><span class="n">null_count</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_text</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>D:\DataMining_Preprocessing\.venv\Lib\site-packages\tqdm\auto.py:21: TqdmWarning: IProgress not found. Please update jupyter and ipywidgets. See https://ipywidgets.readthedocs.io/en/stable/user_install.html
+  from .autonotebook import tqdm as notebook_tqdm
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Đã nạp dữ liệu thô từ thư mục cục bộ.
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>------------------------------------------------------------
+Kích thước tập gốc       : 50,000 văn bản
+Kích thước tập mẫu EDA   : 15,000 văn bản
+Phân bố nhãn cảm xúc     : {'positive': 7500, 'negative': 7500}
+Số giá trị thiếu (NaN)   : 0
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>review</th>
+      <th>sentiment</th>
+      <th>sentiment_label</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>This movie is horrible- in a 'so bad it's good...</td>
+      <td>1</td>
+      <td>positive</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>My main problem with the film is that it goes ...</td>
+      <td>1</td>
+      <td>positive</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>I had to endure teen-aged, high school angst a...</td>
+      <td>0</td>
+      <td>negative</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="phan-phoi-do-dai-van-ban-va-kiem-dinh-mannwhitney-u">
+<h2>2. Phân phối Độ dài Văn bản và Kiểm định Mann–Whitney U<a class="headerlink" href="#phan-phoi-do-dai-van-ban-va-kiem-dinh-mannwhitney-u" title="Link to this heading">#</a></h2>
+<section id="dinh-nghia-chi-so-do-dai-va-co-so-kiem-dinh">
+<h3>2.1. Định nghĩa chỉ số độ dài và Cơ sở kiểm định<a class="headerlink" href="#dinh-nghia-chi-so-do-dai-va-co-so-kiem-dinh" title="Link to this heading">#</a></h3>
+<p>Trên tập dữ liệu thô, mỗi văn bản <span class="math notranslate nohighlight">\(d_i\)</span> được đo lường qua hai đại lượng:</p>
+<ul class="simple">
+<li><p><strong>Độ dài theo ký tự (<span class="math notranslate nohighlight">\(L_{\text{char}}\)</span>):</strong> Tổng số ký tự trong chuỗi gốc (bao gồm chữ cái, số, dấu câu, khoảng trắng và thẻ HTML).</p></li>
+<li><p><strong>Độ dài theo từ (<span class="math notranslate nohighlight">\(L_{\text{word}}\)</span>):</strong> Số lượng token tách theo khoảng trắng (<code class="docutils literal notranslate"><span class="pre">review.split()</span></code>).</p></li>
+</ul>
+<p>Vì độ dài văn bản tự nhiên thường lệch phải mạnh (skewed right) với nhiều bình luận rất dài ở phần đuôi, giả định phân phối chuẩn của kiểm định <span class="math notranslate nohighlight">\(t\)</span>-test không được thỏa mãn. Do đó, kiểm định phi tham số <strong>Mann–Whitney U test</strong> (Wilcoxon rank-sum test) được sử dụng để kiểm tra xem phân phối độ dài giữa hai lớp <code class="docutils literal notranslate"><span class="pre">negative</span></code> (<span class="math notranslate nohighlight">\(n_0 = 7.500\)</span>) và <code class="docutils literal notranslate"><span class="pre">positive</span></code> (<span class="math notranslate nohighlight">\(n_1 = 7.500\)</span>) có sự khác biệt có ý nghĩa thống kê hay không:</p>
+<div class="math notranslate nohighlight">
+\[U_0 = n_0 n_1 + \frac{n_0(n_0 + 1)}{2} - R_0, \quad U = \min(U_0, U_1)\]</div>
+<p>Trong đó <span class="math notranslate nohighlight">\(R_0\)</span> là tổng thứ hạng (rank sum) của nhóm <code class="docutils literal notranslate"><span class="pre">negative</span></code> sau khi gộp chung hai mẫu và sắp xếp tăng dần. Giả thuyết kiểm định (<span class="math notranslate nohighlight">\(\alpha = 0.05\)</span>):</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(H_0\)</span>: Hai lớp có cùng phân phối độ dài văn bản (<span class="math notranslate nohighlight">\(P(X_{\text{neg}} &gt; X_{\text{pos}}) = 0.5\)</span>).</p></li>
+<li><p><span class="math notranslate nohighlight">\(H_1\)</span>: Có sự khác biệt có ý nghĩa thống kê về độ dài văn bản giữa hai lớp (<span class="math notranslate nohighlight">\(p\text{-value} \le 0.05\)</span>).</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
+
+<span class="n">sns</span><span class="o">.</span><span class="n">set_theme</span><span class="p">(</span><span class="n">style</span><span class="o">=</span><span class="s2">"whitegrid"</span><span class="p">,</span> <span class="n">font_scale</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+
+<span class="c1"># Tính số ký tự và số từ (tách theo khoảng trắng trên văn bản thô)</span>
+<span class="n">df_text</span><span class="p">[</span><span class="s2">"char_len"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_text</span><span class="p">[</span><span class="s2">"review"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">len</span><span class="p">()</span>
+<span class="n">df_text</span><span class="p">[</span><span class="s2">"word_len"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_text</span><span class="p">[</span><span class="s2">"review"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">split</span><span class="p">()</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">len</span><span class="p">()</span>
+
+<span class="c1"># Bảng thống kê mô tả theo từng lớp</span>
+<span class="n">length_summary</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">metric</span><span class="p">,</span> <span class="n">col_name</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"Số từ (Word count)"</span><span class="p">,</span> <span class="s2">"word_len"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Số ký tự (Char count)"</span><span class="p">,</span> <span class="s2">"char_len"</span><span class="p">)]:</span>
+    <span class="k">for</span> <span class="n">lbl</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"negative"</span><span class="p">,</span> <span class="s2">"positive"</span><span class="p">]:</span>
+        <span class="n">sub</span> <span class="o">=</span> <span class="n">df_text</span><span class="p">[</span><span class="n">df_text</span><span class="p">[</span><span class="s2">"sentiment_label"</span><span class="p">]</span> <span class="o">==</span> <span class="n">lbl</span><span class="p">][</span><span class="n">col_name</span><span class="p">]</span>
+        <span class="n">length_summary</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+            <span class="s2">"Chỉ số"</span><span class="p">:</span> <span class="n">metric</span><span class="p">,</span>
+            <span class="s2">"Nhãn lớp"</span><span class="p">:</span> <span class="n">lbl</span><span class="p">,</span>
+            <span class="s2">"Mean"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">sub</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="mi">2</span><span class="p">),</span>
+            <span class="s2">"Std"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">sub</span><span class="o">.</span><span class="n">std</span><span class="p">()),</span> <span class="mi">2</span><span class="p">),</span>
+            <span class="s2">"Median (Q2)"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">sub</span><span class="o">.</span><span class="n">median</span><span class="p">()),</span> <span class="mi">2</span><span class="p">),</span>
+            <span class="s2">"IQR (Q3 - Q1)"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">sub</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.75</span><span class="p">)</span> <span class="o">-</span> <span class="n">sub</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="mf">0.25</span><span class="p">)),</span> <span class="mi">2</span><span class="p">),</span>
+            <span class="s2">"Min"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">sub</span><span class="o">.</span><span class="n">min</span><span class="p">()),</span>
+            <span class="s2">"Max"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">sub</span><span class="o">.</span><span class="n">max</span><span class="p">()),</span>
+        <span class="p">})</span>
+
+<span class="n">length_summary_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">length_summary</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">length_summary_df</span><span class="p">)</span>
+
+<span class="c1"># Kiểm định Mann-Whitney U test hai phía (two-sided)</span>
+<span class="n">neg_df</span> <span class="o">=</span> <span class="n">df_text</span><span class="p">[</span><span class="n">df_text</span><span class="p">[</span><span class="s2">"sentiment_label"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"negative"</span><span class="p">]</span>
+<span class="n">pos_df</span> <span class="o">=</span> <span class="n">df_text</span><span class="p">[</span><span class="n">df_text</span><span class="p">[</span><span class="s2">"sentiment_label"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"positive"</span><span class="p">]</span>
+
+<span class="n">u_word</span><span class="p">,</span> <span class="n">p_word</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">mannwhitneyu</span><span class="p">(</span><span class="n">neg_df</span><span class="p">[</span><span class="s2">"word_len"</span><span class="p">],</span> <span class="n">pos_df</span><span class="p">[</span><span class="s2">"word_len"</span><span class="p">],</span> <span class="n">alternative</span><span class="o">=</span><span class="s2">"two-sided"</span><span class="p">)</span>
+<span class="n">u_char</span><span class="p">,</span> <span class="n">p_char</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">mannwhitneyu</span><span class="p">(</span><span class="n">neg_df</span><span class="p">[</span><span class="s2">"char_len"</span><span class="p">],</span> <span class="n">pos_df</span><span class="p">[</span><span class="s2">"char_len"</span><span class="p">],</span> <span class="n">alternative</span><span class="o">=</span><span class="s2">"two-sided"</span><span class="p">)</span>
+
+<span class="n">mwu_results</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"word_len"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"U_stat"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">u_word</span><span class="p">),</span> <span class="s2">"p_value"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">p_word</span><span class="p">)},</span>
+    <span class="s2">"char_len"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"U_stat"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">u_char</span><span class="p">),</span> <span class="s2">"p_value"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">p_char</span><span class="p">)},</span>
+<span class="p">}</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Mann-Whitney U Test (Số từ)    : U = </span><span class="si">{</span><span class="n">u_word</span><span class="si">:</span><span class="s2">,.1f</span><span class="si">}</span><span class="s2"> | p-value = </span><span class="si">{</span><span class="n">p_word</span><span class="si">:</span><span class="s2">.4e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Mann-Whitney U Test (Số ký tự) : U = </span><span class="si">{</span><span class="n">u_char</span><span class="si">:</span><span class="s2">,.1f</span><span class="si">}</span><span class="s2"> | p-value = </span><span class="si">{</span><span class="n">p_char</span><span class="si">:</span><span class="s2">.4e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># Trực quan hóa Histogram + KDE và Boxplot theo lớp</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="n">palette</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"negative"</span><span class="p">:</span> <span class="s2">"#d6604d"</span><span class="p">,</span> <span class="s2">"positive"</span><span class="p">:</span> <span class="s2">"#4393c3"</span><span class="p">}</span>
+
+<span class="c1"># Hàng 1: Số từ</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">histplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df_text</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">"word_len"</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s2">"sentiment_label"</span><span class="p">,</span> <span class="n">kde</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+             <span class="n">palette</span><span class="o">=</span><span class="n">palette</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.45</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Phân phối Số từ theo Nhãn lớp (MWU p = </span><span class="si">{</span><span class="n">p_word</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Số từ (Words)"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1200</span><span class="p">)</span>
+
+<span class="n">sns</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df_text</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">"sentiment_label"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">"word_len"</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="n">palette</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Boxplot Số từ theo Nhãn lớp"</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Nhãn cảm xúc"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Số từ (Words)"</span><span class="p">)</span>
+
+<span class="c1"># Hàng 2: Số ký tự</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">histplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df_text</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">"char_len"</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s2">"sentiment_label"</span><span class="p">,</span> <span class="n">kde</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+             <span class="n">palette</span><span class="o">=</span><span class="n">palette</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.45</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Phân phối Số ký tự theo Nhãn lớp (MWU p = </span><span class="si">{</span><span class="n">p_char</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Số ký tự (Characters)"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">7000</span><span class="p">)</span>
+
+<span class="n">sns</span><span class="o">.</span><span class="n">boxplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df_text</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">"sentiment_label"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">"char_len"</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="n">palette</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Boxplot Số ký tự theo Nhãn lớp"</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Nhãn cảm xúc"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Số ký tự (Characters)"</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Chỉ số</th>
+      <th>Nhãn lớp</th>
+      <th>Mean</th>
+      <th>Std</th>
+      <th>Median (Q2)</th>
+      <th>IQR (Q3 - Q1)</th>
+      <th>Min</th>
+      <th>Max</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Số từ (Word count)</td>
+      <td>negative</td>
+      <td>231.61</td>
+      <td>165.32</td>
+      <td>177.0</td>
+      <td>154.00</td>
+      <td>8</td>
+      <td>1090</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Số từ (Word count)</td>
+      <td>positive</td>
+      <td>234.62</td>
+      <td>182.81</td>
+      <td>171.0</td>
+      <td>159.00</td>
+      <td>10</td>
+      <td>2278</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Số ký tự (Char count)</td>
+      <td>negative</td>
+      <td>1305.48</td>
+      <td>948.33</td>
+      <td>989.0</td>
+      <td>887.25</td>
+      <td>53</td>
+      <td>6445</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Số ký tự (Char count)</td>
+      <td>positive</td>
+      <td>1334.57</td>
+      <td>1061.35</td>
+      <td>965.0</td>
+      <td>925.00</td>
+      <td>67</td>
+      <td>12988</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>------------------------------------------------------------
+Mann-Whitney U Test (Số từ)    : U = 28,676,246.0 | p-value = 3.7634e-02
+Mann-Whitney U Test (Số ký tự) : U = 28,541,006.0 | p-value = 1.1669e-01
+</pre></div>
+</div>
+<img alt="_images/9d8914b0ae274e88aac3147ef2a47cdbf39a2262a7a7f780660382600ed8ad15.png" src="_images/9d8914b0ae274e88aac3147ef2a47cdbf39a2262a7a7f780660382600ed8ad15.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Effect size cho Mann-Whitney U</span>
+<span class="c1"># CLES = P(X_neg &gt; X_pos) + 0.5*P(X_neg = X_pos) = U / (n0*n1); rank-biserial r = 2*CLES - 1</span>
+<span class="n">n0</span><span class="p">,</span> <span class="n">n1</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">neg_df</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">pos_df</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"word_len"</span><span class="p">,</span> <span class="s2">"char_len"</span><span class="p">]:</span>
+    <span class="n">cles</span> <span class="o">=</span> <span class="n">mwu_results</span><span class="p">[</span><span class="n">key</span><span class="p">][</span><span class="s2">"U_stat"</span><span class="p">]</span> <span class="o">/</span> <span class="p">(</span><span class="n">n0</span> <span class="o">*</span> <span class="n">n1</span><span class="p">)</span>
+    <span class="n">mwu_results</span><span class="p">[</span><span class="n">key</span><span class="p">][</span><span class="s2">"CLES"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">cles</span><span class="p">)</span>
+    <span class="n">mwu_results</span><span class="p">[</span><span class="n">key</span><span class="p">][</span><span class="s2">"rank_biserial"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">cles</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"word_len"</span><span class="p">,</span> <span class="s2">"Số từ"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"char_len"</span><span class="p">,</span> <span class="s2">"Số ký tự"</span><span class="p">)]:</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">mwu_results</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">&lt;9</span><span class="si">}</span><span class="s2">: U = </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'U_stat'</span><span class="p">]</span><span class="si">:</span><span class="s2">,.1f</span><span class="si">}</span><span class="s2"> | p = </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'p_value'</span><span class="p">]</span><span class="si">:</span><span class="s2">.4e</span><span class="si">}</span><span class="s2"> | "</span>
+          <span class="sa">f</span><span class="s2">"CLES = </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'CLES'</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> | rank-biserial r = </span><span class="si">{</span><span class="n">r</span><span class="p">[</span><span class="s1">'rank_biserial'</span><span class="p">]</span><span class="si">:</span><span class="s2">+.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>------------------------------------------------------------
+Số từ    : U = 28,676,246.0 | p = 3.7634e-02 | CLES = 0.5098 | rank-biserial r = +0.0196
+Số ký tự : U = 28,541,006.0 | p = 1.1669e-01 | CLES = 0.5074 | rank-biserial r = +0.0148
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="nhan-xet-ket-qua-phan-phoi-do-dai">
+<h3>2.2. Nhận xét kết quả Phân phối Độ dài<a class="headerlink" href="#nhan-xet-ket-qua-phan-phoi-do-dai" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Hình thái phân phối:</strong> Cả số từ và số ký tự đều <strong>lệch phải mạnh</strong>. Giá trị trung bình lớn hơn rõ rệt so với trung vị (số từ: trung bình <span class="math notranslate nohighlight">\(\approx 232\)</span>–<span class="math notranslate nohighlight">\(235\)</span> so với trung vị <span class="math notranslate nohighlight">\(171\)</span>–<span class="math notranslate nohighlight">\(177\)</span>; số ký tự: <span class="math notranslate nohighlight">\(\approx 1.305\)</span>–<span class="math notranslate nohighlight">\(1.335\)</span> so với <span class="math notranslate nohighlight">\(965\)</span>–<span class="math notranslate nohighlight">\(989\)</span>), đồng thời độ lệch chuẩn lớn và giá trị cực đại kéo dài ở phần đuôi (tối đa <span class="math notranslate nohighlight">\(1.090\)</span> từ ở lớp <code class="docutils literal notranslate"><span class="pre">negative</span></code> và <span class="math notranslate nohighlight">\(2.278\)</span> từ ở lớp <code class="docutils literal notranslate"><span class="pre">positive</span></code>). Do đó, <strong>trung vị và IQR</strong> là thước đo mô tả phù hợp hơn trung bình và độ lệch chuẩn.</p></li>
+<li><p><strong>Kết quả kiểm định Mann–Whitney U</strong> (<span class="math notranslate nohighlight">\(\alpha = 0.05\)</span>, hai phía):</p>
+<ul class="simple">
+<li><p><strong>Số từ:</strong> <span class="math notranslate nohighlight">\(p = 0.0376 &lt; 0.05\)</span> nên bác bỏ <span class="math notranslate nohighlight">\(H_0\)</span>, tức có khác biệt có ý nghĩa thống kê về phân phối số từ giữa hai lớp.</p></li>
+<li><p><strong>Số ký tự:</strong> <span class="math notranslate nohighlight">\(p = 0.1167 &gt; 0.05\)</span> nên không đủ bằng chứng để bác bỏ <span class="math notranslate nohighlight">\(H_0\)</span>.</p></li>
+<li><p>Hai chỉ số cho kết luận không nhất quán và đều nằm gần ngưỡng <span class="math notranslate nohighlight">\(0.05\)</span>, cho thấy khác biệt nếu có thì rất mỏng manh.</p></li>
+</ul>
+</li>
+<li><p><strong>Độ lớn hiệu ứng (effect size):</strong> Xác suất ưu thế <span class="math notranslate nohighlight">\(\text{CLES} = U/(n_0 n_1) \approx 0.51\)</span> và hệ số tương quan hạng–nhị phân <span class="math notranslate nohighlight">\(|r| \approx 0.02\)</span> (số từ), <span class="math notranslate nohighlight">\(\approx 0.015\)</span> (số ký tự) đều <strong>xấp xỉ 0</strong>. Nghĩa là nếu chọn ngẫu nhiên một review <code class="docutils literal notranslate"><span class="pre">negative</span></code> và một review <code class="docutils literal notranslate"><span class="pre">positive</span></code>, khả năng review nào dài hơn gần như là 50/50. Vì vậy, kết quả có ý nghĩa thống kê ở số từ chủ yếu nhờ cỡ mẫu lớn (<span class="math notranslate nohighlight">\(n_0 = n_1 = 7.500\)</span>), <strong>không có ý nghĩa thực tiễn</strong>.</p></li>
+<li><p><strong>Hệ quả cho tiền xử lý (Chương 4):</strong> Độ dài văn bản gần như không phân biệt được hai lớp, nên mô hình khó “học tắt” theo độ dài và các biểu diễn dựa trên tần suất thô (BoW) ít bị thiên lệch bởi yếu tố này. Tuy nhiên, phân phối lệch phải với các review rất dài vẫn đòi hỏi chuẩn hóa độ dài vector (ví dụ L2 normalization trong TF-IDF) hoặc giới hạn độ dài khi cần.</p></li>
+</ol>
+</section>
+</section>
+<section id="phan-tich-tu-vung-pho-bien-word-cloud-va-type-token-ratio-ttr">
+<h2>3. Phân tích Từ vựng Phổ biến, Word Cloud và Type-Token Ratio (TTR)<a class="headerlink" href="#phan-tich-tu-vung-pho-bien-word-cloud-va-type-token-ratio-ttr" title="Link to this heading">#</a></h2>
+<section id="co-so-ly-thuyet-ve-do-phong-phu-tu-vung-lexical-diversity">
+<h3>3.1. Cơ sở lý thuyết về Độ phong phú Từ vựng (Lexical Diversity)<a class="headerlink" href="#co-so-ly-thuyet-ve-do-phong-phu-tu-vung-lexical-diversity" title="Link to this heading">#</a></h3>
+<p>Để định lượng mức độ đa dạng từ vựng của từng lớp cảm xúc trên văn bản thô (chỉ tách token theo khoảng trắng để giữ nguyên hiện trạng chữ hoa/thường, dấu câu và thẻ HTML), chỉ số <strong>Type-Token Ratio (TTR)</strong> được tính toán:</p>
+<div class="math notranslate nohighlight">
+\[\text{TTR} = \frac{V}{N} = \frac{|\text{Số từ duy nhất (Types)}|}{|\text{Tổng số lượt từ xuất hiện (Tokens)}|} \in (0, 1]\]</div>
+<ul class="simple">
+<li><p><strong>Ý nghĩa:</strong> <span class="math notranslate nohighlight">\(\text{TTR}\)</span> càng cao chứng tỏ tập văn bản sử dụng vốn từ phong phú, ít lặp từ.</p></li>
+<li><p><strong>Lưu ý chuẩn hóa cỡ mẫu:</strong> Vì <span class="math notranslate nohighlight">\(V\)</span> tăng chậm hơn <span class="math notranslate nohighlight">\(N\)</span> theo quy luật Heaps (<span class="math notranslate nohighlight">\(V \propto N^\beta, \beta &lt; 1\)</span>), <span class="math notranslate nohighlight">\(\text{TTR}\)</span> toàn cục giảm khi tổng số token <span class="math notranslate nohighlight">\(N\)</span> tăng. Do đó, bên cạnh <span class="math notranslate nohighlight">\(\text{TTR}\)</span> toàn cục của mỗi lớp, ta tính thêm <strong><span class="math notranslate nohighlight">\(\text{TTR}\)</span> trung bình trên từng văn bản</strong> và <strong>Root TTR (<span class="math notranslate nohighlight">\(\text{RTTR} = \frac{V}{\sqrt{N}}\)</span>)</strong> để so sánh công bằng giữa hai lớp.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">Counter</span>
+
+<span class="c1"># Tách token thô theo khoảng trắng (giữ nguyên hiện trạng trước tiền xử lý)</span>
+<span class="n">neg_tokens</span> <span class="o">=</span> <span class="p">[</span><span class="n">tok</span> <span class="k">for</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">neg_df</span><span class="p">[</span><span class="s2">"review"</span><span class="p">]</span> <span class="k">for</span> <span class="n">tok</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">()]</span>
+<span class="n">pos_tokens</span> <span class="o">=</span> <span class="p">[</span><span class="n">tok</span> <span class="k">for</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">pos_df</span><span class="p">[</span><span class="s2">"review"</span><span class="p">]</span> <span class="k">for</span> <span class="n">tok</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">()]</span>
+<span class="n">all_tokens</span> <span class="o">=</span> <span class="n">neg_tokens</span> <span class="o">+</span> <span class="n">pos_tokens</span>
+
+<span class="n">neg_counter</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">neg_tokens</span><span class="p">)</span>
+<span class="n">pos_counter</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">pos_tokens</span><span class="p">)</span>
+
+<span class="c1"># Tính các chỉ số TTR theo lớp và toàn tập</span>
+<span class="n">ttr_records</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">ttr_results</span> <span class="o">=</span> <span class="p">{}</span>
+
+<span class="k">for</span> <span class="n">lbl</span><span class="p">,</span> <span class="n">toks</span><span class="p">,</span> <span class="n">sub_df</span> <span class="ow">in</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"negative"</span><span class="p">,</span> <span class="n">neg_tokens</span><span class="p">,</span> <span class="n">neg_df</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">pos_tokens</span><span class="p">,</span> <span class="n">pos_df</span><span class="p">),</span>
+    <span class="p">(</span><span class="s2">"Toàn tập (All)"</span><span class="p">,</span> <span class="n">all_tokens</span><span class="p">,</span> <span class="n">df_text</span><span class="p">),</span>
+<span class="p">]:</span>
+    <span class="n">n_tokens</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">toks</span><span class="p">)</span>
+    <span class="n">n_types</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">toks</span><span class="p">))</span>
+    <span class="n">corpus_ttr</span> <span class="o">=</span> <span class="n">n_types</span> <span class="o">/</span> <span class="n">n_tokens</span>
+    <span class="n">root_ttr</span> <span class="o">=</span> <span class="n">n_types</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">n_tokens</span><span class="p">)</span>
+    <span class="n">doc_ttr_mean</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">sub_df</span><span class="p">[</span><span class="s2">"review"</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">split</span><span class="p">()))</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">split</span><span class="p">()),</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+
+    <span class="n">ttr_results</span><span class="p">[</span><span class="n">lbl</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"total_tokens"</span><span class="p">:</span> <span class="n">n_tokens</span><span class="p">,</span>
+        <span class="s2">"unique_types"</span><span class="p">:</span> <span class="n">n_types</span><span class="p">,</span>
+        <span class="s2">"corpus_ttr"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">corpus_ttr</span><span class="p">),</span>
+        <span class="s2">"doc_ttr_mean"</span><span class="p">:</span> <span class="n">doc_ttr_mean</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="n">ttr_records</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+        <span class="s2">"Phân nhóm"</span><span class="p">:</span> <span class="n">lbl</span><span class="p">,</span>
+        <span class="s2">"Tổng số Tokens (N)"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n_tokens</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s2">"Số từ duy nhất / Types (V)"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n_types</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s2">"Corpus TTR (V/N)"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">corpus_ttr</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span>
+        <span class="s2">"Root TTR (V/√N)"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">root_ttr</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+        <span class="s2">"Mean Doc-level TTR"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">doc_ttr_mean</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+    <span class="p">})</span>
+
+<span class="n">ttr_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">ttr_records</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">ttr_df</span><span class="p">)</span>
+
+<span class="c1"># Bảng Top-50 từ phổ biến nhất theo từng lớp (song song để dễ đối chiếu)</span>
+<span class="n">top50_neg</span> <span class="o">=</span> <span class="n">neg_counter</span><span class="o">.</span><span class="n">most_common</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span>
+<span class="n">top50_pos</span> <span class="o">=</span> <span class="n">pos_counter</span><span class="o">.</span><span class="n">most_common</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span>
+
+<span class="n">top50_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"Hạng"</span><span class="p">:</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">51</span><span class="p">),</span>
+    <span class="s2">"Negative Token"</span><span class="p">:</span> <span class="p">[</span><span class="n">w</span> <span class="k">for</span> <span class="n">w</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">top50_neg</span><span class="p">],</span>
+    <span class="s2">"Neg Freq"</span><span class="p">:</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">top50_neg</span><span class="p">],</span>
+    <span class="s2">"Neg (%)"</span><span class="p">:</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">c</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">neg_tokens</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">top50_neg</span><span class="p">],</span>
+    <span class="s2">"Positive Token"</span><span class="p">:</span> <span class="p">[</span><span class="n">w</span> <span class="k">for</span> <span class="n">w</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">top50_pos</span><span class="p">],</span>
+    <span class="s2">"Pos Freq"</span><span class="p">:</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">top50_pos</span><span class="p">],</span>
+    <span class="s2">"Pos (%)"</span><span class="p">:</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">c</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">pos_tokens</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">top50_pos</span><span class="p">],</span>
+<span class="p">})</span>
+<span class="n">display</span><span class="p">(</span><span class="n">top50_df</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">render_custom_wordcloud</span><span class="p">(</span>
+    <span class="n">ax</span><span class="p">:</span> <span class="n">plt</span><span class="o">.</span><span class="n">Axes</span><span class="p">,</span>
+    <span class="n">counter_obj</span><span class="p">:</span> <span class="n">Counter</span><span class="p">,</span>
+    <span class="n">title</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">cmap_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"Blues"</span><span class="p">,</span>
+    <span class="n">max_words</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span>
+    <span class="n">seed</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">42</span><span class="p">,</span>
+<span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Tự cài đặt Word Cloud bằng thuật toán xoắn ốc Archimedean &amp; kiểm tra va chạm BBox trên Matplotlib."""</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">top_items</span> <span class="o">=</span> <span class="n">counter_obj</span><span class="o">.</span><span class="n">most_common</span><span class="p">(</span><span class="n">max_words</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">top_items</span><span class="p">:</span>
+        <span class="k">return</span>
+
+    <span class="n">freqs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">c</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">top_items</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">f_min</span><span class="p">,</span> <span class="n">f_max</span> <span class="o">=</span> <span class="n">freqs</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">freqs</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+    <span class="c1"># Chuẩn hóa phi tuyến (lũy thừa 0.65) để từ hạng 1 không át toàn bộ các từ phía sau</span>
+    <span class="n">norm_freqs</span> <span class="o">=</span> <span class="p">((</span><span class="n">freqs</span> <span class="o">-</span> <span class="n">f_min</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">f_max</span> <span class="o">-</span> <span class="n">f_min</span> <span class="o">+</span> <span class="mf">1e-9</span><span class="p">))</span> <span class="o">**</span> <span class="mf">0.65</span>
+    <span class="n">font_sizes</span> <span class="o">=</span> <span class="mf">10.0</span> <span class="o">+</span> <span class="n">norm_freqs</span> <span class="o">*</span> <span class="mf">34.0</span>  <span class="c1"># Cỡ chữ từ 10pt đến 44pt</span>
+
+    <span class="n">cmap</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">get_cmap</span><span class="p">(</span><span class="n">cmap_name</span><span class="p">)</span>
+    <span class="n">colors</span> <span class="o">=</span> <span class="p">[</span><span class="n">cmap</span><span class="p">(</span><span class="mf">0.45</span> <span class="o">+</span> <span class="mf">0.48</span> <span class="o">*</span> <span class="n">nf</span><span class="p">)</span> <span class="k">for</span> <span class="n">nf</span> <span class="ow">in</span> <span class="n">norm_freqs</span><span class="p">]</span>
+
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">([])</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([])</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_facecolor</span><span class="p">(</span><span class="s2">"white"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">spine</span> <span class="ow">in</span> <span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="n">spine</span><span class="o">.</span><span class="n">set_edgecolor</span><span class="p">(</span><span class="s2">"#d9d9d9"</span><span class="p">)</span>
+        <span class="n">spine</span><span class="o">.</span><span class="n">set_linewidth</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+
+    <span class="n">ax</span><span class="o">.</span><span class="n">figure</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">draw</span><span class="p">()</span>
+    <span class="n">renderer</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">figure</span><span class="o">.</span><span class="n">canvas</span><span class="o">.</span><span class="n">get_renderer</span><span class="p">()</span>
+    <span class="n">ax_bbox</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">get_window_extent</span><span class="p">(</span><span class="n">renderer</span><span class="p">)</span>
+
+    <span class="n">placed_bboxes</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="p">((</span><span class="n">word</span><span class="p">,</span> <span class="n">_</span><span class="p">),</span> <span class="n">fsize</span><span class="p">,</span> <span class="n">color</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">top_items</span><span class="p">,</span> <span class="n">font_sizes</span><span class="p">,</span> <span class="n">colors</span><span class="p">)):</span>
+        <span class="n">theta0</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+        <span class="c1"># Giữ các từ lớn nhất nằm ngang cho dễ đọc, xoay dọc ~22% các từ còn lại</span>
+        <span class="n">rotation</span> <span class="o">=</span> <span class="mi">90</span> <span class="k">if</span> <span class="p">(</span><span class="n">idx</span> <span class="o">&gt;</span> <span class="mi">3</span> <span class="ow">and</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mf">0.22</span><span class="p">)</span> <span class="k">else</span> <span class="mi">0</span>
+
+        <span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">650</span><span class="p">):</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">step</span> <span class="o">*</span> <span class="mf">0.18</span>
+            <span class="n">r</span> <span class="o">=</span> <span class="mf">0.0055</span> <span class="o">*</span> <span class="n">t</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">+</span> <span class="mf">1.15</span> <span class="o">*</span> <span class="n">r</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">theta0</span> <span class="o">+</span> <span class="n">t</span><span class="p">)</span>
+            <span class="n">y</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">+</span> <span class="mf">0.95</span> <span class="o">*</span> <span class="n">r</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta0</span> <span class="o">+</span> <span class="n">t</span><span class="p">)</span>
+
+            <span class="c1"># parse_math=False tránh lỗi khi token thô chứa ký tự '$'</span>
+            <span class="n">txt</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span>
+                <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">word</span><span class="p">,</span>
+                <span class="n">fontsize</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">fsize</span><span class="p">),</span>
+                <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span>
+                <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
+                <span class="n">ha</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+                <span class="n">va</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span>
+                <span class="n">rotation</span><span class="o">=</span><span class="n">rotation</span><span class="p">,</span>
+                <span class="n">parse_math</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="p">)</span>
+            <span class="n">bbox</span> <span class="o">=</span> <span class="n">txt</span><span class="o">.</span><span class="n">get_window_extent</span><span class="p">(</span><span class="n">renderer</span><span class="p">)</span><span class="o">.</span><span class="n">expanded</span><span class="p">(</span><span class="mf">1.06</span><span class="p">,</span> <span class="mf">1.10</span><span class="p">)</span>
+
+            <span class="n">in_bounds</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">bbox</span><span class="o">.</span><span class="n">x0</span> <span class="o">&gt;=</span> <span class="n">ax_bbox</span><span class="o">.</span><span class="n">x0</span> <span class="o">+</span> <span class="mi">4</span>
+                <span class="ow">and</span> <span class="n">bbox</span><span class="o">.</span><span class="n">x1</span> <span class="o">&lt;=</span> <span class="n">ax_bbox</span><span class="o">.</span><span class="n">x1</span> <span class="o">-</span> <span class="mi">4</span>
+                <span class="ow">and</span> <span class="n">bbox</span><span class="o">.</span><span class="n">y0</span> <span class="o">&gt;=</span> <span class="n">ax_bbox</span><span class="o">.</span><span class="n">y0</span> <span class="o">+</span> <span class="mi">4</span>
+                <span class="ow">and</span> <span class="n">bbox</span><span class="o">.</span><span class="n">y1</span> <span class="o">&lt;=</span> <span class="n">ax_bbox</span><span class="o">.</span><span class="n">y1</span> <span class="o">-</span> <span class="mi">4</span>
+            <span class="p">)</span>
+            <span class="k">if</span> <span class="n">in_bounds</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">bbox</span><span class="o">.</span><span class="n">overlaps</span><span class="p">(</span><span class="n">prev</span><span class="p">)</span> <span class="k">for</span> <span class="n">prev</span> <span class="ow">in</span> <span class="n">placed_bboxes</span><span class="p">):</span>
+                <span class="n">placed_bboxes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">bbox</span><span class="p">)</span>
+                <span class="k">break</span>
+            <span class="n">txt</span><span class="o">.</span><span class="n">remove</span><span class="p">()</span>
+
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+
+
+<span class="c1"># Vẽ Word Cloud tự cài đặt cho từng lớp từ bảng tần suất thô</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+<span class="n">render_custom_wordcloud</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">neg_counter</span><span class="p">,</span> <span class="s2">"Word Cloud — Lớp Negative (Dữ liệu thô)"</span><span class="p">,</span> <span class="n">cmap_name</span><span class="o">=</span><span class="s2">"Reds"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">RANDOM_STATE</span><span class="p">)</span>
+<span class="n">render_custom_wordcloud</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">pos_counter</span><span class="p">,</span> <span class="s2">"Word Cloud — Lớp Positive (Dữ liệu thô)"</span><span class="p">,</span> <span class="n">cmap_name</span><span class="o">=</span><span class="s2">"Blues"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">RANDOM_STATE</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Phân nhóm</th>
+      <th>Tổng số Tokens (N)</th>
+      <th>Số từ duy nhất / Types (V)</th>
+      <th>Corpus TTR (V/N)</th>
+      <th>Root TTR (V/√N)</th>
+      <th>Mean Doc-level TTR</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>negative</td>
+      <td>1,737,051</td>
+      <td>127,409</td>
+      <td>0.07335</td>
+      <td>96.67</td>
+      <td>0.7072</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>positive</td>
+      <td>1,759,635</td>
+      <td>132,164</td>
+      <td>0.07511</td>
+      <td>99.63</td>
+      <td>0.7018</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Toàn tập (All)</td>
+      <td>3,496,686</td>
+      <td>205,623</td>
+      <td>0.05881</td>
+      <td>109.96</td>
+      <td>0.7045</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Hạng</th>
+      <th>Negative Token</th>
+      <th>Neg Freq</th>
+      <th>Neg (%)</th>
+      <th>Positive Token</th>
+      <th>Pos Freq</th>
+      <th>Pos (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1</td>
+      <td>the</td>
+      <td>83523</td>
+      <td>4.808</td>
+      <td>the</td>
+      <td>88065</td>
+      <td>5.005</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2</td>
+      <td>a</td>
+      <td>45834</td>
+      <td>2.639</td>
+      <td>and</td>
+      <td>49681</td>
+      <td>2.823</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3</td>
+      <td>and</td>
+      <td>41405</td>
+      <td>2.384</td>
+      <td>a</td>
+      <td>47165</td>
+      <td>2.680</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>4</td>
+      <td>of</td>
+      <td>40733</td>
+      <td>2.345</td>
+      <td>of</td>
+      <td>45268</td>
+      <td>2.573</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>5</td>
+      <td>to</td>
+      <td>40581</td>
+      <td>2.336</td>
+      <td>to</td>
+      <td>38638</td>
+      <td>2.196</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>6</td>
+      <td>is</td>
+      <td>28648</td>
+      <td>1.649</td>
+      <td>is</td>
+      <td>32747</td>
+      <td>1.861</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>7</td>
+      <td>in</td>
+      <td>24007</td>
+      <td>1.382</td>
+      <td>in</td>
+      <td>27375</td>
+      <td>1.556</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>8</td>
+      <td>I</td>
+      <td>21592</td>
+      <td>1.243</td>
+      <td>I</td>
+      <td>18957</td>
+      <td>1.077</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>9</td>
+      <td>that</td>
+      <td>19409</td>
+      <td>1.117</td>
+      <td>that</td>
+      <td>18782</td>
+      <td>1.067</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>10</td>
+      <td>this</td>
+      <td>18881</td>
+      <td>1.087</td>
+      <td>it</td>
+      <td>16060</td>
+      <td>0.913</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>11</td>
+      <td>it</td>
+      <td>16600</td>
+      <td>0.956</td>
+      <td>this</td>
+      <td>15334</td>
+      <td>0.871</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>12</td>
+      <td>/&gt;&lt;br</td>
+      <td>15804</td>
+      <td>0.910</td>
+      <td>/&gt;&lt;br</td>
+      <td>14856</td>
+      <td>0.844</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>13</td>
+      <td>was</td>
+      <td>15721</td>
+      <td>0.905</td>
+      <td>as</td>
+      <td>14038</td>
+      <td>0.798</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>14</td>
+      <td>for</td>
+      <td>11930</td>
+      <td>0.687</td>
+      <td>with</td>
+      <td>13313</td>
+      <td>0.757</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>15</td>
+      <td>with</td>
+      <td>11768</td>
+      <td>0.677</td>
+      <td>was</td>
+      <td>12603</td>
+      <td>0.716</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>16</td>
+      <td>as</td>
+      <td>10861</td>
+      <td>0.625</td>
+      <td>for</td>
+      <td>12488</td>
+      <td>0.710</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>17</td>
+      <td>movie</td>
+      <td>10594</td>
+      <td>0.610</td>
+      <td>The</td>
+      <td>10024</td>
+      <td>0.570</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>18</td>
+      <td>The</td>
+      <td>10516</td>
+      <td>0.605</td>
+      <td>but</td>
+      <td>9959</td>
+      <td>0.566</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>19</td>
+      <td>but</td>
+      <td>10336</td>
+      <td>0.595</td>
+      <td>his</td>
+      <td>9458</td>
+      <td>0.537</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>20</td>
+      <td>on</td>
+      <td>9388</td>
+      <td>0.540</td>
+      <td>on</td>
+      <td>9144</td>
+      <td>0.520</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>21</td>
+      <td>have</td>
+      <td>9034</td>
+      <td>0.520</td>
+      <td>film</td>
+      <td>8608</td>
+      <td>0.489</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>22</td>
+      <td>are</td>
+      <td>8485</td>
+      <td>0.488</td>
+      <td>are</td>
+      <td>8561</td>
+      <td>0.487</td>
+    </tr>
+    <tr>
+      <th>22</th>
+      <td>23</td>
+      <td>be</td>
+      <td>8333</td>
+      <td>0.480</td>
+      <td>movie</td>
+      <td>7946</td>
+      <td>0.452</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>24</td>
+      <td>not</td>
+      <td>8301</td>
+      <td>0.478</td>
+      <td>you</td>
+      <td>7717</td>
+      <td>0.439</td>
+    </tr>
+    <tr>
+      <th>24</th>
+      <td>25</td>
+      <td>film</td>
+      <td>7903</td>
+      <td>0.455</td>
+      <td>not</td>
+      <td>7543</td>
+      <td>0.429</td>
+    </tr>
+    <tr>
+      <th>25</th>
+      <td>26</td>
+      <td>you</td>
+      <td>7828</td>
+      <td>0.451</td>
+      <td>have</td>
+      <td>7243</td>
+      <td>0.412</td>
+    </tr>
+    <tr>
+      <th>26</th>
+      <td>27</td>
+      <td>his</td>
+      <td>6847</td>
+      <td>0.394</td>
+      <td>be</td>
+      <td>7153</td>
+      <td>0.407</td>
+    </tr>
+    <tr>
+      <th>27</th>
+      <td>28</td>
+      <td>at</td>
+      <td>6585</td>
+      <td>0.379</td>
+      <td>by</td>
+      <td>6774</td>
+      <td>0.385</td>
+    </tr>
+    <tr>
+      <th>28</th>
+      <td>29</td>
+      <td>like</td>
+      <td>6145</td>
+      <td>0.354</td>
+      <td>he</td>
+      <td>6709</td>
+      <td>0.381</td>
+    </tr>
+    <tr>
+      <th>29</th>
+      <td>30</td>
+      <td>they</td>
+      <td>6050</td>
+      <td>0.348</td>
+      <td>one</td>
+      <td>6504</td>
+      <td>0.370</td>
+    </tr>
+    <tr>
+      <th>30</th>
+      <td>31</td>
+      <td>one</td>
+      <td>5930</td>
+      <td>0.341</td>
+      <td>an</td>
+      <td>6493</td>
+      <td>0.369</td>
+    </tr>
+    <tr>
+      <th>31</th>
+      <td>32</td>
+      <td>an</td>
+      <td>5915</td>
+      <td>0.341</td>
+      <td>at</td>
+      <td>6282</td>
+      <td>0.357</td>
+    </tr>
+    <tr>
+      <th>32</th>
+      <td>33</td>
+      <td>he</td>
+      <td>5858</td>
+      <td>0.337</td>
+      <td>from</td>
+      <td>5959</td>
+      <td>0.339</td>
+    </tr>
+    <tr>
+      <th>33</th>
+      <td>34</td>
+      <td>just</td>
+      <td>5826</td>
+      <td>0.335</td>
+      <td>who</td>
+      <td>5954</td>
+      <td>0.338</td>
+    </tr>
+    <tr>
+      <th>34</th>
+      <td>35</td>
+      <td>by</td>
+      <td>5824</td>
+      <td>0.335</td>
+      <td>all</td>
+      <td>5325</td>
+      <td>0.303</td>
+    </tr>
+    <tr>
+      <th>35</th>
+      <td>36</td>
+      <td>from</td>
+      <td>5499</td>
+      <td>0.317</td>
+      <td>has</td>
+      <td>5291</td>
+      <td>0.301</td>
+    </tr>
+    <tr>
+      <th>36</th>
+      <td>37</td>
+      <td>or</td>
+      <td>5479</td>
+      <td>0.315</td>
+      <td>her</td>
+      <td>5025</td>
+      <td>0.286</td>
+    </tr>
+    <tr>
+      <th>37</th>
+      <td>38</td>
+      <td>so</td>
+      <td>5348</td>
+      <td>0.308</td>
+      <td>like</td>
+      <td>4799</td>
+      <td>0.273</td>
+    </tr>
+    <tr>
+      <th>38</th>
+      <td>39</td>
+      <td>all</td>
+      <td>5272</td>
+      <td>0.304</td>
+      <td>about</td>
+      <td>4646</td>
+      <td>0.264</td>
+    </tr>
+    <tr>
+      <th>39</th>
+      <td>40</td>
+      <td>who</td>
+      <td>5113</td>
+      <td>0.294</td>
+      <td>very</td>
+      <td>4630</td>
+      <td>0.263</td>
+    </tr>
+    <tr>
+      <th>40</th>
+      <td>41</td>
+      <td>about</td>
+      <td>4995</td>
+      <td>0.288</td>
+      <td>they</td>
+      <td>4493</td>
+      <td>0.255</td>
+    </tr>
+    <tr>
+      <th>41</th>
+      <td>42</td>
+      <td>out</td>
+      <td>4673</td>
+      <td>0.269</td>
+      <td>or</td>
+      <td>4383</td>
+      <td>0.249</td>
+    </tr>
+    <tr>
+      <th>42</th>
+      <td>43</td>
+      <td>some</td>
+      <td>4649</td>
+      <td>0.268</td>
+      <td>so</td>
+      <td>4354</td>
+      <td>0.247</td>
+    </tr>
+    <tr>
+      <th>43</th>
+      <td>44</td>
+      <td>has</td>
+      <td>4395</td>
+      <td>0.253</td>
+      <td>out</td>
+      <td>4064</td>
+      <td>0.231</td>
+    </tr>
+    <tr>
+      <th>44</th>
+      <td>45</td>
+      <td>would</td>
+      <td>4041</td>
+      <td>0.233</td>
+      <td>more</td>
+      <td>4011</td>
+      <td>0.228</td>
+    </tr>
+    <tr>
+      <th>45</th>
+      <td>46</td>
+      <td>even</td>
+      <td>3874</td>
+      <td>0.223</td>
+      <td>just</td>
+      <td>3907</td>
+      <td>0.222</td>
+    </tr>
+    <tr>
+      <th>46</th>
+      <td>47</td>
+      <td>only</td>
+      <td>3816</td>
+      <td>0.220</td>
+      <td>some</td>
+      <td>3776</td>
+      <td>0.215</td>
+    </tr>
+    <tr>
+      <th>47</th>
+      <td>48</td>
+      <td>her</td>
+      <td>3815</td>
+      <td>0.220</td>
+      <td>This</td>
+      <td>3742</td>
+      <td>0.213</td>
+    </tr>
+    <tr>
+      <th>48</th>
+      <td>49</td>
+      <td>no</td>
+      <td>3790</td>
+      <td>0.218</td>
+      <td>what</td>
+      <td>3632</td>
+      <td>0.206</td>
+    </tr>
+    <tr>
+      <th>49</th>
+      <td>50</td>
+      <td>if</td>
+      <td>3789</td>
+      <td>0.218</td>
+      <td>when</td>
+      <td>3580</td>
+      <td>0.203</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><img alt="_images/13f49c52fe1572b103e224bd038c5ad42f4c14ab9fc1182df1c8710d1237eb12.png" src="_images/13f49c52fe1572b103e224bd038c5ad42f4c14ab9fc1182df1c8710d1237eb12.png" />
+</div>
+</div>
+</section>
+<section id="phan-tich-ket-qua-tu-vung-va-nhan-xet-phe-binh">
+<h3>3.2. Phân tích kết quả Từ vựng và Nhận xét phê bình<a class="headerlink" href="#phan-tich-ket-qua-tu-vung-va-nhan-xet-phe-binh" title="Link to this heading">#</a></h3>
+<ol class="arabic">
+<li><p><strong>Từ vựng phổ biến bị chi phối bởi hư từ:</strong> 10 từ đứng đầu bảng (<code class="docutils literal notranslate"><span class="pre">the</span></code>, <code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">and</span></code>, <code class="docutils literal notranslate"><span class="pre">of</span></code>, <code class="docutils literal notranslate"><span class="pre">to</span></code>, <code class="docutils literal notranslate"><span class="pre">is</span></code>, <code class="docutils literal notranslate"><span class="pre">in</span></code>, <code class="docutils literal notranslate"><span class="pre">I</span></code>, <code class="docutils literal notranslate"><span class="pre">that</span></code>, <code class="docutils literal notranslate"><span class="pre">this</span></code>/<code class="docutils literal notranslate"><span class="pre">it</span></code>) đều là từ chức năng và chiếm khoảng <span class="math notranslate nohighlight">\(21\%\)</span> (<code class="docutils literal notranslate"><span class="pre">negative</span></code>) và <span class="math notranslate nohighlight">\(21{,}8\%\)</span> (<code class="docutils literal notranslate"><span class="pre">positive</span></code>) tổng số lượt từ. Top-50 và word cloud của hai lớp vì thế rất giống nhau, chưa cho thấy từ ngữ mang sắc thái cảm xúc. Một vài khác biệt nhỏ ở đầu bảng: <code class="docutils literal notranslate"><span class="pre">and</span></code> và <code class="docutils literal notranslate"><span class="pre">is</span></code> có tỉ lệ cao hơn ở <code class="docutils literal notranslate"><span class="pre">positive</span></code>, còn <code class="docutils literal notranslate"><span class="pre">I</span></code> cao hơn ở <code class="docutils literal notranslate"><span class="pre">negative</span></code> (<span class="math notranslate nohighlight">\(1{,}243\%\)</span> so với <span class="math notranslate nohighlight">\(1{,}077\%\)</span>). Chênh lệch này nhỏ và cần kiểm định thêm trước khi diễn giải.</p></li>
+<li><p><strong>Nhiễu định dạng HTML:</strong> Token <code class="docutils literal notranslate"><span class="pre">/&gt;&lt;br</span></code> (sinh ra khi tách khoảng trắng chuỗi <code class="docutils literal notranslate"><span class="pre">&lt;br</span> <span class="pre">/&gt;&lt;br</span> <span class="pre">/&gt;</span></code>) đứng <strong>hạng 12</strong> ở cả hai lớp, với <span class="math notranslate nohighlight">\(15.804\)</span> lượt (<code class="docutils literal notranslate"><span class="pre">negative</span></code>) và <span class="math notranslate nohighlight">\(14.856\)</span> lượt (<code class="docutils literal notranslate"><span class="pre">positive</span></code>), nhiều hơn cả <code class="docutils literal notranslate"><span class="pre">for</span></code> và <code class="docutils literal notranslate"><span class="pre">with</span></code>. Đây là bằng chứng trực tiếp cho thấy cần loại bỏ HTML ở Chương 4.</p></li>
+<li><p><strong>Phân mảnh từ vựng:</strong> Do chỉ tách theo khoảng trắng, các biến thể như <code class="docutils literal notranslate"><span class="pre">The</span></code>/<code class="docutils literal notranslate"><span class="pre">the</span></code>, <code class="docutils literal notranslate"><span class="pre">movie</span></code>/<code class="docutils literal notranslate"><span class="pre">movie.</span></code> bị đếm thành các type riêng, làm tăng giả tạo số type <span class="math notranslate nohighlight">\(V\)</span>.</p></li>
+<li><p><strong>Type-Token Ratio:</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Chỉ số</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">negative</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">positive</span></code></p></th>
+<th class="head"><p>Lớp cao hơn</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Corpus TTR (<span class="math notranslate nohighlight">\(V/N\)</span>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.07335\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.07511\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">positive</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Root TTR (<span class="math notranslate nohighlight">\(V/\sqrt{N}\)</span>)</p></td>
+<td><p><span class="math notranslate nohighlight">\(96.67\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(99.63\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">positive</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Mean Doc-level TTR</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.7072\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.7018\)</span></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">negative</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p>Với chỉ số toàn lớp, <code class="docutils literal notranslate"><span class="pre">positive</span></code> nhỉnh hơn (<span class="math notranslate nohighlight">\(V = 132.164\)</span> so với <span class="math notranslate nohighlight">\(127.409\)</span>, trên số token <span class="math notranslate nohighlight">\(N\)</span> gần bằng nhau). Với TTR theo từng văn bản, <code class="docutils literal notranslate"><span class="pre">negative</span></code> lại nhỉnh hơn. <strong>Ba chỉ số không cùng chiều và mức chênh đều nhỏ</strong> (khoảng <span class="math notranslate nohighlight">\(2\%\)</span> đến <span class="math notranslate nohighlight">\(3\%\)</span>), nên chưa thể kết luận lớp nào phong phú từ vựng hơn một cách chắc chắn.</p></li>
+<li><p>TTR theo văn bản giảm khi văn bản dài, mà <code class="docutils literal notranslate"><span class="pre">positive</span></code> có đuôi dài hơn (tối đa <span class="math notranslate nohighlight">\(2.278\)</span> từ so với <span class="math notranslate nohighlight">\(1.090\)</span>). Đây có thể là một phần nguyên nhân khiến chỉ số này thấp hơn, nhưng cần kiểm chứng thêm bằng STTR hoặc MATTR.</p></li>
+<li><p>TTR toàn tập (<span class="math notranslate nohighlight">\(0.05881\)</span>) thấp hơn TTR từng lớp vì <span class="math notranslate nohighlight">\(V\)</span> tăng chậm hơn <span class="math notranslate nohighlight">\(N\)</span> (quy luật Heaps), nên TTR chỉ so sánh công bằng giữa các tập có cỡ <span class="math notranslate nohighlight">\(N\)</span> tương đương.</p></li>
+<li><p>Các giả thuyết về nguyên nhân (ví dụ người viết <code class="docutils literal notranslate"><span class="pre">positive</span></code> mô tả nhiều khía cạnh hơn) chỉ nên xem là hướng khai thác tiếp, chưa được dữ liệu hiện tại kiểm chứng.</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+<section id="phan-tich-phan-phoi-tu-vung-theo-dinh-luat-zipf">
+<h2>4. Phân tích Phân phối Từ vựng theo Định luật Zipf<a class="headerlink" href="#phan-tich-phan-phoi-tu-vung-theo-dinh-luat-zipf" title="Link to this heading">#</a></h2>
+<section id="co-so-ly-thuyet-va-mo-hinh-hoi-quy-log-log">
+<h3>4.1. Cơ sở lý thuyết và Mô hình hồi quy Log-Log<a class="headerlink" href="#co-so-ly-thuyet-va-mo-hinh-hoi-quy-log-log" title="Link to this heading">#</a></h3>
+<p>Định luật thực nghiệm <strong>Zipf (1935)</strong> phát biểu rằng trong một kho ngữ liệu tự nhiên đủ lớn, tần suất xuất hiện <span class="math notranslate nohighlight">\(f(r)\)</span> của một từ tỉ lệ nghịch với thứ hạng phổ biến <span class="math notranslate nohighlight">\(r\)</span> của nó (<span class="math notranslate nohighlight">\(r = 1, 2, \dots, V\)</span>):</p>
+<div class="math notranslate nohighlight">
+\[f(r) = \frac{C}{r^{\alpha}} \iff \log_{10} f(r) = \log_{10} C - \alpha \log_{10} r\]</div>
+<p>Trong đó:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(C \approx f(1)\)</span> là hằng số đặc trưng cho tần suất của từ phổ biến nhất (<code class="docutils literal notranslate"><span class="pre">the</span></code>).</p></li>
+<li><p><span class="math notranslate nohighlight">\(\alpha\)</span> là <strong>số mũ Zipf (Zipf exponent)</strong>; trong ngôn ngữ tự nhiên chuẩn, giá trị lý tưởng là <span class="math notranslate nohighlight">\(\alpha \approx 1.0\)</span> (đường thẳng có hệ số góc <span class="math notranslate nohighlight">\(-1\)</span> trên đồ thị tọa độ log-log).</p></li>
+<li><p>Hệ số xác định <strong><span class="math notranslate nohighlight">\(R^2\)</span></strong> của mô hình hồi quy tuyến tính trên không gian <span class="math notranslate nohighlight">\(\log_{10}(r) - \log_{10}(f(r))\)</span> được dùng để định lượng mức độ tuân thủ định luật Zipf của tập dữ liệu.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">linregress</span>
+
+<span class="c1"># Tính phân phối tần suất theo thứ hạng cho toàn tập và từng lớp</span>
+<span class="n">all_counter</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span><span class="n">all_tokens</span><span class="p">)</span>
+<span class="n">sorted_freqs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">freq</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">freq</span> <span class="ow">in</span> <span class="n">all_counter</span><span class="o">.</span><span class="n">most_common</span><span class="p">()],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<span class="n">ranks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">sorted_freqs</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+
+<span class="n">log_ranks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">ranks</span><span class="p">)</span>
+<span class="n">log_freqs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">sorted_freqs</span><span class="p">)</span>
+
+<span class="c1"># 1. Hồi quy tuyến tính trên toàn bộ dải thứ hạng</span>
+<span class="n">slope_all</span><span class="p">,</span> <span class="n">intercept_all</span><span class="p">,</span> <span class="n">r_val_all</span><span class="p">,</span> <span class="n">p_val_all</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">linregress</span><span class="p">(</span><span class="n">log_ranks</span><span class="p">,</span> <span class="n">log_freqs</span><span class="p">)</span>
+<span class="n">alpha_all</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="o">-</span><span class="n">slope_all</span><span class="p">)</span>
+<span class="n">r2_all</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">r_val_all</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+
+<span class="c1"># 2. Hồi quy trên vùng lõi ngôn ngữ (rank 10 đến 10.000 - loại bỏ nhiễu đuôi hapax legomena)</span>
+<span class="n">core_mask</span> <span class="o">=</span> <span class="p">(</span><span class="n">ranks</span> <span class="o">&gt;=</span> <span class="mi">10</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">ranks</span> <span class="o">&lt;=</span> <span class="mi">10000</span><span class="p">)</span>
+<span class="n">slope_core</span><span class="p">,</span> <span class="n">intercept_core</span><span class="p">,</span> <span class="n">r_val_core</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">linregress</span><span class="p">(</span><span class="n">log_ranks</span><span class="p">[</span><span class="n">core_mask</span><span class="p">],</span> <span class="n">log_freqs</span><span class="p">[</span><span class="n">core_mask</span><span class="p">])</span>
+<span class="n">alpha_core</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="o">-</span><span class="n">slope_core</span><span class="p">)</span>
+<span class="n">r2_core</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">r_val_core</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+
+<span class="n">zipf_stats</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"alpha_full"</span><span class="p">:</span> <span class="n">alpha_all</span><span class="p">,</span>
+    <span class="s2">"r2_full"</span><span class="p">:</span> <span class="n">r2_all</span><span class="p">,</span>
+    <span class="s2">"alpha_core_10_10k"</span><span class="p">:</span> <span class="n">alpha_core</span><span class="p">,</span>
+    <span class="s2">"r2_core_10_10k"</span><span class="p">:</span> <span class="n">r2_core</span><span class="p">,</span>
+    <span class="s2">"hapax_ratio"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">sorted_freqs</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)),</span>
+<span class="p">}</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Tổng số từ vựng duy nhất (V)             : </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">sorted_freqs</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Tỉ lệ từ chỉ xuất hiện 1 lần (Hapax)     : </span><span class="si">{</span><span class="n">zipf_stats</span><span class="p">[</span><span class="s1">'hapax_ratio'</span><span class="p">]</span><span class="o">*</span><span class="mi">100</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">%"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Hồi quy toàn dải   : alpha = </span><span class="si">{</span><span class="n">alpha_all</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> | R^2 = </span><span class="si">{</span><span class="n">r2_all</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Hồi quy vùng lõi   : alpha = </span><span class="si">{</span><span class="n">alpha_core</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> | R^2 = </span><span class="si">{</span><span class="n">r2_core</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># Trực quan hóa Log-Log Plot toàn tập và so sánh 2 lớp</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+
+<span class="c1"># Biểu đồ 1: Toàn tập + đường hồi quy thực nghiệm + đường Zipf lý tưởng (alpha = 1)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">log_ranks</span><span class="p">,</span> <span class="n">log_freqs</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.35</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#2b5c8f"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Dữ liệu thực nghiệm IMDB"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">log_ranks</span><span class="p">,</span> <span class="n">intercept_all</span> <span class="o">+</span> <span class="n">slope_all</span> <span class="o">*</span> <span class="n">log_ranks</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#d6604d"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+             <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Fit toàn dải (α = </span><span class="si">{</span><span class="n">alpha_all</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, R² = </span><span class="si">{</span><span class="n">r2_all</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">log_ranks</span><span class="p">[</span><span class="n">core_mask</span><span class="p">],</span> <span class="n">intercept_core</span> <span class="o">+</span> <span class="n">slope_core</span> <span class="o">*</span> <span class="n">log_ranks</span><span class="p">[</span><span class="n">core_mask</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#1b7837"</span><span class="p">,</span>
+             <span class="n">linewidth</span><span class="o">=</span><span class="mf">2.5</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Fit vùng lõi r∈[10, 10⁴] (α = </span><span class="si">{</span><span class="n">alpha_core</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, R² = </span><span class="si">{</span><span class="n">r2_core</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<span class="c1"># Đường tham chiếu lý thuyết alpha = 1.0</span>
+<span class="n">ideal_line</span> <span class="o">=</span> <span class="n">log_freqs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mf">1.0</span> <span class="o">*</span> <span class="n">log_ranks</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">log_ranks</span><span class="p">,</span> <span class="n">ideal_line</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">":"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Lý thuyết Zipf chuẩn (α = 1.0)"</span><span class="p">)</span>
+
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Phân phối Tần suất Từ theo Thứ hạng (Log-Log Plot)"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"log10(Rank r)"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"log10(Frequency f)"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"lower left"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
+
+<span class="c1"># Biểu đồ 2: So sánh đường cong Zipf giữa Negative và Positive</span>
+<span class="k">for</span> <span class="n">lbl</span><span class="p">,</span> <span class="n">cnt_obj</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"negative"</span><span class="p">,</span> <span class="n">neg_counter</span><span class="p">,</span> <span class="s2">"#d6604d"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"positive"</span><span class="p">,</span> <span class="n">pos_counter</span><span class="p">,</span> <span class="s2">"#4393c3"</span><span class="p">)]:</span>
+    <span class="n">f_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">f</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">cnt_obj</span><span class="o">.</span><span class="n">most_common</span><span class="p">()],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">r_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">f_arr</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">sl</span><span class="p">,</span> <span class="n">ic</span><span class="p">,</span> <span class="n">rv</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">linregress</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">r_arr</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">f_arr</span><span class="p">))</span>
+    <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">r_arr</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">f_arr</span><span class="p">),</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
+                 <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">lbl</span><span class="si">}</span><span class="s2"> (α = </span><span class="si">{</span><span class="o">-</span><span class="n">sl</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">, R² = </span><span class="si">{</span><span class="n">rv</span><span class="o">**</span><span class="mi">2</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"So sánh Phân phối Zipf theo Nhãn Cảm xúc"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"log10(Rank r)"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"log10(Frequency f)"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"lower left"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>------------------------------------------------------------
+Tổng số từ vựng duy nhất (V)             : 205,623
+Tỉ lệ từ chỉ xuất hiện 1 lần (Hapax)     : 61.32%
+Hồi quy toàn dải   : alpha = 1.1048 | R^2 = 0.9508
+Hồi quy vùng lõi   : alpha = 1.1207 | R^2 = 0.9992
+</pre></div>
+</div>
+<img alt="_images/ef4963b472e54311a9d9f618763796784662f6d5b238cff6b68b8a024fb16f7c.png" src="_images/ef4963b472e54311a9d9f618763796784662f6d5b238cff6b68b8a024fb16f7c.png" />
+</div>
+</div>
+</section>
+<section id="phan-tich-muc-do-tuan-thu-dinh-luat-zipf">
+<h3>4.2. Phân tích mức độ tuân thủ Định luật Zipf<a class="headerlink" href="#phan-tich-muc-do-tuan-thu-dinh-luat-zipf" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Mức độ phù hợp:</strong></p>
+<ul class="simple">
+<li><p><strong>Vùng lõi</strong> (<span class="math notranslate nohighlight">\(10 \le r \le 10^4\)</span>): <span class="math notranslate nohighlight">\(\alpha = 1.1207\)</span>, <span class="math notranslate nohighlight">\(R^2 = 0.9992\)</span>. Đồ thị log-log gần như là một đường thẳng, nên tập dữ liệu <strong>tuân thủ rất tốt</strong> định luật Zipf trong vùng này.</p></li>
+<li><p><strong>Toàn dải thứ hạng:</strong> <span class="math notranslate nohighlight">\(\alpha = 1.1048\)</span>, <span class="math notranslate nohighlight">\(R^2 = 0.9508\)</span>. <span class="math notranslate nohighlight">\(R^2\)</span> thấp hơn vì phần đuôi hapax làm lệch hồi quy (xem ý 3).</p></li>
+<li><p>Cả hai giá trị <span class="math notranslate nohighlight">\(\alpha\)</span> đều hơi lớn hơn <span class="math notranslate nohighlight">\(1\)</span>, nghĩa là tần suất giảm nhanh hơn một chút so với Zipf lý tưởng, nhưng vẫn gần với giá trị điển hình của ngôn ngữ tự nhiên. Hình bên phải so sánh đường cong của hai lớp (giá trị <span class="math notranslate nohighlight">\(\alpha\)</span> và <span class="math notranslate nohighlight">\(R^2\)</span> ghi trong legend).</p></li>
+</ul>
+</li>
+<li><p><strong>Phần đuôi dài (hiện tượng hình bậc thang):</strong> Có <span class="math notranslate nohighlight">\(205.623\)</span> type, trong đó <span class="math notranslate nohighlight">\(61{,}32\%\)</span> chỉ xuất hiện đúng <span class="math notranslate nohighlight">\(1\)</span> lần (<em>hapax legomena</em>, <span class="math notranslate nohighlight">\(\log_{10} f = 0\)</span>). Tần suất là số nguyên nên các từ hiếm bị “dồn” vào cùng một mức, tạo thành bậc thang ngang ở cuối đồ thị, làm đường hồi quy toàn dải thấp hơn dữ liệu thật ở đầu và cao hơn ở đuôi.</p></li>
+<li><p><strong>Hạn chế phương pháp:</strong> Hồi quy OLS trên log-log cho mọi type cho trọng số rất lớn vào đuôi hapax (hơn <span class="math notranslate nohighlight">\(125.000\)</span> điểm có cùng giá trị <span class="math notranslate nohighlight">\(y\)</span>), nên <span class="math notranslate nohighlight">\(\alpha\)</span> toàn dải chỉ mang tính tham khảo. Giá trị ở vùng lõi đáng tin hơn. Để chặt chẽ hơn có thể dùng ước lượng hợp lý cực đại (MLE) hoặc log-binning.</p></li>
+<li><p><strong>Liên hệ với tiền xử lý:</strong> Vì không chuẩn hóa chữ hoa/thường và dấu câu, nhiều hapax có khả năng là biến thể của một từ đã có (ví dụ <code class="docutils literal notranslate"><span class="pre">good!</span></code>, <code class="docutils literal notranslate"><span class="pre">good...</span></code>). Giả thuyết này có thể kiểm chứng bằng cách đếm tỉ lệ hapax kết thúc bằng dấu câu hoặc chứa chữ hoa. Nếu đúng, việc làm sạch ở Chương 4 sẽ thu gọn đáng kể kích thước từ vựng và làm ngắn phần đuôi.</p></li>
+</ol>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="02_preprocessing_tabular.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Chương 2: Pipeline Tiền xử lý Dữ liệu Bảng và Đánh giá Định lượng</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="04_preprocessing_text.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Chương 4: Pipeline Tiền xử lý Dữ liệu Văn bản và Biểu diễn Ngữ nghĩa</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gioi-thieu-tap-du-lieu-va-chuan-bi-du-lieu-dau-vao">1. Giới thiệu tập dữ liệu và Chuẩn bị dữ liệu đầu vào</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-phoi-do-dai-van-ban-va-kiem-dinh-mannwhitney-u">2. Phân phối Độ dài Văn bản và Kiểm định Mann–Whitney U</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dinh-nghia-chi-so-do-dai-va-co-so-kiem-dinh">2.1. Định nghĩa chỉ số độ dài và Cơ sở kiểm định</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nhan-xet-ket-qua-phan-phoi-do-dai">2.2. Nhận xét kết quả Phân phối Độ dài</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-tu-vung-pho-bien-word-cloud-va-type-token-ratio-ttr">3. Phân tích Từ vựng Phổ biến, Word Cloud và Type-Token Ratio (TTR)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#co-so-ly-thuyet-ve-do-phong-phu-tu-vung-lexical-diversity">3.1. Cơ sở lý thuyết về Độ phong phú Từ vựng (Lexical Diversity)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-ket-qua-tu-vung-va-nhan-xet-phe-binh">3.2. Phân tích kết quả Từ vựng và Nhận xét phê bình</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-phan-phoi-tu-vung-theo-dinh-luat-zipf">4. Phân tích Phân phối Từ vựng theo Định luật Zipf</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#co-so-ly-thuyet-va-mo-hinh-hoi-quy-log-log">4.1. Cơ sở lý thuyết và Mô hình hồi quy Log-Log</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-muc-do-tuan-thu-dinh-luat-zipf">4.2. Phân tích mức độ tuân thủ Định luật Zipf</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Quoc Bao
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

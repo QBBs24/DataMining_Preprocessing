@@ -1,0 +1,1959 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Chương 1: Phân tích Khám phá Dữ liệu (EDA) — Dữ liệu Dạng Bảng &#8212; Đồ án Tiền xử lý Dữ liệu - Khai phá Dữ liệu</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '01_EDA_tabular';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Chương 2: Pipeline Tiền xử lý Dữ liệu Bảng và Đánh giá Định lượng" href="02_preprocessing_tabular.html" />
+    <link rel="prev" title="Đồ án Tiền xử lý Dữ liệu — Khai phá Dữ liệu" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Đồ án Tiền xử lý Dữ liệu - Khai phá Dữ liệu</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="index.html">
+                    Đồ án Tiền xử lý Dữ liệu — Khai phá Dữ liệu
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Chương 1: EDA Chuyên sâu Dữ liệu Bảng (Weather AUS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="02_preprocessing_tabular.html">Chương 2: Pipeline Tiền xử lý Dữ liệu Bảng</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_EDA_text.html">Chương 3: EDA Chuyên sâu Dữ liệu Văn bản (IMDB 50K)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="04_preprocessing_text.html">Chương 4: Pipeline Tiền xử lý Văn bản &amp; Biểu diễn Ngữ nghĩa</a></li>
+<li class="toctree-l1"><a class="reference internal" href="report.html">Chương 5: Thảo luận, So sánh &amp; Đánh giá Tổng hợp</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/QBBs24/DataMining_Preprocessing" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/QBBs24/DataMining_Preprocessing/issues/new?title=Issue%20on%20page%20%2F01_EDA_tabular.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/01_EDA_tabular.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Chương 1: Phân tích Khám phá Dữ liệu (EDA) — Dữ liệu Dạng Bảng</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gioi-thieu-tap-du-lieu-va-chuan-bi-du-lieu-dau-vao">1. Giới thiệu tập dữ liệu và Chuẩn bị dữ liệu đầu vào</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kiem-tra-phan-phoi-cac-thuoc-tinh-so">2. Kiểm tra Phân phối các Thuộc tính Số</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#co-so-ly-thuyet-va-cong-thuc-kiem-dinh">2.1. Cơ sở lý thuyết và Công thức kiểm định</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nguyen-tac-anh-xa-sang-phuong-phap-chuan-hoa">2.2. Nguyên tắc ánh xạ sang phương pháp chuẩn hóa</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nhan-xet">2.3 Nhận xét</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-tuong-quan-da-bien-va-da-cong-tuyen">3. Phân tích Tương quan Đa biến và Đa cộng tuyến</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#co-so-ly-thuyet">3.1. Cơ sở lý thuyết</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-da-cong-tuyen-va-de-xuat-xu-ly">3.2. Phân tích Đa cộng tuyến và Đề xuất xử lý</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-gia-tri-thieu-va-co-che-khuyet-du-lieu">4. Phân tích Giá trị thiếu và Cơ chế Khuyết dữ liệu</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#co-so-ly-thuyet-phan-loai-co-che-thieu-du-lieu-rubin-1976">4.1. Cơ sở lý thuyết: Phân loại cơ chế thiếu dữ liệu (Rubin, 1976)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kiem-dinh-gia-thuyet-littles-mcar-test">4.2. Kiểm định giả thuyết Little’s MCAR Test</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-loai-va-giai-thich-co-che-thieu-du-lieu">4.3. Phân loại và Giải thích Cơ chế Thiếu dữ liệu</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#thuoc-tinh-phan-loai-va-co-so-cho-chuong-2">5. Thuộc tính phân loại và Cơ sở cho Chương 2</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="chuong-1-phan-tich-kham-pha-du-lieu-eda-du-lieu-dang-bang">
+<h1>Chương 1: Phân tích Khám phá Dữ liệu (EDA) — Dữ liệu Dạng Bảng<a class="headerlink" href="#chuong-1-phan-tich-kham-pha-du-lieu-eda-du-lieu-dang-bang" title="Link to this heading">#</a></h1>
+<section id="gioi-thieu-tap-du-lieu-va-chuan-bi-du-lieu-dau-vao">
+<h2>1. Giới thiệu tập dữ liệu và Chuẩn bị dữ liệu đầu vào<a class="headerlink" href="#gioi-thieu-tap-du-lieu-va-chuan-bi-du-lieu-dau-vao" title="Link to this heading">#</a></h2>
+<p>Tập dữ liệu sử dụng là <strong>Weather in Australia (<code class="docutils literal notranslate"><span class="pre">weatherAUS.csv</span></code>)</strong>, ghi nhận các quan trắc khí tượng hằng ngày tại nhiều trạm thời tiết trên khắp nước Úc với biến mục tiêu là <code class="docutils literal notranslate"><span class="pre">RainTomorrow</span></code> (dự báo ngày mai có mưa hay không).</p>
+<p>Để đảm bảo tính tái sản xuất (reproducibility), tuân thủ quy định không lưu trữ dữ liệu thô trong repository và tối ưu chi phí tính toán cho các thuật toán có độ phức tạp cao ở Chương 2 (như MICE, k-NN Imputation và LOF), quy trình chuẩn bị dữ liệu thực hiện các bước:</p>
+<ol class="arabic simple">
+<li><p><strong>Tải dữ liệu tự động:</strong> Tải tập dữ liệu gốc từ Hugging Face (<code class="docutils literal notranslate"><span class="pre">LNQB/weatherAUS</span></code>) về thư mục cục bộ <code class="docutils literal notranslate"><span class="pre">../data/raw/</span></code> nếu chưa tồn tại.</p></li>
+<li><p><strong>Làm sạch cấu trúc sơ bộ:</strong></p>
+<ul class="simple">
+<li><p>Loại bỏ các cột định danh (<code class="docutils literal notranslate"><span class="pre">row</span> <span class="pre">ID</span></code>) hoặc cột gây rò rỉ dữ liệu mục tiêu (<code class="docutils literal notranslate"><span class="pre">RISK_MM</span></code>, nếu có).</p></li>
+<li><p>Loại bỏ các bản ghi khuyết giá trị ở biến mục tiêu <code class="docutils literal notranslate"><span class="pre">RainTomorrow</span></code> và chuẩn hóa nhãn về dạng nhị phân <span class="math notranslate nohighlight">\(\{0, 1\}\)</span> (<code class="docutils literal notranslate"><span class="pre">No</span></code> <span class="math notranslate nohighlight">\(\rightarrow 0\)</span>, <code class="docutils literal notranslate"><span class="pre">Yes</span></code> <span class="math notranslate nohighlight">\(\rightarrow 1\)</span>).</p></li>
+<li><p>Trích xuất đặc trưng tháng (<code class="docutils literal notranslate"><span class="pre">Month</span></code> <span class="math notranslate nohighlight">\(\in [1, 12]\)</span>) từ cột thời gian <code class="docutils literal notranslate"><span class="pre">Date</span></code> để bảo toàn tính mùa vụ khí hậu dưới dạng thuộc tính số, sau đó loại bỏ cột chuỗi <code class="docutils literal notranslate"><span class="pre">Date</span></code>.</p></li>
+</ul>
+</li>
+<li><p><strong>Lấy mẫu phân tầng (Stratified Sampling):</strong> Rút trích ngẫu nhiên có kiểm soát <span class="math notranslate nohighlight">\(n = 15.000\)</span> bản ghi (<code class="docutils literal notranslate"><span class="pre">random_state=42</span></code>) theo tỉ lệ phân bố của <code class="docutils literal notranslate"><span class="pre">RainTomorrow</span></code>, vừa thỏa mãn điều kiện <span class="math notranslate nohighlight">\(n \ge 10.000\)</span> và <span class="math notranslate nohighlight">\(n &gt; 5.000\)</span> (cho kiểm định D’Agostino-Pearson), vừa đảm bảo giữ nguyên tỉ lệ mất cân bằng lớp gốc.</p></li>
+</ol>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"HF_HUB_DISABLE_PROGRESS_BARS"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"1"</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"TQDM_DISABLE"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"1"</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="c1"># Ép tqdm.auto và tqdm.autonotebook dùng bản text chuẩn, không gọi ipywidgets</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tqdm</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tqdm.auto</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tqdm.autonotebook</span>
+<span class="n">tqdm</span><span class="o">.</span><span class="n">auto</span><span class="o">.</span><span class="n">tqdm</span> <span class="o">=</span> <span class="n">tqdm</span><span class="o">.</span><span class="n">tqdm</span>
+<span class="n">tqdm</span><span class="o">.</span><span class="n">auto</span><span class="o">.</span><span class="n">trange</span> <span class="o">=</span> <span class="n">tqdm</span><span class="o">.</span><span class="n">trange</span>
+<span class="n">tqdm</span><span class="o">.</span><span class="n">autonotebook</span><span class="o">.</span><span class="n">tqdm</span> <span class="o">=</span> <span class="n">tqdm</span><span class="o">.</span><span class="n">tqdm</span>
+<span class="n">tqdm</span><span class="o">.</span><span class="n">autonotebook</span><span class="o">.</span><span class="n">trange</span> <span class="o">=</span> <span class="n">tqdm</span><span class="o">.</span><span class="n">trange</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datasets.utils.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">disable_progress_bar</span><span class="p">;</span> <span class="n">disable_progress_bar</span><span class="p">()</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
+
+<span class="c1"># Cấu hình hằng số tái sản xuất</span>
+<span class="n">RANDOM_STATE</span> <span class="o">=</span> <span class="mi">42</span>
+<span class="n">SAMPLE_SIZE</span> <span class="o">=</span> <span class="mi">15000</span>
+<span class="n">HF_REPO_ID</span> <span class="o">=</span> <span class="s2">"LNQB/weatherAUS"</span>
+
+<span class="n">RAW_PATH</span> <span class="o">=</span> <span class="s2">"../data/raw/weatherAUS.csv"</span>
+<span class="n">SAMPLED_PATH</span> <span class="o">=</span> <span class="s2">"../data/processed/weather_sampled.csv"</span>
+
+<span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">RAW_PATH</span><span class="p">),</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">SAMPLED_PATH</span><span class="p">),</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># 1. Tải dữ liệu gốc từ Hugging Face nếu chưa có trên đĩa</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">RAW_PATH</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Đang tải dữ liệu từ Hugging Face (</span><span class="si">{</span><span class="n">HF_REPO_ID</span><span class="si">}</span><span class="s2">)..."</span><span class="p">)</span>
+    <span class="n">dataset</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="n">HF_REPO_ID</span><span class="p">,</span> <span class="n">split</span><span class="o">=</span><span class="s2">"train"</span><span class="p">)</span>
+    <span class="n">df_raw</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">to_pandas</span><span class="p">()</span>
+    <span class="n">df_raw</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">RAW_PATH</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Tải và lưu dữ liệu thô thành công."</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">df_raw</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">RAW_PATH</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Đã nạp dữ liệu thô từ thư mục cục bộ."</span><span class="p">)</span>
+
+<span class="n">raw_rows</span><span class="p">,</span> <span class="n">raw_cols</span> <span class="o">=</span> <span class="n">df_raw</span><span class="o">.</span><span class="n">shape</span>
+
+<span class="c1"># 2. Làm sạch cấu trúc ban đầu</span>
+<span class="n">df_clean</span> <span class="o">=</span> <span class="n">df_raw</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="c1"># Loại bỏ cột định danh hoặc cột gây rò rỉ thông tin tương lai (nếu tồn tại)</span>
+<span class="n">cols_to_drop</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"row ID"</span><span class="p">,</span> <span class="s2">"RISK_MM"</span><span class="p">]</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">df_clean</span><span class="o">.</span><span class="n">columns</span><span class="p">]</span>
+<span class="k">if</span> <span class="n">cols_to_drop</span><span class="p">:</span>
+    <span class="n">df_clean</span> <span class="o">=</span> <span class="n">df_clean</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">cols_to_drop</span><span class="p">)</span>
+
+<span class="c1"># Loại bỏ các dòng thiếu biến mục tiêu và chuẩn hóa nhãn về 0/1</span>
+<span class="n">df_clean</span> <span class="o">=</span> <span class="n">df_clean</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"RainTomorrow"</span><span class="p">])</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="k">if</span> <span class="n">df_clean</span><span class="p">[</span><span class="s2">"RainTomorrow"</span><span class="p">]</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="nb">object</span><span class="p">:</span>
+    <span class="n">df_clean</span><span class="p">[</span><span class="s2">"RainTomorrow"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_clean</span><span class="p">[</span><span class="s2">"RainTomorrow"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">({</span><span class="s2">"No"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Yes"</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+<span class="n">df_clean</span><span class="p">[</span><span class="s2">"RainTomorrow"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_clean</span><span class="p">[</span><span class="s2">"RainTomorrow"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+
+<span class="c1"># Trích xuất đặc trưng Month từ Date và loại bỏ cột Date gốc</span>
+<span class="k">if</span> <span class="s2">"Date"</span> <span class="ow">in</span> <span class="n">df_clean</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+    <span class="n">df_clean</span><span class="p">[</span><span class="s2">"Month"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">df_clean</span><span class="p">[</span><span class="s2">"Date"</span><span class="p">])</span><span class="o">.</span><span class="n">dt</span><span class="o">.</span><span class="n">month</span>
+    <span class="n">df_clean</span> <span class="o">=</span> <span class="n">df_clean</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"Date"</span><span class="p">])</span>
+
+<span class="c1"># 3. Lấy mẫu phân tầng 15.000 dòng</span>
+<span class="n">df</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span>
+    <span class="n">df_clean</span><span class="p">,</span>
+    <span class="n">train_size</span><span class="o">=</span><span class="n">SAMPLE_SIZE</span><span class="p">,</span>
+    <span class="n">stratify</span><span class="o">=</span><span class="n">df_clean</span><span class="p">[</span><span class="s2">"RainTomorrow"</span><span class="p">],</span>
+    <span class="n">random_state</span><span class="o">=</span><span class="n">RANDOM_STATE</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># Lưu tập mẫu chuẩn hóa để Chương 2 sử dụng đồng nhất</span>
+<span class="n">df</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">SAMPLED_PATH</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="c1"># 4. Lưu các thông số tổng quan vào biến Python</span>
+<span class="n">n_rows</span><span class="p">,</span> <span class="n">n_cols</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span>
+<span class="n">target_counts</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"RainTomorrow"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
+<span class="n">target_ratios</span> <span class="o">=</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"RainTomorrow"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
+
+<span class="n">num_cols</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="n">include</span><span class="o">=</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">])</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"RainTomorrow"</span><span class="p">])</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="n">cat_cols</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">select_dtypes</span><span class="p">(</span><span class="n">exclude</span><span class="o">=</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">])</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Kích thước tập dữ liệu gốc   : </span><span class="si">{</span><span class="n">raw_rows</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> dòng x </span><span class="si">{</span><span class="n">raw_cols</span><span class="si">}</span><span class="s2"> cột"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Kích thước sau lọc nhãn      : </span><span class="si">{</span><span class="n">df_clean</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> dòng x </span><span class="si">{</span><span class="n">df_clean</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> cột"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Kích thước tập mẫu phân tích : </span><span class="si">{</span><span class="n">n_rows</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> dòng x </span><span class="si">{</span><span class="n">n_cols</span><span class="si">}</span><span class="s2"> cột"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Phân bố nhãn RainTomorrow    : </span><span class="si">{</span><span class="n">target_counts</span><span class="si">}</span><span class="s2"> | Tỉ lệ (%): </span><span class="si">{</span><span class="n">target_ratios</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Thuộc tính số (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">num_cols</span><span class="p">)</span><span class="si">}</span><span class="s2">)         : </span><span class="si">{</span><span class="n">num_cols</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Thuộc tính phân loại (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">cat_cols</span><span class="p">)</span><span class="si">}</span><span class="s2">)   : </span><span class="si">{</span><span class="n">cat_cols</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>D:\DataMining_Preprocessing\.venv\Lib\site-packages\tqdm\auto.py:21: TqdmWarning: IProgress not found. Please update jupyter and ipywidgets. See https://ipywidgets.readthedocs.io/en/stable/user_install.html
+  from .autonotebook import tqdm as notebook_tqdm
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Đã nạp dữ liệu thô từ thư mục cục bộ.
+</pre></div>
+</div>
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>------------------------------------------------------------
+Kích thước tập dữ liệu gốc   : 145,460 dòng x 23 cột
+Kích thước sau lọc nhãn      : 142,193 dòng x 23 cột
+Kích thước tập mẫu phân tích : 15,000 dòng x 23 cột
+Phân bố nhãn RainTomorrow    : {0: 11637, 1: 3363} | Tỉ lệ (%): {0: 77.58, 1: 22.42}
+Thuộc tính số (17)         : ['MinTemp', 'MaxTemp', 'Rainfall', 'Evaporation', 'Sunshine', 'WindGustSpeed', 'WindSpeed9am', 'WindSpeed3pm', 'Humidity9am', 'Humidity3pm', 'Pressure9am', 'Pressure3pm', 'Cloud9am', 'Cloud3pm', 'Temp9am', 'Temp3pm', 'Month']
+Thuộc tính phân loại (5)   : ['Location', 'WindGustDir', 'WindDir9am', 'WindDir3pm', 'RainToday']
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="kiem-tra-phan-phoi-cac-thuoc-tinh-so">
+<h2>2. Kiểm tra Phân phối các Thuộc tính Số<a class="headerlink" href="#kiem-tra-phan-phoi-cac-thuoc-tinh-so" title="Link to this heading">#</a></h2>
+<section id="co-so-ly-thuyet-va-cong-thuc-kiem-dinh">
+<h3>2.1. Cơ sở lý thuyết và Công thức kiểm định<a class="headerlink" href="#co-so-ly-thuyet-va-cong-thuc-kiem-dinh" title="Link to this heading">#</a></h3>
+<p>Việc xác định phân phối của từng thuộc tính số là cơ sở quyết định phương pháp chuẩn hóa (Scaling) phù hợp ở Chương 2. Với kích thước mẫu <span class="math notranslate nohighlight">\(n = 15.000\)</span> (kể cả sau khi loại bỏ giá trị thiếu trên từng cột, số quan sát hợp lệ <span class="math notranslate nohighlight">\(n_{\text{valid}}\)</span> đều lớn hơn <span class="math notranslate nohighlight">\(5.000\)</span>), kiểm định <strong>D’Agostino–Pearson (<span class="math notranslate nohighlight">\(K^2\)</span>)</strong> được ưu tiên sử dụng thay vì Shapiro–Wilk (vốn chỉ tối ưu cho <span class="math notranslate nohighlight">\(n \le 5.000\)</span> và dễ bị sai lệch p-value khi cỡ mẫu lớn).</p>
+<p>Kiểm định D’Agostino–Pearson kết hợp đồng thời độ lệch (<strong>Skewness</strong>, <span class="math notranslate nohighlight">\(g_1\)</span>) và độ nhọn (<strong>Kurtosis</strong>, <span class="math notranslate nohighlight">\(g_2\)</span>) của mẫu để đo lường mức độ sai khác so với phân phối chuẩn:</p>
+<div class="math notranslate nohighlight">
+\[K^2 = Z_1(g_1)^2 + Z_2(g_2)^2 \sim \chi^2_{(df=2)}\]</div>
+<p>Trong đó:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(Z_1(g_1)\)</span> và <span class="math notranslate nohighlight">\(Z_2(g_2)\)</span> là các thống kê chuẩn hóa tương ứng của hệ số bất đối xứng <span class="math notranslate nohighlight">\(g_1 = \frac{m_3}{m_2^{3/2}}\)</span> và hệ số nhọn <span class="math notranslate nohighlight">\(g_2 = \frac{m_4}{m_2^2} - 3\)</span> (với <span class="math notranslate nohighlight">\(m_k\)</span> là moment trung tâm bậc <span class="math notranslate nohighlight">\(k\)</span>).</p></li>
+<li><p><strong>Giả thuyết kiểm định</strong> (mức ý nghĩa <span class="math notranslate nohighlight">\(\alpha = 0.05\)</span>):</p>
+<ul>
+<li><p><span class="math notranslate nohighlight">\(H_0\)</span>: Dữ liệu tuân theo phân phối chuẩn (<span class="math notranslate nohighlight">\(p\text{-value} &gt; 0.05\)</span>).</p></li>
+<li><p><span class="math notranslate nohighlight">\(H_1\)</span>: Dữ liệu <strong>không</strong> tuân theo phân phối chuẩn (<span class="math notranslate nohighlight">\(p\text{-value} \le 0.05\)</span>).</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="nguyen-tac-anh-xa-sang-phuong-phap-chuan-hoa">
+<h3>2.2. Nguyên tắc ánh xạ sang phương pháp chuẩn hóa<a class="headerlink" href="#nguyen-tac-anh-xa-sang-phuong-phap-chuan-hoa" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Phân phối chuẩn (<span class="math notranslate nohighlight">\(p &gt; 0.05\)</span>):</strong> Phù hợp với <strong>Z-score Standardization</strong> (<span class="math notranslate nohighlight">\(x' = \frac{x - \mu}{\sigma}\)</span>).</p></li>
+<li><p><strong>Phân phối lệch / có đuôi nặng (<span class="math notranslate nohighlight">\(p \le 0.05\)</span>, <span class="math notranslate nohighlight">\(|g_1| &gt; 1\)</span> hoặc <span class="math notranslate nohighlight">\(|g_2| &gt; 3\)</span>):</strong> Không nên dùng Min-Max hay Z-score thuần túy vì nhạy cảm với ngoại lai; ưu tiên <strong>Robust Scaling</strong> (dùng trung vị và IQR) hoặc biến đổi phi tuyến <strong>Quantile Transform</strong> / <strong>Power Transform</strong>. Với biến lệch phải có cận dưới bằng <span class="math notranslate nohighlight">\(0\)</span> (lượng mưa, bốc hơi), biến đổi <span class="math notranslate nohighlight">\(\log(1+x)\)</span> rồi Z-score cũng là một lựa chọn; riêng biến có nhiều giá trị đúng bằng <span class="math notranslate nohighlight">\(0\)</span> (zero-inflated), Quantile Transform sẽ dồn các giá trị trùng nhau về một điểm (xem 2.3).</p></li>
+<li><p><strong>Biến rời rạc có biên (<code class="docutils literal notranslate"><span class="pre">Cloud9am</span></code>, <code class="docutils literal notranslate"><span class="pre">Cloud3pm</span></code>, <code class="docutils literal notranslate"><span class="pre">Month</span></code>):</strong> kiểm định chuẩn ít ý nghĩa; dùng <strong>Min-Max</strong> để giữ thứ tự và khoảng cách giữa các mức.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">matplotlib</span> inline
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">stats</span>
+
+<span class="n">sns</span><span class="o">.</span><span class="n">set_theme</span><span class="p">(</span><span class="n">style</span><span class="o">=</span><span class="s2">"whitegrid"</span><span class="p">,</span> <span class="n">font_scale</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="n">ALPHA</span> <span class="o">=</span> <span class="mf">0.05</span>
+
+<span class="n">normality_records</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">normality_results</span> <span class="o">=</span> <span class="p">{}</span>  <span class="c1"># Lưu dict để dễ truy xuất p-value theo tên cột</span>
+
+<span class="c1"># Các cột đặc biệt là biến số</span>
+<span class="n">DISCRETE</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Cloud9am"</span><span class="p">:</span> <span class="s2">"Min-Max [0,1] (rời rạc 0-8)"</span><span class="p">,</span>
+        <span class="s2">"Cloud3pm"</span><span class="p">:</span> <span class="s2">"Min-Max [0,1] (rời rạc 0-8)"</span><span class="p">,</span>
+        <span class="s2">"Month"</span><span class="p">:</span> <span class="s2">"Min-Max [0,1] (chỉ số lịch 1-12)"</span><span class="p">}</span>
+
+<span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">num_cols</span><span class="p">:</span>
+    <span class="n">series_clean</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+    <span class="n">n_valid</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">series_clean</span><span class="p">)</span>
+    
+    <span class="c1"># Chọn kiểm định theo đúng ngưỡng kích thước mẫu đề bài quy định</span>
+    <span class="k">if</span> <span class="n">n_valid</span> <span class="o">&lt;=</span> <span class="mi">5000</span><span class="p">:</span>
+        <span class="n">test_name</span> <span class="o">=</span> <span class="s2">"Shapiro-Wilk"</span>
+        <span class="n">stat</span><span class="p">,</span> <span class="n">p_val</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">shapiro</span><span class="p">(</span><span class="n">series_clean</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">test_name</span> <span class="o">=</span> <span class="s2">"D'Agostino-Pearson"</span>
+        <span class="n">stat</span><span class="p">,</span> <span class="n">p_val</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">normaltest</span><span class="p">(</span><span class="n">series_clean</span><span class="p">)</span>
+        
+    <span class="n">skew_val</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">skew</span><span class="p">(</span><span class="n">series_clean</span><span class="p">)</span>
+    <span class="n">kurt_val</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">kurtosis</span><span class="p">(</span><span class="n">series_clean</span><span class="p">)</span>
+    <span class="n">is_normal</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">p_val</span> <span class="o">&gt;</span> <span class="n">ALPHA</span><span class="p">)</span>
+    
+<span class="c1"># Đề xuất phương pháp chuẩn hóa dựa trên đặc trưng phân phối</span>
+    <span class="k">if</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">DISCRETE</span><span class="p">:</span>
+        <span class="n">rec_scaler</span> <span class="o">=</span> <span class="n">DISCRETE</span><span class="p">[</span><span class="n">col</span><span class="p">]</span>
+    <span class="k">elif</span> <span class="n">is_normal</span><span class="p">:</span>
+        <span class="n">rec_scaler</span> <span class="o">=</span> <span class="s2">"Z-score"</span>
+    <span class="k">elif</span> <span class="nb">abs</span><span class="p">(</span><span class="n">skew_val</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">1.0</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">kurt_val</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mf">3.0</span><span class="p">:</span>
+        <span class="n">rec_scaler</span> <span class="o">=</span> <span class="s2">"Log1p + Z-score (lệch phải, &gt;= 0)"</span> <span class="k">if</span> <span class="n">series_clean</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">"Robust Scaling / Quantile Transform"</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">rec_scaler</span> <span class="o">=</span> <span class="s2">"Z-score (xấp xỉ chuẩn)"</span>
+        
+    <span class="n">normality_results</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"test"</span><span class="p">:</span> <span class="n">test_name</span><span class="p">,</span>
+        <span class="s2">"stat"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">stat</span><span class="p">),</span>
+        <span class="s2">"p_value"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">p_val</span><span class="p">),</span>
+        <span class="s2">"is_normal"</span><span class="p">:</span> <span class="n">is_normal</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="n">normality_records</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+        <span class="s2">"Thuộc tính"</span><span class="p">:</span> <span class="n">col</span><span class="p">,</span>
+        <span class="s2">"n_valid"</span><span class="p">:</span> <span class="n">n_valid</span><span class="p">,</span>
+        <span class="s2">"Kiểm định"</span><span class="p">:</span> <span class="n">test_name</span><span class="p">,</span>
+        <span class="s2">"Statistic"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">stat</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+        <span class="s2">"p-value"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p_val</span><span class="si">:</span><span class="s2">.4e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s2">"Skewness"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">skew_val</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+        <span class="s2">"Kurtosis"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">kurt_val</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+        <span class="s2">"Phân phối"</span><span class="p">:</span> <span class="s2">"Chuẩn"</span> <span class="k">if</span> <span class="n">is_normal</span> <span class="k">else</span> <span class="s2">"Không chuẩn"</span><span class="p">,</span>
+        <span class="s2">"Đề xuất chuẩn hóa"</span><span class="p">:</span> <span class="n">rec_scaler</span><span class="p">,</span>
+    <span class="p">})</span>
+
+<span class="n">normality_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">normality_records</span><span class="p">)</span>
+<span class="n">normal_cols</span> <span class="o">=</span> <span class="n">normality_df</span><span class="p">[</span><span class="n">normality_df</span><span class="p">[</span><span class="s2">"Phân phối"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Chuẩn"</span><span class="p">][</span><span class="s2">"Thuộc tính"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="n">non_normal_cols</span> <span class="o">=</span> <span class="n">normality_df</span><span class="p">[</span><span class="n">normality_df</span><span class="p">[</span><span class="s2">"Phân phối"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Không chuẩn"</span><span class="p">][</span><span class="s2">"Thuộc tính"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Tổng số thuộc tính số: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">num_cols</span><span class="p">)</span><span class="si">}</span><span class="s2"> | Chuẩn: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">normal_cols</span><span class="p">)</span><span class="si">}</span><span class="s2"> | Không chuẩn: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">non_normal_cols</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">normality_df</span><span class="p">)</span>
+
+<span class="c1"># Trực quan hóa Histogram + KDE cho toàn bộ thuộc tính số</span>
+<span class="n">n_features</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">num_cols</span><span class="p">)</span>
+<span class="n">n_cols_grid</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="n">n_rows_grid</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="n">n_features</span> <span class="o">/</span> <span class="n">n_cols_grid</span><span class="p">))</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">n_rows_grid</span><span class="p">,</span> <span class="n">n_cols_grid</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="n">n_rows_grid</span> <span class="o">*</span> <span class="mf">3.2</span><span class="p">))</span>
+<span class="n">axes</span> <span class="o">=</span> <span class="n">axes</span><span class="o">.</span><span class="n">flatten</span><span class="p">()</span>
+
+<span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">col</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">num_cols</span><span class="p">):</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">axes</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+    <span class="n">sns</span><span class="o">.</span><span class="n">histplot</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">(),</span> <span class="n">kde</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">bins</span><span class="o">=</span><span class="mi">35</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#2b5c8f"</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
+    <span class="n">skew_v</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">skew</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">())</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="se">\n</span><span class="s2">(Skew=</span><span class="si">{</span><span class="n">skew_v</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, p=</span><span class="si">{</span><span class="n">normality_results</span><span class="p">[</span><span class="n">col</span><span class="p">][</span><span class="s1">'p_value'</span><span class="p">]</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Tần suất"</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">idx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">axes</span><span class="p">)):</span>
+    <span class="n">fig</span><span class="o">.</span><span class="n">delaxes</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="s2">"Phân phối Histogram &amp; KDE của 17 Thuộc tính Số"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">1.01</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Tổng số thuộc tính số: 17 | Chuẩn: 0 | Không chuẩn: 17
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Thuộc tính</th>
+      <th>n_valid</th>
+      <th>Kiểm định</th>
+      <th>Statistic</th>
+      <th>p-value</th>
+      <th>Skewness</th>
+      <th>Kurtosis</th>
+      <th>Phân phối</th>
+      <th>Đề xuất chuẩn hóa</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>MinTemp</td>
+      <td>14921</td>
+      <td>D'Agostino-Pearson</td>
+      <td>272.0054</td>
+      <td>8.6057e-60</td>
+      <td>0.014</td>
+      <td>-0.491</td>
+      <td>Không chuẩn</td>
+      <td>Z-score (xấp xỉ chuẩn)</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>MaxTemp</td>
+      <td>14972</td>
+      <td>D'Agostino-Pearson</td>
+      <td>172.0054</td>
+      <td>4.4618e-38</td>
+      <td>0.227</td>
+      <td>-0.241</td>
+      <td>Không chuẩn</td>
+      <td>Z-score (xấp xỉ chuẩn)</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Rainfall</td>
+      <td>14848</td>
+      <td>D'Agostino-Pearson</td>
+      <td>23058.4627</td>
+      <td>0.0000e+00</td>
+      <td>9.798</td>
+      <td>161.389</td>
+      <td>Không chuẩn</td>
+      <td>Log1p + Z-score (lệch phải, &gt;= 0)</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Evaporation</td>
+      <td>8532</td>
+      <td>D'Agostino-Pearson</td>
+      <td>10889.8273</td>
+      <td>0.0000e+00</td>
+      <td>6.521</td>
+      <td>138.862</td>
+      <td>Không chuẩn</td>
+      <td>Log1p + Z-score (lệch phải, &gt;= 0)</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Sunshine</td>
+      <td>7708</td>
+      <td>D'Agostino-Pearson</td>
+      <td>1030.7106</td>
+      <td>1.5277e-224</td>
+      <td>-0.493</td>
+      <td>-0.830</td>
+      <td>Không chuẩn</td>
+      <td>Z-score (xấp xỉ chuẩn)</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>WindGustSpeed</td>
+      <td>14015</td>
+      <td>D'Agostino-Pearson</td>
+      <td>1813.6190</td>
+      <td>0.0000e+00</td>
+      <td>0.884</td>
+      <td>1.435</td>
+      <td>Không chuẩn</td>
+      <td>Z-score (xấp xỉ chuẩn)</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>WindSpeed9am</td>
+      <td>14846</td>
+      <td>D'Agostino-Pearson</td>
+      <td>1413.1044</td>
+      <td>1.4069e-307</td>
+      <td>0.755</td>
+      <td>0.984</td>
+      <td>Không chuẩn</td>
+      <td>Z-score (xấp xỉ chuẩn)</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>WindSpeed3pm</td>
+      <td>14717</td>
+      <td>D'Agostino-Pearson</td>
+      <td>990.8287</td>
+      <td>6.9868e-216</td>
+      <td>0.619</td>
+      <td>0.752</td>
+      <td>Không chuẩn</td>
+      <td>Z-score (xấp xỉ chuẩn)</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>Humidity9am</td>
+      <td>14814</td>
+      <td>D'Agostino-Pearson</td>
+      <td>551.6580</td>
+      <td>1.6181e-120</td>
+      <td>-0.499</td>
+      <td>0.004</td>
+      <td>Không chuẩn</td>
+      <td>Z-score (xấp xỉ chuẩn)</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>Humidity3pm</td>
+      <td>14616</td>
+      <td>D'Agostino-Pearson</td>
+      <td>261.5878</td>
+      <td>1.5737e-57</td>
+      <td>0.022</td>
+      <td>-0.487</td>
+      <td>Không chuẩn</td>
+      <td>Z-score (xấp xỉ chuẩn)</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>Pressure9am</td>
+      <td>13512</td>
+      <td>D'Agostino-Pearson</td>
+      <td>18.0177</td>
+      <td>1.2232e-04</td>
+      <td>-0.069</td>
+      <td>0.119</td>
+      <td>Không chuẩn</td>
+      <td>Z-score (xấp xỉ chuẩn)</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>Pressure3pm</td>
+      <td>13514</td>
+      <td>D'Agostino-Pearson</td>
+      <td>7.7732</td>
+      <td>2.0515e-02</td>
+      <td>-0.043</td>
+      <td>0.082</td>
+      <td>Không chuẩn</td>
+      <td>Z-score (xấp xỉ chuẩn)</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>Cloud9am</td>
+      <td>9280</td>
+      <td>D'Agostino-Pearson</td>
+      <td>51602.7811</td>
+      <td>0.0000e+00</td>
+      <td>-0.223</td>
+      <td>-1.540</td>
+      <td>Không chuẩn</td>
+      <td>Min-Max [0,1] (rời rạc 0-8)</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>Cloud3pm</td>
+      <td>8944</td>
+      <td>D'Agostino-Pearson</td>
+      <td>60044.6484</td>
+      <td>0.0000e+00</td>
+      <td>-0.228</td>
+      <td>-1.470</td>
+      <td>Không chuẩn</td>
+      <td>Min-Max [0,1] (rời rạc 0-8)</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>Temp9am</td>
+      <td>14895</td>
+      <td>D'Agostino-Pearson</td>
+      <td>145.3501</td>
+      <td>2.7392e-32</td>
+      <td>0.106</td>
+      <td>-0.356</td>
+      <td>Không chuẩn</td>
+      <td>Z-score (xấp xỉ chuẩn)</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>Temp3pm</td>
+      <td>14710</td>
+      <td>D'Agostino-Pearson</td>
+      <td>161.7516</td>
+      <td>7.5179e-36</td>
+      <td>0.250</td>
+      <td>-0.139</td>
+      <td>Không chuẩn</td>
+      <td>Z-score (xấp xỉ chuẩn)</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>Month</td>
+      <td>15000</td>
+      <td>D'Agostino-Pearson</td>
+      <td>12658.8269</td>
+      <td>0.0000e+00</td>
+      <td>0.033</td>
+      <td>-1.196</td>
+      <td>Không chuẩn</td>
+      <td>Min-Max [0,1] (chỉ số lịch 1-12)</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><img alt="_images/c522e794e33184c4a36a270deabc0094e5b96c64e034473347c42edf9cdccf99.png" src="_images/c522e794e33184c4a36a270deabc0094e5b96c64e034473347c42edf9cdccf99.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Q-Q plot: so sánh phân phối thực tế với phân phối chuẩn (đường đỏ) cho 4 thuộc tính đại diện</span>
+<span class="n">qq_cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Temp3pm"</span><span class="p">,</span> <span class="s2">"Pressure3pm"</span><span class="p">,</span> <span class="s2">"Rainfall"</span><span class="p">,</span> <span class="s2">"Cloud9am"</span><span class="p">]</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">col</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">qq_cols</span><span class="p">):</span>
+    <span class="n">stats</span><span class="o">.</span><span class="n">probplot</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">(),</span> <span class="n">dist</span><span class="o">=</span><span class="s2">"norm"</span><span class="p">,</span> <span class="n">plot</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Q-Q plot: </span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/91add384d01c9ea94abf546ca8271f1620312c6bb64432416b3c46278d805943.png" src="_images/91add384d01c9ea94abf546ca8271f1620312c6bb64432416b3c46278d805943.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Biến lệch phải nặng, có cận dưới 0: so sánh log1p với Quantile Transform (normal)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">QuantileTransformer</span>
+
+<span class="n">skew_rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"Rainfall"</span><span class="p">,</span> <span class="s2">"Evaporation"</span><span class="p">]:</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">QuantileTransformer</span><span class="p">(</span><span class="n">n_quantiles</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">output_distribution</span><span class="o">=</span><span class="s2">"normal"</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">RANDOM_STATE</span><span class="p">)</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">to_frame</span><span class="p">())</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+    <span class="n">skew_rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+        <span class="s2">"Thuộc tính"</span><span class="p">:</span> <span class="n">col</span><span class="p">,</span>
+        <span class="s2">"Giá trị = 0 (%)"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">((</span><span class="n">s</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">*</span> <span class="mi">100</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span>
+        <span class="s2">"Skewness gốc"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">skew</span><span class="p">()),</span> <span class="mi">2</span><span class="p">),</span>
+        <span class="s2">"Skewness sau log1p"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log1p</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="o">.</span><span class="n">skew</span><span class="p">()),</span> <span class="mi">2</span><span class="p">),</span>
+        <span class="s2">"Skewness sau Quantile (normal)"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">q</span><span class="p">)</span><span class="o">.</span><span class="n">skew</span><span class="p">()),</span> <span class="mi">2</span><span class="p">),</span>
+        <span class="s2">"Điểm dồn về cực trái sau Quantile (%)"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">((</span><span class="n">q</span> <span class="o">==</span> <span class="n">q</span><span class="o">.</span><span class="n">min</span><span class="p">())</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">*</span> <span class="mi">100</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span>
+    <span class="p">})</span>
+<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">skew_rows</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Thuộc tính</th>
+      <th>Giá trị = 0 (%)</th>
+      <th>Skewness gốc</th>
+      <th>Skewness sau log1p</th>
+      <th>Skewness sau Quantile (normal)</th>
+      <th>Điểm dồn về cực trái sau Quantile (%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Rainfall</td>
+      <td>64.4</td>
+      <td>9.80</td>
+      <td>2.03</td>
+      <td>0.64</td>
+      <td>64.4</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Evaporation</td>
+      <td>0.4</td>
+      <td>6.52</td>
+      <td>-0.17</td>
+      <td>-0.33</td>
+      <td>0.4</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="nhan-xet">
+<h3>2.3 Nhận xét<a class="headerlink" href="#nhan-xet" title="Link to this heading">#</a></h3>
+<p>Cả 17/17 thuộc tính đều bị bác bỏ H₀ (p &lt; 0.05). Với n ≈ 15.000, kiểm định D’Agostino–Pearson rất nhạy với lệch nhỏ: Pressure9am (skew = −0.07, kurtosis = 0.12) và Pressure3pm (skew = −0.04, kurtosis = 0.08) gần đối xứng nhưng vẫn có p = 1.2e-4 và 0.02. Vì vậy ta kết hợp thêm độ lệch và độ nhọn: chỉ Rainfall (skew 9.8) và Evaporation (skew 6.5) lệch nặng; 12 thuộc tính còn lại xấp xỉ chuẩn nên dùng Z-score; Cloud9am, Cloud3pm, Month là biến rời rạc có biên nên dùng Min-Max. Quyết định này sẽ được kiểm chứng định lượng ở Chương 2. Q-Q plot ở trên minh họa điều này: Temp3pm và Pressure3pm nằm sát đường chuẩn (chỉ lệch ở hai đuôi), Rainfall lệch rất mạnh ở đuôi phải, còn Cloud9am có dạng bậc thang do là biến rời rạc.
+Riêng hai biến lệch nặng, bảng phía trên cho thấy Rainfall là biến zero-inflated (64.4% ngày không mưa): Quantile Transform (normal) dồn 64.4% quan sát về cùng một điểm cực trái (≈ −5.2) nên tạo một “cột trụ” nhân tạo dù skewness chỉ còn 0.64, trong khi log(1+x) giữ các ngày không mưa tại một điểm sát gốc và giảm skewness xuống 2.03 (Rainfall) và −0.17 (Evaporation). Vì vậy đề xuất log(1+x) rồi Z-score cho hai biến này (cả hai đều không âm); Chương 2 vẫn so sánh đủ 4 phương pháp chuẩn hóa trước khi chốt.</p>
+</section>
+</section>
+<section id="phan-tich-tuong-quan-da-bien-va-da-cong-tuyen">
+<h2>3. Phân tích Tương quan Đa biến và Đa cộng tuyến<a class="headerlink" href="#phan-tich-tuong-quan-da-bien-va-da-cong-tuyen" title="Link to this heading">#</a></h2>
+<section id="co-so-ly-thuyet">
+<h3>3.1. Cơ sở lý thuyết<a class="headerlink" href="#co-so-ly-thuyet" title="Link to this heading">#</a></h3>
+<p>Để đánh giá cả mối quan hệ tuyến tính lẫn quan hệ đơn điệu phi tuyến giữa các thuộc tính số, hai hệ số tương quan được tính toán song song:</p>
+<ol class="arabic simple">
+<li><p><strong>Hệ số tương quan Pearson (<span class="math notranslate nohighlight">\(r\)</span>):</strong> Đo lường mức độ phụ thuộc <strong>tuyến tính</strong> giữa hai biến <span class="math notranslate nohighlight">\(X\)</span> và <span class="math notranslate nohighlight">\(Y\)</span>:
+$<span class="math notranslate nohighlight">\(r_{XY} = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^{n}(x_i - \bar{x})^2} \sqrt{\sum_{i=1}^{n}(y_i - \bar{y})^2}}\)</span>$</p></li>
+<li><p><strong>Hệ số tương quan hạng Spearman (<span class="math notranslate nohighlight">\(\rho\)</span>):</strong> Đo lường mối quan hệ <strong>đơn điệu</strong> dựa trên thứ hạng <span class="math notranslate nohighlight">\(R(x_i), R(y_i)\)</span>, bền vững hơn trước ngoại lai và phân phối lệch:
+$<span class="math notranslate nohighlight">\(\rho_{XY} = 1 - \frac{6 \sum_{i=1}^{n} \left(R(x_i) - R(y_i)\right)^2}{n(n^2 - 1)}\)</span>$</p></li>
+</ol>
+<p>Ngưỡng cảnh báo <strong>đa cộng tuyến mạnh (Multicollinearity)</strong> được thiết lập tại <span class="math notranslate nohighlight">\(|r| &gt; 0.9\)</span> (hoặc <span class="math notranslate nohighlight">\(|\rho| &gt; 0.9\)</span>). Đa cộng tuyến làm phương sai của các ước lượng hệ số hồi quy tăng vọt (lạm phát VIF), gây mất ổn định cho các mô hình tuyến tính như Logistic Regression và làm sai lệch điểm đánh giá độ quan trọng của đặc trưng.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Tính ma trận tương quan (bao gồm cả biến mục tiêu RainTomorrow để quan sát mức độ liên hệ)</span>
+<span class="n">corr_cols</span> <span class="o">=</span> <span class="n">num_cols</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"RainTomorrow"</span><span class="p">]</span>
+<span class="n">pearson_corr</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">corr_cols</span><span class="p">]</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"pearson"</span><span class="p">)</span>
+<span class="n">spearman_corr</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">corr_cols</span><span class="p">]</span><span class="o">.</span><span class="n">corr</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"spearman"</span><span class="p">)</span>
+
+<span class="c1"># Vẽ song song 2 Heatmap</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">22</span><span class="p">,</span> <span class="mi">9</span><span class="p">))</span>
+
+<span class="n">mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">triu</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">pearson_corr</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">),</span> <span class="n">k</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="n">sns</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span>
+    <span class="n">pearson_corr</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">mask</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"RdBu_r"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">annot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">".2f"</span><span class="p">,</span> <span class="n">annot_kws</span><span class="o">=</span><span class="p">{</span><span class="s2">"size"</span><span class="p">:</span> <span class="mf">7.5</span><span class="p">},</span> <span class="n">linewidths</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Ma trận Tương quan Tuyến tính Pearson (r)"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+
+<span class="n">sns</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span>
+    <span class="n">spearman_corr</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="n">mask</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"RdBu_r"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+    <span class="n">annot</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">".2f"</span><span class="p">,</span> <span class="n">annot_kws</span><span class="o">=</span><span class="p">{</span><span class="s2">"size"</span><span class="p">:</span> <span class="mf">7.5</span><span class="p">},</span> <span class="n">linewidths</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Ma trận Tương quan Hạng Spearman (ρ)"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">13</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="c1"># Trích xuất các cặp thuộc tính độc lập có |r| &gt; 0.9 hoặc |rho| &gt; 0.9</span>
+<span class="n">CORR_THRESHOLD</span> <span class="o">=</span> <span class="mf">0.90</span>
+<span class="n">high_corr_pairs</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">num_cols</span><span class="p">)):</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">num_cols</span><span class="p">)):</span>
+        <span class="n">c1</span><span class="p">,</span> <span class="n">c2</span> <span class="o">=</span> <span class="n">num_cols</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">num_cols</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+        <span class="n">r_val</span> <span class="o">=</span> <span class="n">pearson_corr</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">]</span>
+        <span class="n">rho_val</span> <span class="o">=</span> <span class="n">spearman_corr</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">c1</span><span class="p">,</span> <span class="n">c2</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">r_val</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">CORR_THRESHOLD</span> <span class="ow">or</span> <span class="nb">abs</span><span class="p">(</span><span class="n">rho_val</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">CORR_THRESHOLD</span><span class="p">:</span>
+            <span class="n">high_corr_pairs</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+                <span class="s2">"Thuộc tính 1"</span><span class="p">:</span> <span class="n">c1</span><span class="p">,</span>
+                <span class="s2">"Thuộc tính 2"</span><span class="p">:</span> <span class="n">c2</span><span class="p">,</span>
+                <span class="s2">"Pearson (r)"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">r_val</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span>
+                <span class="s2">"Spearman (ρ)"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">rho_val</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span>
+            <span class="p">})</span>
+
+<span class="n">high_corr_df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">high_corr_pairs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Số cặp thuộc tính vượt ngưỡng đa cộng tuyến (|r| &gt; </span><span class="si">{</span><span class="n">CORR_THRESHOLD</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">high_corr_df</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">high_corr_df</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/7cbb72d9256237eed18dfcda02aa4125d851fe78088cd0f257ce14ab71cca70a.png" src="_images/7cbb72d9256237eed18dfcda02aa4125d851fe78088cd0f257ce14ab71cca70a.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Số cặp thuộc tính vượt ngưỡng đa cộng tuyến (|r| &gt; 0.9): 3
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Thuộc tính 1</th>
+      <th>Thuộc tính 2</th>
+      <th>Pearson (r)</th>
+      <th>Spearman (ρ)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>MinTemp</td>
+      <td>Temp9am</td>
+      <td>0.9006</td>
+      <td>0.8982</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>MaxTemp</td>
+      <td>Temp3pm</td>
+      <td>0.9846</td>
+      <td>0.9845</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Pressure9am</td>
+      <td>Pressure3pm</td>
+      <td>0.9614</td>
+      <td>0.9596</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="phan-tich-da-cong-tuyen-va-de-xuat-xu-ly">
+<h3>3.2. Phân tích Đa cộng tuyến và Đề xuất xử lý<a class="headerlink" href="#phan-tich-da-cong-tuyen-va-de-xuat-xu-ly" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Các cặp thuộc tính có đa cộng tuyến mạnh (<span class="math notranslate nohighlight">\(|r| &gt; 0.9\)</span>):</strong></p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">MaxTemp</span></code> – <code class="docutils literal notranslate"><span class="pre">Temp3pm</span></code> (<span class="math notranslate nohighlight">\(r \approx 0.98\)</span>, <span class="math notranslate nohighlight">\(\rho \approx 0.98\)</span>):</strong> Nhiệt độ lúc 3 giờ chiều thường trùng hoặc tiệm cận nhiệt độ cao nhất trong ngày, tạo ra sự dư thừa thông tin gần như tuyệt đối.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Pressure9am</span></code> – <code class="docutils literal notranslate"><span class="pre">Pressure3pm</span></code> (<span class="math notranslate nohighlight">\(r \approx 0.96\)</span>, <span class="math notranslate nohighlight">\(\rho \approx 0.96\)</span>):</strong> Áp suất khí quyển biến thiên chậm trong ngày nên hai mốc đo buổi sáng và buổi chiều tương quan tuyến tính rất cao.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">MinTemp</span></code> – <code class="docutils literal notranslate"><span class="pre">Temp9am</span></code> (<span class="math notranslate nohighlight">\(r \approx 0.90\)</span>, <span class="math notranslate nohighlight">\(\rho \approx 0.90\)</span>):</strong> Nhiệt độ lúc 9 giờ sáng phụ thuộc chặt chẽ vào nền nhiệt thấp nhất ban đêm/sáng sớm.</p></li>
+</ul>
+</li>
+<li><p><strong>So sánh Pearson và Spearman ở biến lệch:</strong> Tại biến <code class="docutils literal notranslate"><span class="pre">Rainfall</span></code>, tương quan Pearson với <code class="docutils literal notranslate"><span class="pre">RainTomorrow</span></code> chỉ ở mức trung bình (<span class="math notranslate nohighlight">\(r \approx 0.24\)</span>) do bị các giá trị mưa lớn cực đoan kéo lệch, nhưng tương quan hạng Spearman cao hơn đáng kể (<span class="math notranslate nohighlight">\(\rho \approx 0.32\)</span>), phản ánh đúng quy luật đơn điệu: hôm nay có mưa thì xác suất ngày mai mưa cao hơn.</p></li>
+<li><p><strong>Đề xuất xử lý cho Chương 2:</strong></p>
+<ul class="simple">
+<li><p>Ưu tiên giữ biến có |tương quan| với <strong>RainTomorrow</strong> lớn hơn, tỉ lệ thiếu thấp là tiêu chí phụ. Giữ <strong>Temp3pm</strong> (|r| = 0.193 so với 0.158), <strong>Pressure9am</strong> (0.248 so với 0.231, tỉ lệ thiếu bằng nhau), <strong>MinTemp</strong> (0.078 so với 0.031); loại <strong>MaxTemp</strong>, <strong>Pressure3pm</strong>, <strong>Temp9am</strong>. Cách này cũng xử lý hai cặp sát ngưỡng chưa nhắc: MaxTemp–Temp9am (r = 0.886) và Temp9am–Temp3pm (r = 0.860).</p></li>
+</ul>
+</li>
+</ol>
+</section>
+</section>
+<section id="phan-tich-gia-tri-thieu-va-co-che-khuyet-du-lieu">
+<h2>4. Phân tích Giá trị thiếu và Cơ chế Khuyết dữ liệu<a class="headerlink" href="#phan-tich-gia-tri-thieu-va-co-che-khuyet-du-lieu" title="Link to this heading">#</a></h2>
+<section id="co-so-ly-thuyet-phan-loai-co-che-thieu-du-lieu-rubin-1976">
+<h3>4.1. Cơ sở lý thuyết: Phân loại cơ chế thiếu dữ liệu (Rubin, 1976)<a class="headerlink" href="#co-so-ly-thuyet-phan-loai-co-che-thieu-du-lieu-rubin-1976" title="Link to this heading">#</a></h3>
+<p>Gọi <span class="math notranslate nohighlight">\(\mathbf{Y} = (\mathbf{Y}_{\text{obs}}, \mathbf{Y}_{\text{mis}})\)</span> là ma trận dữ liệu đầy đủ và <span class="math notranslate nohighlight">\(\mathbf{M}\)</span> là ma trận chỉ báo thiếu (<span class="math notranslate nohighlight">\(M_{ij} = 1\)</span> nếu <span class="math notranslate nohighlight">\(Y_{ij}\)</span> bị khuyết, ngược lại <span class="math notranslate nohighlight">\(0\)</span>). Cơ chế thiếu dữ liệu được chia thành 3 nhóm:</p>
+<ol class="arabic simple">
+<li><p><strong>MCAR (Missing Completely at Random):</strong> Xác suất thiếu hoàn toàn độc lập với cả dữ liệu quan sát được lẫn dữ liệu bị khuyết:
+$<span class="math notranslate nohighlight">\(P(\mathbf{M} \mid \mathbf{Y}_{\text{obs}}, \mathbf{Y}_{\text{mis}}) = P(\mathbf{M})\)</span>$</p></li>
+<li><p><strong>MAR (Missing at Random):</strong> Xác suất thiếu chỉ phụ thuộc vào các biến đã quan sát được (<span class="math notranslate nohighlight">\(\mathbf{Y}_{\text{obs}}\)</span>), không phụ thuộc vào chính giá trị bị khuyết:
+$<span class="math notranslate nohighlight">\(P(\mathbf{M} \mid \mathbf{Y}_{\text{obs}}, \mathbf{Y}_{\text{mis}}) = P(\mathbf{M} \mid \mathbf{Y}_{\text{obs}})\)</span>$</p></li>
+<li><p><strong>MNAR (Missing Not at Random):</strong> Xác suất thiếu phụ thuộc trực tiếp vào chính giá trị bị khuyết (<span class="math notranslate nohighlight">\(\mathbf{Y}_{\text{mis}}\)</span>) ngay cả khi đã kiểm soát <span class="math notranslate nohighlight">\(\mathbf{Y}_{\text{obs}}\)</span>.</p></li>
+</ol>
+</section>
+<section id="kiem-dinh-gia-thuyet-littles-mcar-test">
+<h3>4.2. Kiểm định giả thuyết Little’s MCAR Test<a class="headerlink" href="#kiem-dinh-gia-thuyet-littles-mcar-test" title="Link to this heading">#</a></h3>
+<p>Kiểm định Little (1988) đánh giá giả thuyết <span class="math notranslate nohighlight">\(H_0\)</span>: <em>Dữ liệu thiếu theo cơ chế MCAR</em> bằng cách so sánh trung bình mẫu của từng mẫu hình thiếu dữ liệu (missingness pattern) <span class="math notranslate nohighlight">\(j = 1, \dots, J\)</span> với kỳ vọng ước lượng chung <span class="math notranslate nohighlight">\((\hat{\boldsymbol{\mu}}, \hat{\boldsymbol{\Sigma}})\)</span> từ thuật toán EM (Expectation-Maximization):</p>
+<div class="math notranslate nohighlight">
+\[d^2 = \sum_{j=1}^{J} n_j \left(\bar{\mathbf{y}}_j - \hat{\boldsymbol{\mu}}_{\text{obs}, j}\right)^T \hat{\boldsymbol{\Sigma}}_{\text{obs}, j}^{-1} \left(\bar{\mathbf{y}}_j - \hat{\boldsymbol{\mu}}_{\text{obs}, j}\right) \sim \chi^2_{(df)}\]</div>
+<p>Trong đó <span class="math notranslate nohighlight">\(n_j\)</span> là số bản ghi thuộc mẫu hình <span class="math notranslate nohighlight">\(j\)</span>, <span class="math notranslate nohighlight">\(p_j\)</span> là số biến quan sát được trong mẫu hình <span class="math notranslate nohighlight">\(j\)</span>, và bậc tự do <span class="math notranslate nohighlight">\(df = \sum_{j=1}^{J} p_j - p\)</span>. Nếu <span class="math notranslate nohighlight">\(p\text{-value} \le 0.05\)</span>, ta bác bỏ <span class="math notranslate nohighlight">\(H_0\)</span> và kết luận dữ liệu <strong>không phải MCAR</strong> (tức thuộc MAR hoặc MNAR).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">missingno</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">msno</span>
+
+<span class="c1"># 1. Thống kê tỉ lệ giá trị thiếu trên từng thuộc tính</span>
+<span class="n">missing_summary</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"Số lượng thiếu"</span><span class="p">:</span> <span class="n">df</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span>
+    <span class="s2">"Tỉ lệ thiếu (%)"</span><span class="p">:</span> <span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span>
+    <span class="s2">"Kiểu dữ liệu"</span><span class="p">:</span> <span class="n">df</span><span class="o">.</span><span class="n">dtypes</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>
+<span class="p">})</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">by</span><span class="o">=</span><span class="s2">"Tỉ lệ thiếu (%)"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="n">cols_over_5pct</span> <span class="o">=</span> <span class="n">missing_summary</span><span class="p">[</span><span class="n">missing_summary</span><span class="p">[</span><span class="s2">"Tỉ lệ thiếu (%)"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mf">5.0</span><span class="p">]</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Số thuộc tính thiếu &gt;= 5%: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">cols_over_5pct</span><span class="p">)</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">cols_over_5pct</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">missing_summary</span><span class="p">[</span><span class="n">missing_summary</span><span class="p">[</span><span class="s2">"Số lượng thiếu"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">])</span>
+
+<span class="c1"># 2. Trực quan hóa ma trận thiếu dữ liệu bằng missingno</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">msno</span><span class="o">.</span><span class="n">matrix</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">sparkline</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">(</span><span class="mf">0.17</span><span class="p">,</span> <span class="mf">0.36</span><span class="p">,</span> <span class="mf">0.56</span><span class="p">))</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Ma trận Dữ liệu Thiếu (Missing Data Matrix)"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+
+<span class="n">msno</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#2b5c8f"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Tỉ lệ Dữ liệu Đầy đủ theo Thuộc tính"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="c1"># 3. Cài đặt kiểm định Little's MCAR Test (1988) trên tập thuộc tính số</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">littles_mcar_test</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">max_iter</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">,</span> <span class="n">tol</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-5</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Tính thống kê Chi-square, bậc tự do và p-value cho Little's MCAR test."""</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">n</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">shape</span>
+    <span class="n">obs_mask</span> <span class="o">=</span> <span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+    
+    <span class="c1"># Khởi tạo tham số (mu, Sigma) bằng mean imputation</span>
+    <span class="n">mu</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">X_imp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">obs_mask</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">mu</span><span class="p">)</span>
+    <span class="n">sigma</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cov</span><span class="p">(</span><span class="n">X_imp</span><span class="p">,</span> <span class="n">rowvar</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="o">+</span> <span class="mf">1e-6</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+    
+    <span class="c1"># Thuật toán EM ước lượng (mu_hat, Sigma_hat) dưới giả định chuẩn nhiều chiều</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_iter</span><span class="p">):</span>
+        <span class="n">mu_old</span> <span class="o">=</span> <span class="n">mu</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">X_imp</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">sigma_corr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">p</span><span class="p">,</span> <span class="n">p</span><span class="p">))</span>
+        
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+            <span class="n">o</span> <span class="o">=</span> <span class="n">obs_mask</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">m</span> <span class="o">=</span> <span class="o">~</span><span class="n">o</span>
+            <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">o</span><span class="p">):</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">o</span><span class="p">):</span>
+                <span class="n">X_imp</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">mu</span>
+                <span class="n">sigma_corr</span> <span class="o">+=</span> <span class="n">sigma</span>
+                <span class="k">continue</span>
+            <span class="n">sigma_oo</span> <span class="o">=</span> <span class="n">sigma</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">o</span><span class="p">,</span> <span class="n">o</span><span class="p">)]</span>
+            <span class="n">sigma_mo</span> <span class="o">=</span> <span class="n">sigma</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">o</span><span class="p">)]</span>
+            <span class="n">sigma_mm</span> <span class="o">=</span> <span class="n">sigma</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">m</span><span class="p">)]</span>
+            <span class="n">inv_oo</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">pinv</span><span class="p">(</span><span class="n">sigma_oo</span><span class="p">)</span>
+            
+            <span class="n">X_imp</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">m</span><span class="p">]</span> <span class="o">=</span> <span class="n">mu</span><span class="p">[</span><span class="n">m</span><span class="p">]</span> <span class="o">+</span> <span class="n">sigma_mo</span> <span class="o">@</span> <span class="n">inv_oo</span> <span class="o">@</span> <span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">o</span><span class="p">]</span> <span class="o">-</span> <span class="n">mu</span><span class="p">[</span><span class="n">o</span><span class="p">])</span>
+            <span class="n">sigma_corr</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">m</span><span class="p">)]</span> <span class="o">+=</span> <span class="n">sigma_mm</span> <span class="o">-</span> <span class="n">sigma_mo</span> <span class="o">@</span> <span class="n">inv_oo</span> <span class="o">@</span> <span class="n">sigma_mo</span><span class="o">.</span><span class="n">T</span>
+            
+        <span class="n">mu</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">X_imp</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">centered</span> <span class="o">=</span> <span class="n">X_imp</span> <span class="o">-</span> <span class="n">mu</span>
+        <span class="n">sigma</span> <span class="o">=</span> <span class="p">(</span><span class="n">centered</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">centered</span> <span class="o">+</span> <span class="n">sigma_corr</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span> <span class="o">+</span> <span class="mf">1e-6</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">mu</span> <span class="o">-</span> <span class="n">mu_old</span><span class="p">))</span> <span class="o">&lt;</span> <span class="n">tol</span><span class="p">:</span>
+            <span class="k">break</span>
+            
+    <span class="c1"># Gom nhóm theo từng mẫu hình thiếu dữ liệu (missingness patterns)</span>
+    <span class="n">patterns</span><span class="p">,</span> <span class="n">inverse_idx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">obs_mask</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">return_inverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">d2</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">total_pj</span> <span class="o">=</span> <span class="mi">0</span>
+    
+    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">pat</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">patterns</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">pat</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="n">rows_j</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="n">inverse_idx</span> <span class="o">==</span> <span class="n">j</span><span class="p">][:,</span> <span class="n">pat</span><span class="p">]</span>
+        <span class="n">n_j</span> <span class="o">=</span> <span class="n">rows_j</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">p_j</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">pat</span><span class="p">))</span>
+        <span class="n">y_bar_j</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">rows_j</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">mu_obs_j</span> <span class="o">=</span> <span class="n">mu</span><span class="p">[</span><span class="n">pat</span><span class="p">]</span>
+        <span class="n">sigma_obs_j</span> <span class="o">=</span> <span class="n">sigma</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ix_</span><span class="p">(</span><span class="n">pat</span><span class="p">,</span> <span class="n">pat</span><span class="p">)]</span>
+        
+        <span class="n">diff</span> <span class="o">=</span> <span class="n">y_bar_j</span> <span class="o">-</span> <span class="n">mu_obs_j</span>
+        <span class="n">d2</span> <span class="o">+=</span> <span class="n">n_j</span> <span class="o">*</span> <span class="nb">float</span><span class="p">(</span><span class="n">diff</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">pinv</span><span class="p">(</span><span class="n">sigma_obs_j</span><span class="p">)</span> <span class="o">@</span> <span class="n">diff</span><span class="p">)</span>
+        <span class="n">total_pj</span> <span class="o">+=</span> <span class="n">p_j</span>
+        
+    <span class="n">df_mcar</span> <span class="o">=</span> <span class="n">total_pj</span> <span class="o">-</span> <span class="n">p</span>
+    <span class="n">p_value</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">-</span> <span class="n">stats</span><span class="o">.</span><span class="n">chi2</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="n">d2</span><span class="p">,</span> <span class="n">df</span><span class="o">=</span><span class="n">df_mcar</span><span class="p">))</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">d2</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">df_mcar</span><span class="p">),</span> <span class="n">p_value</span>
+
+<span class="n">mcar_stat</span><span class="p">,</span> <span class="n">mcar_df</span><span class="p">,</span> <span class="n">mcar_pvalue</span> <span class="o">=</span> <span class="n">littles_mcar_test</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">num_cols</span><span class="p">])</span>
+<span class="n">p_text</span> <span class="o">=</span> <span class="s2">"&lt; 1e-300"</span> <span class="k">if</span> <span class="n">mcar_pvalue</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">mcar_pvalue</span><span class="si">:</span><span class="s2">.4e</span><span class="si">}</span><span class="s2">"</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">60</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Kết quả Little's MCAR Test:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Chi-square statistic (d^2) = </span><span class="si">{</span><span class="n">mcar_stat</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Degrees of freedom (df)    = </span><span class="si">{</span><span class="n">mcar_df</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  p-value                    = </span><span class="si">{</span><span class="n">p_text</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Kết luận (alpha=0.05)      : </span><span class="si">{</span><span class="s1">'Bác bỏ MCAR (Dữ liệu là MAR/MNAR)'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">mcar_pvalue</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.05</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'Chấp nhận MCAR'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># 4. Kiểm chứng định lượng cơ chế MAR: Tỉ lệ thiếu của Sunshine/Evaporation theo trạm đo (Location)</span>
+<span class="n">loc_missing</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"Location"</span><span class="p">)[[</span><span class="s2">"Sunshine"</span><span class="p">,</span> <span class="s2">"Evaporation"</span><span class="p">,</span> <span class="s2">"Cloud9am"</span><span class="p">]]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">g</span><span class="p">:</span> <span class="n">g</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">n_stations_100pct_missing_sunshine</span> <span class="o">=</span> <span class="nb">int</span><span class="p">((</span><span class="n">loc_missing</span><span class="p">[</span><span class="s2">"Sunshine"</span><span class="p">]</span> <span class="o">==</span> <span class="mf">100.0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Số trạm khí tượng thiếu 100% dữ liệu Sunshine: </span><span class="si">{</span><span class="n">n_stations_100pct_missing_sunshine</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">df</span><span class="p">[</span><span class="s1">'Location'</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">}</span><span class="s2"> trạm"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Số thuộc tính thiếu &gt;= 5%: 9 -&gt; ['Sunshine', 'Evaporation', 'Cloud3pm', 'Cloud9am', 'Pressure9am', 'Pressure3pm', 'WindDir9am', 'WindGustDir', 'WindGustSpeed']
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Số lượng thiếu</th>
+      <th>Tỉ lệ thiếu (%)</th>
+      <th>Kiểu dữ liệu</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Sunshine</th>
+      <td>7292</td>
+      <td>48.61</td>
+      <td>float64</td>
+    </tr>
+    <tr>
+      <th>Evaporation</th>
+      <td>6468</td>
+      <td>43.12</td>
+      <td>float64</td>
+    </tr>
+    <tr>
+      <th>Cloud3pm</th>
+      <td>6056</td>
+      <td>40.37</td>
+      <td>float64</td>
+    </tr>
+    <tr>
+      <th>Cloud9am</th>
+      <td>5720</td>
+      <td>38.13</td>
+      <td>float64</td>
+    </tr>
+    <tr>
+      <th>Pressure9am</th>
+      <td>1488</td>
+      <td>9.92</td>
+      <td>float64</td>
+    </tr>
+    <tr>
+      <th>Pressure3pm</th>
+      <td>1486</td>
+      <td>9.91</td>
+      <td>float64</td>
+    </tr>
+    <tr>
+      <th>WindDir9am</th>
+      <td>1116</td>
+      <td>7.44</td>
+      <td>object</td>
+    </tr>
+    <tr>
+      <th>WindGustDir</th>
+      <td>992</td>
+      <td>6.61</td>
+      <td>object</td>
+    </tr>
+    <tr>
+      <th>WindGustSpeed</th>
+      <td>985</td>
+      <td>6.57</td>
+      <td>float64</td>
+    </tr>
+    <tr>
+      <th>WindDir3pm</th>
+      <td>424</td>
+      <td>2.83</td>
+      <td>object</td>
+    </tr>
+    <tr>
+      <th>Humidity3pm</th>
+      <td>384</td>
+      <td>2.56</td>
+      <td>float64</td>
+    </tr>
+    <tr>
+      <th>Temp3pm</th>
+      <td>290</td>
+      <td>1.93</td>
+      <td>float64</td>
+    </tr>
+    <tr>
+      <th>WindSpeed3pm</th>
+      <td>283</td>
+      <td>1.89</td>
+      <td>float64</td>
+    </tr>
+    <tr>
+      <th>Humidity9am</th>
+      <td>186</td>
+      <td>1.24</td>
+      <td>float64</td>
+    </tr>
+    <tr>
+      <th>WindSpeed9am</th>
+      <td>154</td>
+      <td>1.03</td>
+      <td>float64</td>
+    </tr>
+    <tr>
+      <th>Rainfall</th>
+      <td>152</td>
+      <td>1.01</td>
+      <td>float64</td>
+    </tr>
+    <tr>
+      <th>RainToday</th>
+      <td>152</td>
+      <td>1.01</td>
+      <td>object</td>
+    </tr>
+    <tr>
+      <th>Temp9am</th>
+      <td>105</td>
+      <td>0.70</td>
+      <td>float64</td>
+    </tr>
+    <tr>
+      <th>MinTemp</th>
+      <td>79</td>
+      <td>0.53</td>
+      <td>float64</td>
+    </tr>
+    <tr>
+      <th>MaxTemp</th>
+      <td>28</td>
+      <td>0.19</td>
+      <td>float64</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><img alt="_images/7c4f9fac427beb40349110075eeb2490a9ccff7476e6f0d85802b090a9baec8b.png" src="_images/7c4f9fac427beb40349110075eeb2490a9ccff7476e6f0d85802b090a9baec8b.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>------------------------------------------------------------
+Kết quả Little's MCAR Test:
+  Chi-square statistic (d^2) = 8866.2716
+  Degrees of freedom (df)    = 2447
+  p-value                    = &lt; 1e-300
+  Kết luận (alpha=0.05)      : Bác bỏ MCAR (Dữ liệu là MAR/MNAR)
+
+Số trạm khí tượng thiếu 100% dữ liệu Sunshine: 19/49 trạm
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># 5. Kiểm chứng bổ sung cơ chế thiếu dữ liệu</span>
+<span class="c1"># (a) Danh sách trạm thiếu 100% dữ liệu</span>
+<span class="n">loc_missing</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"Location"</span><span class="p">)[[</span><span class="s2">"Sunshine"</span><span class="p">,</span> <span class="s2">"Evaporation"</span><span class="p">,</span> <span class="s2">"Pressure9am"</span><span class="p">]]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">g</span><span class="p">:</span> <span class="n">g</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"Sunshine"</span><span class="p">,</span> <span class="s2">"Evaporation"</span><span class="p">,</span> <span class="s2">"Pressure9am"</span><span class="p">]:</span>
+    <span class="n">full</span> <span class="o">=</span> <span class="n">loc_missing</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">loc_missing</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">==</span> <span class="mf">100.0</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">col</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">full</span><span class="p">)</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">df</span><span class="p">[</span><span class="s1">'Location'</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">}</span><span class="s2"> trạm thiếu 100% -&gt; </span><span class="si">{</span><span class="n">full</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># (b) Chỉ báo thiếu có phụ thuộc Location không? (chi-square độc lập)</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">"Location"</span><span class="p">):</span>
+    <span class="n">miss</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">miss</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">continue</span>
+    <span class="n">table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">crosstab</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"Location"</span><span class="p">],</span> <span class="n">miss</span><span class="p">)</span>
+    <span class="n">chi2</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">chi2_contingency</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">chi2</span> <span class="o">/</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)))</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"Thuộc tính"</span><span class="p">:</span> <span class="n">col</span><span class="p">,</span> <span class="s2">"Thiếu (%)"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">miss</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+                 <span class="s2">"p-value"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">.2e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"Cramér's V"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mi">2</span><span class="p">)})</span>
+<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"Thiếu (%)"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+
+<span class="c1"># (c) Thiếu đồng thời</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Rainfall &amp; RainToday thiếu đồng thời:"</span><span class="p">,</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"Rainfall"</span><span class="p">]</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">df</span><span class="p">[</span><span class="s2">"RainToday"</span><span class="p">]</span><span class="o">.</span><span class="n">isnull</span><span class="p">())</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s2">"dòng"</span><span class="p">)</span>
+
+<span class="c1"># (d) Lặng gió -&gt; thiếu hướng gió</span>
+<span class="k">for</span> <span class="n">d</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"WindDir9am"</span><span class="p">,</span> <span class="s2">"WindSpeed9am"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"WindDir3pm"</span><span class="p">,</span> <span class="s2">"WindSpeed3pm"</span><span class="p">)]:</span>
+    <span class="n">calm</span><span class="p">,</span> <span class="n">windy</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">],</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="n">s</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="n">n_miss</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">d</span><span class="p">]</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">: lặng gió (n=</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">calm</span><span class="p">)</span><span class="si">}</span><span class="s2">) thiếu </span><span class="si">{</span><span class="n">calm</span><span class="p">[</span><span class="n">d</span><span class="p">]</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">*</span><span class="mi">100</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">% | có gió thiếu </span><span class="si">{</span><span class="n">windy</span><span class="p">[</span><span class="n">d</span><span class="p">]</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">*</span><span class="mi">100</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">% "</span>
+          <span class="sa">f</span><span class="s2">"| lặng gió giải thích </span><span class="si">{</span><span class="n">calm</span><span class="p">[</span><span class="n">d</span><span class="p">]</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">n_miss</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Sunshine: 19/49 trạm thiếu 100% -&gt; ['Albury', 'BadgerysCreek', 'Ballarat', 'Bendigo', 'GoldCoast', 'Katherine', 'Launceston', 'MountGinini', 'Newcastle', 'Nhil', 'NorahHead', 'Penrith', 'Richmond', 'SalmonGums', 'Tuggeranong', 'Uluru', 'Walpole', 'Witchcliffe', 'Wollongong']
+Evaporation: 16/49 trạm thiếu 100% -&gt; ['Albury', 'BadgerysCreek', 'Ballarat', 'GoldCoast', 'MountGinini', 'Newcastle', 'Nhil', 'NorahHead', 'PearceRAAF', 'Penrith', 'SalmonGums', 'Tuggeranong', 'Uluru', 'Walpole', 'Witchcliffe', 'Wollongong']
+Pressure9am: 4/49 trạm thiếu 100% -&gt; ['MountGinini', 'Newcastle', 'Penrith', 'SalmonGums']
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Thuộc tính</th>
+      <th>Thiếu (%)</th>
+      <th>p-value</th>
+      <th>Cramér's V</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>4</th>
+      <td>Sunshine</td>
+      <td>48.61</td>
+      <td>0.00e+00</td>
+      <td>0.86</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Evaporation</td>
+      <td>43.12</td>
+      <td>0.00e+00</td>
+      <td>0.86</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>Cloud3pm</td>
+      <td>40.37</td>
+      <td>0.00e+00</td>
+      <td>0.78</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>Cloud9am</td>
+      <td>38.13</td>
+      <td>0.00e+00</td>
+      <td>0.82</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>Pressure9am</td>
+      <td>9.92</td>
+      <td>0.00e+00</td>
+      <td>0.93</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>Pressure3pm</td>
+      <td>9.91</td>
+      <td>0.00e+00</td>
+      <td>0.93</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>WindDir9am</td>
+      <td>7.44</td>
+      <td>1.44e-263</td>
+      <td>0.31</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>WindGustDir</td>
+      <td>6.61</td>
+      <td>0.00e+00</td>
+      <td>0.80</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>WindGustSpeed</td>
+      <td>6.57</td>
+      <td>0.00e+00</td>
+      <td>0.80</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>WindDir3pm</td>
+      <td>2.83</td>
+      <td>0.00e+00</td>
+      <td>0.44</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>Humidity3pm</td>
+      <td>2.56</td>
+      <td>0.00e+00</td>
+      <td>0.49</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>Temp3pm</td>
+      <td>1.93</td>
+      <td>0.00e+00</td>
+      <td>0.52</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>WindSpeed3pm</td>
+      <td>1.89</td>
+      <td>0.00e+00</td>
+      <td>0.41</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>Humidity9am</td>
+      <td>1.24</td>
+      <td>2.20e-156</td>
+      <td>0.24</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>WindSpeed9am</td>
+      <td>1.03</td>
+      <td>1.05e-104</td>
+      <td>0.21</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>RainToday</td>
+      <td>1.01</td>
+      <td>4.46e-40</td>
+      <td>0.14</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Rainfall</td>
+      <td>1.01</td>
+      <td>4.46e-40</td>
+      <td>0.14</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>Temp9am</td>
+      <td>0.70</td>
+      <td>2.75e-203</td>
+      <td>0.27</td>
+    </tr>
+    <tr>
+      <th>0</th>
+      <td>MinTemp</td>
+      <td>0.53</td>
+      <td>1.79e-113</td>
+      <td>0.21</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>MaxTemp</td>
+      <td>0.19</td>
+      <td>1.63e-21</td>
+      <td>0.12</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Rainfall &amp; RainToday thiếu đồng thời: 152 dòng
+WindDir9am: lặng gió (n=955) thiếu 100.0% | có gió thiếu 0.1% | lặng gió giải thích 955/1116
+WindDir3pm: lặng gió (n=133) thiếu 100.0% | có gió thiếu 0.1% | lặng gió giải thích 133/424
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="phan-loai-va-giai-thich-co-che-thieu-du-lieu">
+<h3>4.3. Phân loại và Giải thích Cơ chế Thiếu dữ liệu<a class="headerlink" href="#phan-loai-va-giai-thich-co-che-thieu-du-lieu" title="Link to this heading">#</a></h3>
+<ol class="arabic simple">
+<li><p><strong>Kết quả kiểm định Little’s MCAR Test:</strong> Thống kê kiểm định <span class="math notranslate nohighlight">\(d^2\)</span> rất lớn với <span class="math notranslate nohighlight">\(p\text{-value} \ll 0.05\)</span>, cho phép <strong>bác bỏ hoàn toàn giả thuyết MCAR</strong>. Như vậy, dữ liệu không bị mất mát ngẫu nhiên thuần túy mà mang cấu trúc hệ thống. Lưu ý: kiểm định này giả định phân phối chuẩn đa biến (mục 2 đã bác bỏ chuẩn cho cả 17 thuộc tính, ví dụ Rainfall có skewness 9.8) và chỉ chạy trên các thuộc tính số nên không bao phủ các cột hướng gió, vì vậy kết luận mang tính định hướng. p-value nhỏ hơn giới hạn biểu diễn số thực nên được báo cáo là <span class="math notranslate nohighlight">\(&lt; 10^{-300}\)</span>.</p></li>
+<li><p><strong>Phân loại chi tiết 3 cơ chế trên tập dữ liệu <code class="docutils literal notranslate"><span class="pre">weatherAUS</span></code>:</strong></p>
+<ul class="simple">
+<li><p><strong>Cơ chế MAR (Missing at Random — Chiếm ưu thế ở các biến thiếu nặng):</strong></p>
+<ul>
+<li><p>Các biến <code class="docutils literal notranslate"><span class="pre">Sunshine</span></code> (~48%), <code class="docutils literal notranslate"><span class="pre">Evaporation</span></code> (~43%), <code class="docutils literal notranslate"><span class="pre">Cloud9am</span></code> (~38%) và <code class="docutils literal notranslate"><span class="pre">Cloud3pm</span></code> (~40%) bị khuyết thành từng mảng lớn có tính hệ thống trên biểu đồ <code class="docutils literal notranslate"><span class="pre">missingno.matrix</span></code>.</p></li>
+<li><p>Khi nhóm dữ liệu theo cột quan sát được là <code class="docutils literal notranslate"><span class="pre">Location</span></code>, có nhiều trạm khí tượng vùng sâu (như <em>Penrith</em>, <em>Newcastle</em>, <em>BadgerysCreek</em>) bị thiếu <strong>100%</strong> chỉ số <code class="docutils literal notranslate"><span class="pre">Sunshine</span></code> và <code class="docutils literal notranslate"><span class="pre">Evaporation</span></code> do trạm đó không được trang bị cảm biến đo bức xạ mặt trời hay bốc hơi. Tương tự, một số trạm không đo <code class="docutils literal notranslate"><span class="pre">Pressure9am/3pm</span></code> (~10%). Vì xác suất thiếu phụ thuộc trực tiếp vào biến quan sát được <code class="docutils literal notranslate"><span class="pre">Location</span></code> (và thời điểm đo), đây là cơ chế <strong>MAR</strong> điển hình.</p></li>
+<li><p>Hướng gió thiếu có cấu trúc: <code class="docutils literal notranslate"><span class="pre">WindDir9am</span></code> thiếu 100% (955/955 dòng) khi <code class="docutils literal notranslate"><span class="pre">WindSpeed9am</span></code> = 0 và chỉ 0.1% khi có gió; <code class="docutils literal notranslate"><span class="pre">WindDir3pm</span></code> tương tự (133/133 dòng). Hướng gió không xác định được khi lặng gió, mà tốc độ gió là biến quan sát được, nên đây là thiếu có cấu trúc thuộc cơ chế <strong>MAR</strong>, không phải MNAR. Phần còn lại (161/1116 dòng của <code class="docutils literal notranslate"><span class="pre">WindDir9am</span></code> và 291/424 dòng của <code class="docutils literal notranslate"><span class="pre">WindDir3pm</span></code>) chưa giải thích được bằng tốc độ gió.</p></li>
+</ul>
+</li>
+<li><p><strong>Cơ chế MCAR (Missing Completely at Random) — không đủ cơ sở cho các biến thiếu nhẹ (<span class="math notranslate nohighlight">\(&lt; 3\%\)</span>):</strong></p>
+<ul>
+<li><p>Các biến nhiệt độ, độ ẩm, tốc độ gió buổi sáng/chiều (<code class="docutils literal notranslate"><span class="pre">WindSpeed9am/3pm</span></code>) và lượng mưa chỉ thiếu dưới <span class="math notranslate nohighlight">\(3\%\)</span>, nhưng kiểm định <span class="math notranslate nohighlight">\(\chi^2\)</span> giữa chỉ báo thiếu và <code class="docutils literal notranslate"><span class="pre">Location</span></code> (bảng ở trên) cho p-value rất nhỏ ở cả 20 cột có giá trị thiếu (Cramér’s V từ 0.12 đến 0.93; V thiên cao khi số ca thiếu nhỏ nên đây là bằng chứng thô). Ngoài ra <code class="docutils literal notranslate"><span class="pre">Rainfall</span></code> và <code class="docutils literal notranslate"><span class="pre">RainToday</span></code> thiếu đúng cùng 152 dòng. Vì vậy không thể xếp các cột này vào MCAR: việc thiếu vẫn gắn với trạm đo.</p></li>
+</ul>
+</li>
+<li><p><strong>Cơ chế MNAR (Missing Not at Random) — không thể kiểm chứng từ dữ liệu quan sát:</strong></p>
+<ul>
+<li><p>MNAR nghĩa là xác suất thiếu phụ thuộc vào chính giá trị bị khuyết, nên không thể xác nhận hay loại trừ nó chỉ từ dữ liệu đã quan sát. Trường hợp hướng gió ban đầu bị nghi là MNAR được giải thích bằng tốc độ gió quan sát được (xem trên), nên xếp vào MAR. Với các cột còn lại, MNAR chỉ có thể nêu như một giả thuyết cần thêm thông tin về quy trình đo đạc.</p></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><p><strong>Hệ quả cho chiến lược điền khuyết (Chương 2):</strong> Vì dữ liệu chứa cấu trúc <strong>MAR</strong> và tương quan mạnh giữa các biến khí tượng, các phương pháp điền khuyết đơn biến giản đơn (Mean/Median) sẽ làm méo phương sai; các phương pháp đa biến khai thác tương quan chéo giữa các cảm biến như <strong>k-NN Imputation</strong> và <strong>MICE</strong> được kỳ vọng sẽ cho sai số RMSE thấp hơn đáng kể.</p></li>
+</ol>
+<ul class="simple">
+<li><p><strong>Lưu ý khi đọc kết quả Chương 2:</strong> thực nghiệm so sánh dùng mặt nạ MCAR nhân tạo nên có thể lạc quan hơn so với khuyết dữ liệu thật mang tính hệ thống (cả trạm không có cảm biến). Riêng hướng gió thiếu do lặng gió, điền bằng Mode sẽ gán một hướng gió không có thật cho các ngày lặng gió; gán một hạng mục riêng (ví dụ <code class="docutils literal notranslate"><span class="pre">Calm</span></code>) là hướng cải tiến phù hợp hơn.</p></li>
+</ul>
+</section>
+</section>
+<section id="thuoc-tinh-phan-loai-va-co-so-cho-chuong-2">
+<h2>5. Thuộc tính phân loại và Cơ sở cho Chương 2<a class="headerlink" href="#thuoc-tinh-phan-loai-va-co-so-cho-chuong-2" title="Link to this heading">#</a></h2>
+<p>Bảng dưới đây tóm tắt 5 thuộc tính phân loại (số hạng mục, tỉ lệ thiếu, hạng mục chiếm ưu thế) làm cơ sở chọn kỹ thuật mã hóa ở Chương 2.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cat_rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">cat_cols</span><span class="p">:</span>
+    <span class="n">vc</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">cat_rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+        <span class="s2">"Thuộc tính"</span><span class="p">:</span> <span class="n">col</span><span class="p">,</span>
+        <span class="s2">"Số hạng mục"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()),</span>
+        <span class="s2">"Thiếu (%)"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">*</span> <span class="mi">100</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span>
+        <span class="s2">"Hạng mục phổ biến nhất"</span><span class="p">:</span> <span class="n">vc</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+        <span class="s2">"Tỉ lệ hạng mục phổ biến nhất (%)"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">vc</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span>
+        <span class="s2">"High-cardinality (&gt; 20)"</span><span class="p">:</span> <span class="s2">"Có"</span> <span class="k">if</span> <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">20</span> <span class="k">else</span> <span class="s2">"Không"</span><span class="p">,</span>
+    <span class="p">})</span>
+<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">cat_rows</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Thuộc tính</th>
+      <th>Số hạng mục</th>
+      <th>Thiếu (%)</th>
+      <th>Hạng mục phổ biến nhất</th>
+      <th>Tỉ lệ hạng mục phổ biến nhất (%)</th>
+      <th>High-cardinality (&gt; 20)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Location</td>
+      <td>49</td>
+      <td>0.00</td>
+      <td>Canberra</td>
+      <td>2.60</td>
+      <td>Có</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>WindGustDir</td>
+      <td>16</td>
+      <td>6.61</td>
+      <td>W</td>
+      <td>7.38</td>
+      <td>Không</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>WindDir9am</td>
+      <td>16</td>
+      <td>7.44</td>
+      <td>N</td>
+      <td>8.60</td>
+      <td>Không</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>WindDir3pm</td>
+      <td>16</td>
+      <td>2.83</td>
+      <td>SE</td>
+      <td>7.70</td>
+      <td>Không</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>RainToday</td>
+      <td>2</td>
+      <td>1.01</td>
+      <td>No</td>
+      <td>77.53</td>
+      <td>Không</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>Nhận xét:</p>
+<ol class="arabic simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Location</span></code> (49 hạng mục, high-cardinality &gt; 20):</strong> One-Hot sẽ sinh 48 cột; đây là thuộc tính phù hợp để áp dụng Binary Encoding (<span class="math notranslate nohighlight">\(\lceil \log_2 49 \rceil = 6\)</span> cột) ở Chương 2.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">WindGustDir</span></code>, <code class="docutils literal notranslate"><span class="pre">WindDir9am</span></code>, <code class="docutils literal notranslate"><span class="pre">WindDir3pm</span></code> (16 hạng mục mỗi cột, thiếu 2.8–7.4%):</strong> một phần lớn giá trị thiếu là do lặng gió (mục 4.3), không phải ngẫu nhiên. Số hạng mục trung bình nên phù hợp với Target Encoding và Frequency Encoding.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">RainToday</span></code> (2 hạng mục, thiếu 1.0%):</strong> nhị phân, thiếu đúng cùng 152 dòng với <code class="docutils literal notranslate"><span class="pre">Rainfall</span></code>; One-Hot (drop first) là đủ.</p></li>
+<li><p><strong>Nhãn mục tiêu <code class="docutils literal notranslate"><span class="pre">RainTomorrow</span></code>:</strong> mất cân bằng 77.6% / 22.4% (≈ 3.46 : 1, xem mục 1). Đây là cơ sở để Chương 2 xử lý mất cân bằng (SMOTE, ADASYN, Random Under-sampling) <strong>chỉ trên tập huấn luyện</strong>.</p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Đồ án Tiền xử lý Dữ liệu — Khai phá Dữ liệu</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="02_preprocessing_tabular.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Chương 2: Pipeline Tiền xử lý Dữ liệu Bảng và Đánh giá Định lượng</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gioi-thieu-tap-du-lieu-va-chuan-bi-du-lieu-dau-vao">1. Giới thiệu tập dữ liệu và Chuẩn bị dữ liệu đầu vào</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kiem-tra-phan-phoi-cac-thuoc-tinh-so">2. Kiểm tra Phân phối các Thuộc tính Số</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#co-so-ly-thuyet-va-cong-thuc-kiem-dinh">2.1. Cơ sở lý thuyết và Công thức kiểm định</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nguyen-tac-anh-xa-sang-phuong-phap-chuan-hoa">2.2. Nguyên tắc ánh xạ sang phương pháp chuẩn hóa</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nhan-xet">2.3 Nhận xét</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-tuong-quan-da-bien-va-da-cong-tuyen">3. Phân tích Tương quan Đa biến và Đa cộng tuyến</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#co-so-ly-thuyet">3.1. Cơ sở lý thuyết</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-da-cong-tuyen-va-de-xuat-xu-ly">3.2. Phân tích Đa cộng tuyến và Đề xuất xử lý</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-tich-gia-tri-thieu-va-co-che-khuyet-du-lieu">4. Phân tích Giá trị thiếu và Cơ chế Khuyết dữ liệu</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#co-so-ly-thuyet-phan-loai-co-che-thieu-du-lieu-rubin-1976">4.1. Cơ sở lý thuyết: Phân loại cơ chế thiếu dữ liệu (Rubin, 1976)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kiem-dinh-gia-thuyet-littles-mcar-test">4.2. Kiểm định giả thuyết Little’s MCAR Test</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phan-loai-va-giai-thich-co-che-thieu-du-lieu">4.3. Phân loại và Giải thích Cơ chế Thiếu dữ liệu</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#thuoc-tinh-phan-loai-va-co-so-cho-chuong-2">5. Thuộc tính phân loại và Cơ sở cho Chương 2</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Quoc Bao
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

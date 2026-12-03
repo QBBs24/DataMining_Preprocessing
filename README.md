@@ -15,3 +15,6 @@
 # Link tài nguyên ngoài
 - Tập dữ liệu bảng weatherAUS.csv: `https://huggingface.co/datasets/LNQB/weatherAUS`
 - Tập dữ liệu văn bản imdb: `https://huggingface.co/datasets/stanfordnlp/imdb`
+
+# Link GitHub Pages
+- `https://qbbs24.github.io/DataMining_Preprocessing`

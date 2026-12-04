@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
   
@@ -463,8 +463,8 @@
 <h1>Chương 2: Pipeline Tiền xử lý Dữ liệu Bảng và Đánh giá Định lượng<a class="headerlink" href="#chuong-2-pipeline-tien-xu-ly-du-lieu-bang-va-danh-gia-dinh-luong" title="Link to this heading">#</a></h1>
 <section id="nap-du-lieu-chuan-hoa-va-phan-chia-tap-huan-luyen-kiem-thu">
 <h2>1. Nạp dữ liệu chuẩn hóa và Phân chia tập Huấn luyện / Kiểm thử<a class="headerlink" href="#nap-du-lieu-chuan-hoa-va-phan-chia-tap-huan-luyen-kiem-thu" title="Link to this heading">#</a></h2>
-<p>Để đảm bảo tính nhất quán tuyệt đối với các kết quả kiểm định thống kê ở Chương 1, chương này nạp trực tiếp tập mẫu <span class="math notranslate nohighlight">\(n = 15.000\)</span> bản ghi đã được lưu tại <code class="docutils literal notranslate"><span class="pre">../data/processed/weather_sampled.csv</span></code> (kèm cơ chế tự động tải từ Hugging Face <code class="docutils literal notranslate"><span class="pre">LNQB/weatherAUS</span></code> nếu notebook được chạy độc lập).</p>
-<p>Đồng thời, tập dữ liệu được phân chia phân tầng (Stratified Split) thành tập huấn luyện (<strong>80%</strong>, <span class="math notranslate nohighlight">\(n_{\text{train}} = 12.000\)</span>) và tập kiểm thử (<strong>20%</strong>, <span class="math notranslate nohighlight">\(n_{\text{test}} = 3.000\)</span>) ngay từ đầu để ngăn chặn triệt để hiện tượng rò rỉ dữ liệu (<strong>Data Leakage</strong>) trong các bước mã hóa biến mục tiêu (Target Encoding), lựa chọn đặc trưng (Feature Selection) và tái cân bằng lớp (SMOTE/ADASYN).</p>
+<p>Để đảm bảo tính nhất quán tuyệt đối với các kết quả kiểm định thống kê ở Chương 1, chương này nạp trực tiếp tập mẫu <span class="math notranslate nohighlight">\(n = 15000\)</span> bản ghi đã được lưu tại <code class="docutils literal notranslate"><span class="pre">../data/processed/weather_sampled.csv</span></code> (kèm cơ chế tự động tải từ Hugging Face <code class="docutils literal notranslate"><span class="pre">LNQB/weatherAUS</span></code> nếu notebook được chạy độc lập).</p>
+<p>Đồng thời, tập dữ liệu được phân chia phân tầng (Stratified Split) thành tập huấn luyện (<strong>80%</strong>, <span class="math notranslate nohighlight">\(n_{\text{train}} = 12000\)</span>) và tập kiểm thử (<strong>20%</strong>, <span class="math notranslate nohighlight">\(n_{\text{test}} = 3000\)</span>) ngay từ đầu để ngăn chặn triệt để hiện tượng rò rỉ dữ liệu (<strong>Data Leakage</strong>) trong các bước mã hóa biến mục tiêu (Target Encoding), lựa chọn đặc trưng (Feature Selection) và tái cân bằng lớp (SMOTE/ADASYN).</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
@@ -1704,7 +1704,7 @@ Evaporation: min=-2.71 | max=2.27 | skew=-0.63 | std=1.00
 <ul class="simple">
 <li><p>Các phép biến đổi tuyến tính theo từng cột (<strong>Min-Max</strong>, <strong>Z-score</strong>, <strong>Robust</strong>) có dạng <span class="math notranslate nohighlight">\(x' = ax + b\)</span>. Thống kê <span class="math notranslate nohighlight">\(W\)</span> của Levene bất biến với phép đổi thang này, nên <strong>p-value không đổi</strong> so với dữ liệu Raw. Kết quả quan sát được: 4/17 biến đồng nhất phương sai (<span class="math notranslate nohighlight">\(p &gt; 0.05\)</span>).</p></li>
 <li><p><strong>Quantile Transform</strong> là phép phi tuyến nên có thể thay đổi p-value. Kết quả: Uniform 7/17, Normal 6/17. Có cải thiện nhưng khiêm tốn (từ 4/17 lên 6–7/17); p-value trung vị tăng từ <span class="math notranslate nohighlight">\(6.2 \times 10^{-6}\)</span> lên <span class="math notranslate nohighlight">\(1.0 \times 10^{-3}\)</span> (Uniform) và <span class="math notranslate nohighlight">\(6.1 \times 10^{-4}\)</span> (Normal) nhưng vẫn rất nhỏ, tức đa số biến vẫn có phương sai khác nhau giữa ngày mưa và không mưa. Điều này phản ánh bản chất dữ liệu (hai lớp thật sự khác nhau về độ phân tán) hơn là lỗi chuẩn hóa.</p></li>
-<li><p>Với <span class="math notranslate nohighlight">\(n_{\text{train}} = 12.000\)</span>, Levene rất nhạy và dễ bác bỏ <span class="math notranslate nohighlight">\(H_0\)</span> ngay cả khi chênh lệch phương sai nhỏ, nên kết quả cần được đọc cùng violin plot.</p></li>
+<li><p>Với <span class="math notranslate nohighlight">\(n_{\text{train}} = 12000\)</span>, Levene rất nhạy và dễ bác bỏ <span class="math notranslate nohighlight">\(H_0\)</span> ngay cả khi chênh lệch phương sai nhỏ, nên kết quả cần được đọc cùng violin plot.</p></li>
 </ul>
 </li>
 <li><p><strong>Levene giữa các biến:</strong> Sau Z-score, phương sai các biến bằng nhau về mặt số học (tỉ lệ max/min = 1.00) nhưng Levene vẫn bác bỏ (W = 445.7, p ≈ 0) vì Levene đo độ phân tán quanh trung vị nên nhạy với hình dạng phân phối chứ không chỉ phương sai. Quantile (Normal) chưa đồng nhất (max/min = 7.78, W = 1087.2); Quantile (Uniform) đồng đều nhất (W = 46.6, max/min = 1.92). Với Min-Max, tỉ lệ max/min là 6.01, vì thang đo <span class="math notranslate nohighlight">\([0, 1]\)</span> không cố định phương sai; Robust Scaling kém nhất (253.86), chủ yếu do <code class="docutils literal notranslate"><span class="pre">Rainfall</span></code> có IQR rất nhỏ (hơn 60% giá trị bằng <span class="math notranslate nohighlight">\(0\)</span>) nên bị phóng đại. Vì các “nhóm” ở đây là các cột của cùng một bảng (không độc lập), chỉ nên dùng <span class="math notranslate nohighlight">\(W\)</span> để so sánh tương đối, không diễn giải p-value.</p></li>
@@ -2019,6 +2019,147 @@ $<span class="math notranslate nohighlight">\(\text{TE}(c) = \lambda(n_c) \frac{
 </div>
 </div>
 </div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">compute_vif_per_feature</span><span class="p">(</span><span class="n">df_features</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+    <span class="n">X_mat</span> <span class="o">=</span> <span class="n">df_features</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">X_with_const</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">X_mat</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="n">X_mat</span><span class="p">])</span>
+    <span class="n">vifs</span> <span class="o">=</span> <span class="p">[</span><span class="n">variance_inflation_factor</span><span class="p">(</span><span class="n">X_with_const</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">X_with_const</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])]</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"Biến"</span><span class="p">:</span> <span class="n">df_features</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <span class="s2">"VIF"</span><span class="p">:</span> <span class="n">vifs</span><span class="p">})</span>
+              <span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"VIF"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"VIF của 17 biến số (trước khi loại):"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">compute_vif_per_feature</span><span class="p">(</span><span class="n">X_train_num_scaled_final</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">8</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"VIF sau khi loại 3 biến (24 đặc trưng):"</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">compute_vif_per_feature</span><span class="p">(</span><span class="n">X_train_clean_vif</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>VIF của 17 biến số (trước khi loại):
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Biến</th>
+      <th>VIF</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Temp3pm</td>
+      <td>56.30</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>MaxTemp</td>
+      <td>47.56</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Temp9am</td>
+      <td>23.69</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Pressure9am</td>
+      <td>21.72</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Pressure3pm</td>
+      <td>21.55</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>MinTemp</td>
+      <td>11.01</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>Humidity3pm</td>
+      <td>6.97</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>Sunshine</td>
+      <td>5.61</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>VIF sau khi loại 3 biến (24 đặc trưng):
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Biến</th>
+      <th>VIF</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Temp3pm</td>
+      <td>7.89</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>MinTemp</td>
+      <td>6.45</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Sunshine</td>
+      <td>5.35</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Humidity3pm</td>
+      <td>4.94</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Rainfall</td>
+      <td>4.55</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
 </section>
 <section id="phan-tich-ket-qua-ma-hoa-va-kiem-soat-vif">
 <h3>5.3. Phân tích kết quả Mã hóa và Kiểm soát VIF<a class="headerlink" href="#phan-tich-ket-qua-ma-hoa-va-kiem-soat-vif" title="Link to this heading">#</a></h3>
@@ -2034,10 +2175,10 @@ $<span class="math notranslate nohighlight">\(\text{TE}(c) = \lambda(n_c) \frac{
 <ul class="simple">
 <li><p>Kết quả quan sát: One-Hot có VIF lớn nhất = 58.99 và 6 biến <span class="math notranslate nohighlight">\(\text{VIF} &gt; 10\)</span>; Binary + OHE: 57.72 / 6; Target: 56.53 / 6; Frequency: 56.43 / 6; Ordinal: 56.48 / 6.</p></li>
 <li><p>Nhận xét: nhóm hướng gió trong One-Hot <strong>không</strong> làm đa cộng tuyến tăng đáng kể. VIF lớn nhất của năm phương pháp chỉ dao động 56.4–59.0 và số biến <span class="math notranslate nohighlight">\(\text{VIF} &gt; 10\)</span> đều bằng 6, tức mã hóa không tạo thêm biến nào vượt ngưỡng 10. VIF trung bình (4.19 và 5.04 ở hai phương pháp có nhiều cột nhị phân, so với 10.5–10.8 ở ba phương pháp còn lại) không so sánh trực tiếp được, vì thêm nhiều cột nhị phân gần độc lập (VIF ≈ 1) chỉ làm loãng giá trị trung bình.</p></li>
-<li><p>Lưu ý: 6 biến <span class="math notranslate nohighlight">\(\text{VIF} &gt; 10\)</span> này chính là 6 biến số thuộc ba cặp tương quan ở Chương 1, không phải do mã hóa. Khi chỉ xét 17 biến số, VIF của chúng là <code class="docutils literal notranslate"><span class="pre">Temp3pm</span></code> (56.3), <code class="docutils literal notranslate"><span class="pre">MaxTemp</span></code> (47.6), <code class="docutils literal notranslate"><span class="pre">Temp9am</span></code> (23.7), <code class="docutils literal notranslate"><span class="pre">Pressure9am</span></code> (21.7), <code class="docutils literal notranslate"><span class="pre">Pressure3pm</span></code> (21.6), <code class="docutils literal notranslate"><span class="pre">MinTemp</span></code> (11.0). Hai thành viên của mỗi cặp làm tăng VIF của nhau, nên loại một biến mỗi cặp (<code class="docutils literal notranslate"><span class="pre">MaxTemp</span></code>, <code class="docutils literal notranslate"><span class="pre">Pressure3pm</span></code>, <code class="docutils literal notranslate"><span class="pre">Temp9am</span></code>) là đủ (kết quả ở mục 5).</p></li>
+<li><p>Lưu ý: 6 biến <span class="math notranslate nohighlight">\(\text{VIF} &gt; 10\)</span> này chính là 6 biến số thuộc ba cặp tương quan ở Chương 1, không phải do mã hóa. Khi chỉ xét 17 biến số, VIF của chúng là <code class="docutils literal notranslate"><span class="pre">Temp3pm</span></code> (56.30), <code class="docutils literal notranslate"><span class="pre">MaxTemp</span></code> (47.56), <code class="docutils literal notranslate"><span class="pre">Temp9am</span></code> (23.69), <code class="docutils literal notranslate"><span class="pre">Pressure9am</span></code> (21.72), <code class="docutils literal notranslate"><span class="pre">Pressure3pm</span></code> (21.55), <code class="docutils literal notranslate"><span class="pre">MinTemp</span></code> (11.01). Hai thành viên của mỗi cặp làm tăng VIF của nhau, nên loại một biến mỗi cặp (<code class="docutils literal notranslate"><span class="pre">MaxTemp</span></code>, <code class="docutils literal notranslate"><span class="pre">Pressure3pm</span></code>, <code class="docutils literal notranslate"><span class="pre">Temp9am</span></code>) là đủ (kết quả ở mục 5).</p></li>
 </ul>
 </li>
-<li><p><strong>Tỉ lệ phương sai giải thích (PCA):</strong> PC1 giải thích 6.01% (One-Hot) so với 28.86% (Target), cần 80 và 11 thành phần để đạt 90% phương sai. Binary + OHE: 9.26% và 47 thành phần; Ordinal và Frequency giống Target (28.42% / 28.18%, 11 thành phần). Tỉ lệ (số PC cho 90%)/(số chiều) là 0.72 (One-Hot) và 0.68 (Binary + OHE), so với 0.50 ở ba phương pháp gọn. Điều này không có nghĩa One-Hot “tốt hơn”: 94 cột dummy gần như độc lập nên phương sai dàn trải trên nhiều thành phần, còn ở các phương pháp gọn PC1 lớn chủ yếu do khối biến số tương quan mạnh chiếm tỉ trọng cao khi chỉ có 5 cột phân loại.</p></li>
+<li><p><strong>Tỉ lệ phương sai giải thích (PCA):</strong> PC1 giải thích 6.01% (One-Hot) so với 28.86% (Target), cần 80 và 11 thành phần để đạt 90% phương sai. Binary + OHE: 9.26% và 47 thành phần; Ordinal và Frequency giống Target (28.42% / 28.18%, 11 thành phần). Tỉ lệ (số PC cho 90%)/(số chiều) là 0.72 (One-Hot) và 0.68 (Binary + OHE), so với 0.50 ở ba phương pháp gọn. Điều này không có nghĩa One-Hot “tốt hơn”: 94 cột dummy gần như độc lập nên phương sai dàn trải trên nhiều thành phần, còn ở các phương pháp gọn PC1 lớn nhiều khả năng do khối biến số tương quan mạnh chiếm tỉ trọng cao khi chỉ có 5 cột phân loại.</p></li>
 <li><p><strong>Quyết định mã hóa cuối cùng (hỗn hợp):</strong></p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Location</span></code> (high-cardinality, <span class="math notranslate nohighlight">\(49 &gt; 20\)</span> giá trị): <strong>Binary Encoding</strong> (<span class="math notranslate nohighlight">\(6\)</span> cột);</p></li>
@@ -2045,7 +2186,7 @@ $<span class="math notranslate nohighlight">\(\text{TE}(c) = \lambda(n_c) \frac{
 <li><p><code class="docutils literal notranslate"><span class="pre">RainToday</span></code> (nhị phân): <strong>One-Hot (drop=’first’)</strong>.</p></li>
 </ul>
 </li>
-<li><p><strong>Loại biến dư thừa:</strong> Loại <code class="docutils literal notranslate"><span class="pre">MaxTemp</span></code>, <code class="docutils literal notranslate"><span class="pre">Pressure3pm</span></code>, <code class="docutils literal notranslate"><span class="pre">Temp9am</span></code> (ba cặp đa cộng tuyến đã chỉ ra ở Chương 1: <code class="docutils literal notranslate"><span class="pre">MaxTemp–Temp3pm</span></code>, <code class="docutils literal notranslate"><span class="pre">Pressure9am–Pressure3pm</span></code>, <code class="docutils literal notranslate"><span class="pre">MinTemp–Temp9am</span></code>). Kết quả: còn <strong>24 đặc trưng</strong>, VIF trung bình = 2.793, VIF lớn nhất = 7.895 (<code class="docutils literal notranslate"><span class="pre">Temp3pm</span></code>), số biến <span class="math notranslate nohighlight">\(\text{VIF} &gt; 10\)</span> = 0 (vẫn có 3 biến <span class="math notranslate nohighlight">\(\text{VIF} &gt; 5\)</span>: <code class="docutils literal notranslate"><span class="pre">Temp3pm</span></code> 7.89, <code class="docutils literal notranslate"><span class="pre">MinTemp</span></code> 6.45, <code class="docutils literal notranslate"><span class="pre">Sunshine</span></code> 5.35, nhưng không biến nào vượt 10).</p></li>
+<li><p><strong>Loại biến dư thừa:</strong> Loại <code class="docutils literal notranslate"><span class="pre">MaxTemp</span></code>, <code class="docutils literal notranslate"><span class="pre">Pressure3pm</span></code>, <code class="docutils literal notranslate"><span class="pre">Temp9am</span></code> (ba cặp đa cộng tuyến đã chỉ ra ở Chương 1: <code class="docutils literal notranslate"><span class="pre">MaxTemp–Temp3pm</span></code>, <code class="docutils literal notranslate"><span class="pre">Pressure9am–Pressure3pm</span></code>, <code class="docutils literal notranslate"><span class="pre">MinTemp–Temp9am</span></code>). Kết quả: còn <strong>24 đặc trưng</strong>, VIF trung bình = 2.793, VIF lớn nhất = 7.89 (<code class="docutils literal notranslate"><span class="pre">Temp3pm</span></code>), số biến <span class="math notranslate nohighlight">\(\text{VIF} &gt; 10\)</span> = 0 (vẫn có 3 biến <span class="math notranslate nohighlight">\(\text{VIF} &gt; 5\)</span>: <code class="docutils literal notranslate"><span class="pre">Temp3pm</span></code> 7.89, <code class="docutils literal notranslate"><span class="pre">MinTemp</span></code> 6.45, <code class="docutils literal notranslate"><span class="pre">Sunshine</span></code> 5.35, nhưng không biến nào vượt 10).</p></li>
 </ol>
 </section>
 </section>
@@ -2072,8 +2213,8 @@ $<span class="math notranslate nohighlight">\(\text{TE}(c) = \lambda(n_c) \frac{
 <li><p><strong>Tầng 3 — Giảm chiều:</strong></p>
 <ul class="simple">
 <li><p><strong>PCA:</strong> chiếu tuyến tính lên các trục trực giao tối đa hóa phương sai; dùng để tính số thành phần cho 90% / 95% phương sai và trực quan hóa 2D.</p></li>
-<li><p><strong>t-SNE:</strong> bảo toàn cấu trúc láng giềng cục bộ qua phân kỳ Kullback–Leibler, trực quan hóa 2D trên mẫu phân tầng <span class="math notranslate nohighlight">\(3.000\)</span> điểm.</p></li>
-<li><p><strong>UMAP không được sử dụng</strong> vì tập dữ liệu chỉ có <span class="math notranslate nohighlight">\(n = 15.000\)</span> bản ghi, chưa đủ lớn để t-SNE trở thành bất khả thi về thời gian tính toán.</p></li>
+<li><p><strong>t-SNE:</strong> bảo toàn cấu trúc láng giềng cục bộ qua phân kỳ Kullback–Leibler, trực quan hóa 2D trên mẫu phân tầng <span class="math notranslate nohighlight">\(3000\)</span> điểm.</p></li>
+<li><p><strong>UMAP không được sử dụng</strong> vì tập dữ liệu chỉ có <span class="math notranslate nohighlight">\(n = 15000\)</span> bản ghi, chưa đủ lớn để t-SNE trở thành bất khả thi về thời gian tính toán.</p></li>
 </ul>
 </li>
 </ol>
@@ -2220,7 +2361,7 @@ $<span class="math notranslate nohighlight">\(\text{TE}(c) = \lambda(n_c) \frac{
 <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 
-<span class="c1"># Trực quan hóa không gian 2D bằng PCA và t-SNE (lấy mẫu phân tầng 3.000 điểm để t-SNE mượt và rõ nét)</span>
+<span class="c1"># Trực quan hóa không gian 2D bằng PCA và t-SNE (lấy mẫu phân tầng 3000 điểm để t-SNE mượt và rõ nét)</span>
 <span class="n">X_vis</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">y_vis</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X_train_clean_vif</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">train_size</span><span class="o">=</span><span class="mi">3000</span><span class="p">,</span> <span class="n">stratify</span><span class="o">=</span><span class="n">y_train</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">RANDOM_STATE</span><span class="p">)</span>
 
 <span class="n">X_pca_2d</span> <span class="o">=</span> <span class="n">PCA</span><span class="p">(</span><span class="n">n_components</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">RANDOM_STATE</span><span class="p">)</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">X_vis</span><span class="p">)</span>
@@ -2581,21 +2722,22 @@ $<span class="math notranslate nohighlight">\(\mathbf{x}_{\text{new}} = \mathbf{
 </section>
 <section id="phan-tich-ket-qua-xu-ly-mat-can-bang-lop">
 <h3>7.2. Phân tích kết quả Xử lý Mất cân bằng Lớp<a class="headerlink" href="#phan-tich-ket-qua-xu-ly-mat-can-bang-lop" title="Link to this heading">#</a></h3>
-<p>Tập test gồm <span class="math notranslate nohighlight">\(3.000\)</span> mẫu với khoảng <span class="math notranslate nohighlight">\(673\)</span> ngày mưa (<span class="math notranslate nohighlight">\(22.4\%\)</span>), giữ nguyên phân phối gốc.</p>
+<p>Tập test gồm <span class="math notranslate nohighlight">\(3000\)</span> mẫu với khoảng <span class="math notranslate nohighlight">\(673\)</span> ngày mưa (<span class="math notranslate nohighlight">\(22.4\%\)</span>), giữ nguyên phân phối gốc. Mọi chiến lược đều huấn luyện cùng một mô hình Logistic Regression (không dùng <code class="docutils literal notranslate"><span class="pre">class_weight</span></code>, ngưỡng phân loại mặc định <span class="math notranslate nohighlight">\(0.5\)</span>) để chỉ đo tác động của resampling.</p>
 <ol class="arabic simple">
 <li><p><strong>Đánh đổi giữa Precision và Recall:</strong></p>
 <ul class="simple">
-<li><p><strong>Baseline</strong> (không resampling): Precision = 0.711, Recall = 0.522. Mô hình thiên về lớp đa số <code class="docutils literal notranslate"><span class="pre">No</span></code> nên bỏ sót nhiều ngày mưa.</p></li>
-<li><p><strong>RUS / SMOTE / ADASYN:</strong> Recall tăng lên 0.78–0.83 (RUS 0.779, SMOTE 0.783, ADASYN 0.826), đổi lại Precision giảm còn 0.48–0.52 (RUS 0.522, SMOTE 0.525, ADASYN 0.483), vì ranh giới quyết định dịch chuyển để ưu tiên lớp thiểu số.</p></li>
+<li><p><strong>Baseline</strong> (không resampling): Precision <span class="math notranslate nohighlight">\(\approx 0.711\)</span>, Recall <span class="math notranslate nohighlight">\(\approx 0.522\)</span>. Mô hình thiên về lớp đa số <code class="docutils literal notranslate"><span class="pre">No</span></code> nên bỏ sót nhiều ngày mưa.</p></li>
+<li><p><strong>Random Under-sampling (RUS) / SMOTE / ADASYN:</strong> Recall tăng lên 0.776–0.825 (RUS <span class="math notranslate nohighlight">\(\approx 0.779\)</span>, SMOTE <span class="math notranslate nohighlight">\(\approx 0.776\)</span>, ADASYN <span class="math notranslate nohighlight">\(\approx 0.825\)</span>), đổi lại Precision giảm còn 0.478–0.523 (RUS <span class="math notranslate nohighlight">\(\approx 0.522\)</span>, SMOTE <span class="math notranslate nohighlight">\(\approx 0.523\)</span>, ADASYN <span class="math notranslate nohighlight">\(\approx 0.478\)</span>), vì ranh giới quyết định dịch chuyển để ưu tiên lớp thiểu số.</p></li>
 </ul>
 </li>
 <li><p><strong>Hiệu năng tổng thể (<code class="docutils literal notranslate"><span class="pre">F1-macro</span></code> và <code class="docutils literal notranslate"><span class="pre">AUC-ROC</span></code>):</strong></p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">F1-macro</span></code> là trung bình F1 của <strong>cả hai lớp</strong>. Khi Recall lớp 1 tăng thì Recall lớp 0 giảm, nên F1-macro thường chỉ thay đổi nhẹ. Kết quả: Baseline 0.753, RUS 0.740, SMOTE 0.742, ADASYN 0.719. Resampling <strong>không</strong> cải thiện F1-macro: nó giảm nhẹ so với baseline (0.011–0.033), dù F1 của lớp 1 tăng (0.602 → 0.625 với RUS, 0.629 với SMOTE, 0.609 với ADASYN).</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">AUC-ROC</span></code> hầu như không đổi (0.867–0.869) vì resampling chủ yếu dịch ngưỡng quyết định, không làm thay đổi đáng kể khả năng xếp hạng của mô hình tuyến tính.</p></li>
-<li><p>ADASYN có Recall cao nhất (0.826) nhưng Precision (0.483) và F1-macro (0.719) thấp nhất; SMOTE cân bằng hơn và có F1 lớp 1 cao nhất (0.629).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">F1-macro</span></code> là trung bình F1 của <strong>cả hai lớp</strong>. Khi Recall lớp 1 tăng thì Recall lớp 0 giảm, nên F1-macro thường chỉ thay đổi nhẹ. Kết quả: Baseline <span class="math notranslate nohighlight">\(\approx 0.753\)</span>, RUS <span class="math notranslate nohighlight">\(\approx 0.740\)</span>, SMOTE <span class="math notranslate nohighlight">\(\approx 0.740\)</span>, ADASYN <span class="math notranslate nohighlight">\(\approx 0.716\)</span>. Resampling <strong>không</strong> cải thiện F1-macro: nó giảm so với baseline (0.013 với RUS và SMOTE, 0.037 với ADASYN), dù F1 của lớp 1 tăng (0.602 → 0.625 với RUS, 0.624 với SMOTE, 0.605 với ADASYN).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">AUC-ROC</span></code> hầu như không đổi (0.867–0.869), và bốn đường cong ROC gần như trùng nhau trên toàn dải FPR (hình trên). Điều này cho thấy resampling chủ yếu dịch điểm vận hành (ngưỡng quyết định) trên cùng một đường cong chứ không làm thay đổi đáng kể khả năng xếp hạng của mô hình Logistic Regression. Chênh lệch AUC giữa các chiến lược chỉ khoảng <span class="math notranslate nohighlight">\(0.002\)</span> trên một lần chia train/test nên không đủ cơ sở để kết luận chiến lược nào xếp hạng tốt hơn.</p></li>
+<li><p>ADASYN có Recall cao nhất (<span class="math notranslate nohighlight">\(\approx 0.825\)</span>) nhưng Precision (<span class="math notranslate nohighlight">\(\approx 0.478\)</span>) và F1-macro (<span class="math notranslate nohighlight">\(\approx 0.716\)</span>) thấp nhất; RUS có F1 lớp 1 cao nhất (<span class="math notranslate nohighlight">\(\approx 0.625\)</span>), SMOTE gần như tương đương (<span class="math notranslate nohighlight">\(\approx 0.624\)</span>) và cân bằng hơn ADASYN.</p></li>
 </ul>
 </li>
+<li><p><strong>Lựa chọn kỹ thuật cho pipeline:</strong> Chọn <strong>SMOTE</strong>. Về chỉ số, SMOTE gần như ngang RUS (Recall, Precision, F1 lớp 1 và F1-macro chênh nhau dưới <span class="math notranslate nohighlight">\(0.005\)</span>), nhưng RUS chỉ giữ <span class="math notranslate nohighlight">\(5380\)</span> trong <span class="math notranslate nohighlight">\(12000\)</span> mẫu huấn luyện, tức bỏ hơn một nửa dữ liệu lớp đa số. SMOTE giữ toàn bộ mẫu thật và chỉ bổ sung mẫu tổng hợp cho lớp thiểu số (tập Train <span class="math notranslate nohighlight">\(18620\)</span> mẫu). ADASYN bị loại vì Precision và F1-macro thấp nhất. Sau khi nội suy, các cột nhị phân (các bit của <code class="docutils literal notranslate"><span class="pre">Location</span></code>, <code class="docutils literal notranslate"><span class="pre">RainToday_Yes</span></code>) được làm tròn về <span class="math notranslate nohighlight">\(\{0, 1\}\)</span> để tránh giá trị phi thực tế như <span class="math notranslate nohighlight">\(0.37\)</span>.</p></li>
 <li><p><strong>Kết luận pipeline Chương 2:</strong> Quy trình khép kín gồm <strong>điền khuyết (MICE) → Winsorizing 0.5%–99.5% → Hybrid Scaling (log1p + Z-score / Min-Max / Z-score) → mã hóa hỗn hợp Binary/Target/One-Hot + loại 3 biến đa cộng tuyến → RFECV → SMOTE chỉ trên tập Train</strong>. Mọi phép biến đổi đều được fit trên <code class="docutils literal notranslate"><span class="pre">X_train</span></code> và áp dụng sang <code class="docutils literal notranslate"><span class="pre">X_test</span></code>.</p></li>
 </ol>
 </section>

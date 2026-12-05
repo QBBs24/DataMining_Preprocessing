@@ -69,12 +69,16 @@ Yêu cầu: **Python 3.12** (đã chạy với Python 3.12.12) và kết nối I
 git clone https://github.com/QBBs24/DataMining_Preprocessing.git
 cd DataMining_Preprocessing
 
-python -m venv .venv
+py -3.12 -m venv .venv
 
-# Windows (PowerShell)
-.venv\Scripts\Activate.ps1
-# macOS / Linux
-# source .venv/bin/activate
+# For Windows (PowerShell)
+.\.venv\Scripts\Activate.ps1
+
+# For Windows (CMD)
+.venv\Scripts\activate.bat
+
+# For macOS / Linux
+source .venv/bin/activate
 
 python -m pip install --upgrade pip
 pip install -r requirements.txt
